@@ -22,8 +22,8 @@ export const productType = defineType({
     defineField({
       name: 'description',
       title: 'Description',
-      type: 'array',
-      of: [{ type: 'block' }],
+      type: 'text',
+      description: 'A short description of the product',
     }),
     defineField({
       name: 'price',
@@ -42,6 +42,18 @@ export const productType = defineType({
       title: 'Category',
       type: 'reference',
       to: [{ type: 'category' }],
+    }),
+    defineField({
+      name: 'shippingReturns',
+      title: 'Shipping & Returns',
+      type: 'text',
+      description: 'Details about shipping and returns. Leaves empty to use defaults.',
+    }),
+    defineField({
+      name: 'careInstructions',
+      title: 'Care Instructions',
+      type: 'text',
+      description: 'Instructions on how to care for the product. Leave empty to use defaults.',
     }),
   ],
 })

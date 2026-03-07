@@ -45,6 +45,8 @@ export const getProductBySlugQuery = groq`
     "slug": slug.current,
     price,
     description,
+    shippingReturns,
+    careInstructions,
     "images": images[].asset->url,
     category->{
         title

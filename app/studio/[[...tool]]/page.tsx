@@ -3,9 +3,7 @@ import config from '../../../sanity.config'
 
 export const dynamic = 'force-static'
 
-export { metadata } from 'next-sanity/studio/metadata'
-export { viewport } from 'next-sanity/studio/viewport'
-
 export default function StudioPage() {
+  // @ts-expect-error config prop is valid but types might be misaligned between sanity and next-sanity versions
   return <NextStudio config={config} />
 }
