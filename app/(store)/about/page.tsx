@@ -2,7 +2,7 @@ export default function AboutPage() {
   return (
     <div className="pt-24 pb-32">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="glass-card p-8 md:p-16">
+        <div className="glass-card p-6 md:p-16">
           <h1 className="text-4xl md:text-6xl font-light tracking-wide mb-10 text-[#2d4c63] font-serif">Our Story</h1>
           <div className="prose prose-lg mx-auto text-[#567a97] font-light leading-relaxed">
             <p className="mb-8 text-xl text-[#3a5871] font-normal leading-relaxed text-center">

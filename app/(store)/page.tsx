@@ -18,16 +18,16 @@ export default async function Home() {
           <p className="text-lg md:text-xl text-[#567a97] max-w-2xl mb-10 font-light leading-relaxed">
             Elevating everyday essentials with a touch of magic, gentle tones, and uncompromising comfort.
           </p>
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto px-4">
             <Link 
               href="/shop" 
-              className="bg-white/80 backdrop-blur-sm text-[#476882] px-8 py-4 rounded-full font-medium shadow-md hover:bg-white hover:text-[#2d4c63] hover:shadow-lg transition-all"
+              className="bg-white/80 backdrop-blur-sm text-[#476882] px-8 py-4 rounded-full font-medium shadow-md hover:bg-white hover:text-[#2d4c63] hover:shadow-lg transition-all w-full text-center"
             >
               Shop Collection
             </Link>
             <Link 
               href="/about" 
-              className="bg-transparent border border-white/60 text-[#476882] px-8 py-4 rounded-full font-medium hover:bg-white/30 backdrop-blur-sm transition-all"
+              className="bg-transparent border border-white/60 text-[#476882] px-8 py-4 rounded-full font-medium hover:bg-white/30 backdrop-blur-sm transition-all w-full text-center"
             >
               Our Story
             </Link>

@@ -9,7 +9,7 @@ export default async function TicketsPage() {
 
   return (
     <div className="pt-24 pb-32 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="text-center mb-16 glass-panel p-10 rounded-3xl">
+      <div className="text-center mb-16 glass-panel p-6 md:p-10 rounded-3xl">
         <h1 className="text-4xl md:text-5xl font-light tracking-wide mb-4 text-[#2d4c63] font-serif">Events & Tickets</h1>
         <p className="text-[#567a97] text-lg max-w-2xl mx-auto font-light">
           Join us for exclusive showcases, collection launches, and immersive dreamy experiences under the sky.
