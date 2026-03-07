@@ -1,11 +1,9 @@
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
-import { assertValue } from '@/sanity/env'
-
 // Initialize Stripe with secret key (if null in dev, this will fail gracefully but it needs an env var for prod)
 const stripeKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder'
 const stripe = new Stripe(stripeKey, {
-  apiVersion: '2025-02-24.acacia',
+  apiVersion: '2026-02-25.clover',
 })
 
 export async function POST(req: Request) {
