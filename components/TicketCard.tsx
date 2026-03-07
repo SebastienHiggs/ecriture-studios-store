@@ -18,34 +18,34 @@ export function TicketCard({ ticket }: TicketCardProps) {
   const dateObj = new Date(ticket.date)
   
   return (
-    <div className="flex flex-col md:flex-row gap-8 bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+    <div className="flex flex-col md:flex-row gap-8 glass-card overflow-hidden hover:shadow-2xl hover:shadow-sky-900/10 transition-shadow">
       {ticket.imageUrl && (
-        <div className="md:w-1/3 aspect-[4/3] md:aspect-auto bg-gray-100 relative">
+        <div className="md:w-1/3 aspect-[4/3] md:aspect-auto bg-white/40 relative border-r border-white/50">
           <img 
             src={ticket.imageUrl} 
             alt={ticket.eventName}
-            className="absolute inset-0 w-full h-full object-cover" 
+            className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-90" 
           />
         </div>
       )}
       <div className={`p-8 ${ticket.imageUrl ? 'md:w-2/3' : 'w-full'} flex flex-col justify-center`}>
         <div className="flex justify-between items-start mb-4">
           <div>
-            <span className="text-sm font-bold tracking-widest text-gray-500 uppercase mb-2 block">
+            <span className="text-sm font-semibold tracking-widest text-[#6087a3] uppercase mb-2 block">
               {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
             </span>
-            <h3 className="text-2xl font-bold tracking-tight">{ticket.eventName}</h3>
+            <h3 className="text-2xl font-light tracking-wide text-[#2d4c63]">{ticket.eventName}</h3>
           </div>
-          <div className="text-xl font-medium">
+          <div className="text-xl font-medium text-[#476882]">
             ${(ticket.price / 100).toFixed(2)}
           </div>
         </div>
         
-        <p className="text-gray-600 mb-8 max-w-2xl">
-          Experience our latest collection in an immersive environment. Limited availability.
+        <p className="text-[#567a97] mb-8 max-w-2xl font-light">
+          Experience our latest ethereal collection in an immersive environment. Limited availability.
         </p>
 
-        <button className="bg-black text-white px-8 py-4 rounded-full font-medium w-fit hover:bg-gray-900 transition-colors">
+        <button className="bg-[#aeddfc] text-[#2d4c63] border border-white/60 px-8 py-4 rounded-full font-medium w-fit hover:bg-white hover:text-[#1e3a5f] shadow-sm hover:shadow-md transition-all">
           Purchase Ticket
         </button>
       </div>

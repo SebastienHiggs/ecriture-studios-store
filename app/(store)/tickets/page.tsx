@@ -9,10 +9,10 @@ export default async function TicketsPage() {
 
   return (
     <div className="pt-24 pb-32 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Events & Tickets</h1>
-        <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-          Join us for exclusive showcases, collection launches, and immersive experiences.
+      <div className="text-center mb-16 glass-panel p-10 rounded-3xl">
+        <h1 className="text-4xl md:text-5xl font-light tracking-wide mb-4 text-[#2d4c63] font-serif">Events & Tickets</h1>
+        <p className="text-[#567a97] text-lg max-w-2xl mx-auto font-light">
+          Join us for exclusive showcases, collection launches, and immersive dreamy experiences under the sky.
         </p>
       </div>
 
@@ -23,8 +23,8 @@ export default async function TicketsPage() {
           ))}
         </div>
       ) : (
-        <div className="py-24 text-center text-gray-500 bg-gray-50 rounded-2xl border border-gray-100">
-          <p>No upcoming events at the moment. Please check back later.</p>
+        <div className="py-24 text-center text-[#567a97] glass-card">
+          <p>No upcoming experiences at the moment. Please check back later.</p>
         </div>
       )}
     </div>

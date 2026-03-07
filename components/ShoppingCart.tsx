@@ -22,7 +22,7 @@ export function ShoppingCart() {
       }
     } catch (error) {
       console.error('Checkout error:', error)
-      alert('Failed to initiate checkout.')
+      alert('Failed to initiate gentle checkout process.')
     }
   }
 
@@ -30,21 +30,21 @@ export function ShoppingCart() {
     <>
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 transition-opacity cursor-pointer delay-100"
+        className="fixed inset-0 bg-sky-100/30 backdrop-blur-sm z-50 transition-opacity cursor-pointer delay-100"
         onClick={() => setIsCartOpen(false)}
       />
 
       {/* Slide-over panel */}
-      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out">
+      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white/70 backdrop-blur-xl border-l border-white/60 shadow-2xl shadow-sky-900/10 flex flex-col transform transition-transform duration-300 ease-in-out">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b">
-          <h2 className="text-lg font-medium tracking-tight flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5" />
-            Your Cart
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/40">
+          <h2 className="text-lg font-light tracking-wide text-[#2d4c63] flex items-center gap-2">
+            <ShoppingBag className="w-5 h-5 text-[#567a97]" />
+            Your Ethereal Cart
           </h2>
           <button 
             onClick={() => setIsCartOpen(false)}
-            className="p-2 -mr-2 text-gray-400 hover:text-black rounded-full hover:bg-gray-100 transition-colors"
+            className="p-2 -mr-2 text-[#7da4c2] hover:text-[#2d4c63] rounded-full hover:bg-white/50 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -53,45 +53,45 @@ export function ShoppingCart() {
         {/* Cart Items */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {items.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-gray-500 gap-4">
-              <ShoppingBag className="w-12 h-12 opacity-20" />
-              <p>Your cart is empty.</p>
+            <div className="h-full flex flex-col items-center justify-center text-[#567a97] gap-4">
+              <ShoppingBag className="w-12 h-12 opacity-30 mix-blend-overlay" />
+              <p className="font-light">Your basket is empty like a cloudless sky.</p>
               <button 
                 onClick={() => setIsCartOpen(false)}
-                className="text-black underline uderline-offset-4 hover:opacity-70 transition-opacity"
+                className="text-[#2d4c63] underline underline-offset-4 hover:opacity-70 transition-opacity"
               >
-                Continue Shopping
+                Continue Seeking
               </button>
             </div>
           ) : (
             items.map((item) => (
-              <div key={item._id} className="flex gap-4">
+              <div key={item._id} className="flex gap-4 glass-panel p-3 rounded-2xl">
                 {item.imageUrl ? (
-                  <img src={item.imageUrl} alt={item.title} className="w-20 h-20 object-cover rounded-md bg-gray-50" />
+                  <img src={item.imageUrl} alt={item.title} className="w-20 h-20 object-cover rounded-xl bg-white/30 border border-white/40 shadow-sm" />
                 ) : (
-                  <div className="w-20 h-20 bg-gray-100 rounded-md flex items-center justify-center">
-                    <ShoppingBag className="w-6 h-6 text-gray-300" />
+                  <div className="w-20 h-20 bg-white/40 rounded-xl border border-white/40 flex items-center justify-center shadow-sm">
+                    <ShoppingBag className="w-6 h-6 text-[#9db4c8]" />
                   </div>
                 )}
                 
                 <div className="flex-1 flex flex-col">
                   <div className="flex justify-between items-start">
-                    <h3 className="text-sm font-medium">{item.title}</h3>
-                    <p className="text-sm font-medium ml-4">${(item.price / 100).toFixed(2)}</p>
+                    <h3 className="text-sm font-medium text-[#2d4c63]">{item.title}</h3>
+                    <p className="text-sm font-medium ml-4 text-[#476882]">${(item.price / 100).toFixed(2)}</p>
                   </div>
                   
                   <div className="mt-auto flex items-center justify-between">
-                    <div className="flex items-center border rounded-md">
+                    <div className="flex items-center bg-white/50 border border-white/40 rounded-full shadow-sm overflow-hidden">
                       <button 
                         onClick={() => updateQuantity(item._id, item.quantity - 1)}
-                        className="px-2 py-1 text-gray-600 hover:bg-gray-100 transition-colors"
+                        className="px-2 py-1 text-[#476882] hover:bg-white/60 transition-colors"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="px-3 text-sm">{item.quantity}</span>
+                      <span className="px-3 text-sm text-[#2d4c63] font-medium">{item.quantity}</span>
                       <button 
                         onClick={() => updateQuantity(item._id, item.quantity + 1)}
-                        className="px-2 py-1 text-gray-600 hover:bg-gray-100 transition-colors"
+                        className="px-2 py-1 text-[#476882] hover:bg-white/60 transition-colors"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -99,9 +99,9 @@ export function ShoppingCart() {
                     
                     <button 
                       onClick={() => removeItem(item._id)}
-                      className="text-xs text-gray-500 hover:text-red-600 underline"
+                      className="text-xs text-[#7da4c2] hover:text-[#e47e7e] underline underline-offset-2 transition-colors"
                     >
-                      Remove
+                      Release
                     </button>
                   </div>
                 </div>
@@ -112,17 +112,17 @@ export function ShoppingCart() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="border-t px-6 py-6 bg-gray-50">
-            <div className="flex justify-between text-base font-medium mb-4">
+          <div className="border-t border-white/40 px-6 py-6 bg-white/30 backdrop-blur-md">
+            <div className="flex justify-between text-base font-medium mb-4 text-[#2d4c63]">
               <p>Subtotal</p>
               <p>${(cartTotal / 100).toFixed(2)}</p>
             </div>
-            <p className="text-sm text-gray-500 mb-6 flex justify-between">
-              <span>Shipping and taxes calculated at checkout.</span>
+            <p className="text-sm text-[#567a97] mb-6 flex justify-between font-light">
+              <span>Shipping and taxes gently calculated at checkout.</span>
             </p>
             <button
               onClick={handleCheckout}
-              className="w-full bg-black text-white px-6 py-4 rounded-full font-medium tracking-wide hover:bg-black/90 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+              className="w-full bg-[#aeddfc] text-[#2d4c63] border border-white/60 px-6 py-4 rounded-full font-medium tracking-wide hover:bg-white hover:text-[#1e3a5f] hover:shadow-lg hover:shadow-sky-200/50 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
             >
               Checkout
             </button>

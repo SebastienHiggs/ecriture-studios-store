@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f0f7fe;
+  --foreground: #476882;
 }
 
 @theme inline {
@@ -14,13 +15,27 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #cfebff;
+    --foreground: #2d4c63;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image: url('/sky-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Glassmorphism utilities for the ethereal aesthetic */
+.glass-panel {
+  @apply bg-white/40 backdrop-blur-md border border-white/60 shadow-sm shadow-sky-900/5;
+}
+
+.glass-card {
+  @apply bg-white/50 backdrop-blur-lg border border-white/50 shadow-[0_8px_32px_0_rgba(135,206,235,0.15)] rounded-2xl;
 }
