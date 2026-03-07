@@ -1,0 +1,53 @@
+import { groq } from 'next-sanity'
+
+// Fetch all tickets
+export const getTicketsQuery = groq`
+  *[_type == "ticket"] | order(date asc) {
+    _id,
+    eventName,
+    "slug": slug.current,
+    date,
+    price,
+    description,
+    "imageUrl": image.asset->url
+  }
+`
+
+// Fetch all accessory products
+export const getAccessoriesQuery = groq`
+  *[_type == "product" && category->title match "Accessor*"] | order(_createdAt desc) {
+    _id,
+    title,
+    "slug": slug.current,
+    price,
+    description,
+    "imageUrl": images[0].asset->url
+  }
+`
+
+// Fetch all products
+export const getAllProductsQuery = groq`
+  *[_type == "product"] | order(_createdAt desc) {
+    _id,
+    title,
+    "slug": slug.current,
+    price,
+    description,
+    "imageUrl": images[0].asset->url
+  }
+`
+
+// Fetch a single product by slug
+export const getProductBySlugQuery = groq`
+  *[_type == "product" && slug.current == $slug][0] {
+    _id,
+    title,
+    "slug": slug.current,
+    price,
+    description,
+    "images": images[].asset->url,
+    category->{
+        title
+    }
+  }
+`
