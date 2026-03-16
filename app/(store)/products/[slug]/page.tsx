@@ -23,10 +23,10 @@ export default async function ProductPage({ params }: { params: { slug: string }
       <div className="flex flex-col lg:flex-row gap-16 glass-card p-8 md:p-12">
         {/* Image Gallery */}
         <div className="lg:w-1/2">
-          {product.images && product.images.length > 0 ? (
+          {product.imageUrl ? (
             <div className="aspect-square relative glass-panel rounded-3xl overflow-hidden border border-white/50 shadow-inner">
               <img 
-                src={product.images[0]} 
+                src={product.imageUrl} 
                 alt={product.title} 
                 className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-90"
               />

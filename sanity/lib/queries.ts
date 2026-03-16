@@ -21,7 +21,8 @@ export const getAccessoriesQuery = groq`
     "slug": slug.current,
     price,
     description,
-    "imageUrl": images[0].asset->url
+    "imageUrl": primaryImage.asset->url,
+    "secondaryImageUrl": secondaryImage.asset->url
   }
 `
 
@@ -33,7 +34,8 @@ export const getAllProductsQuery = groq`
     "slug": slug.current,
     price,
     description,
-    "imageUrl": images[0].asset->url
+    "imageUrl": primaryImage.asset->url,
+    "secondaryImageUrl": secondaryImage.asset->url
   }
 `
 
@@ -47,7 +49,8 @@ export const getProductBySlugQuery = groq`
     description,
     shippingReturns,
     careInstructions,
-    "images": images[].asset->url,
+    "imageUrl": primaryImage.asset->url,
+    "secondaryImageUrl": secondaryImage.asset->url,
     category->{
         title
     }

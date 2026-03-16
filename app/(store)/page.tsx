@@ -37,7 +37,7 @@ export default async function Home() {
 
       {/* Featured Products */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
-        <div className="flex justify-between items-end mb-12 glass-panel p-6 rounded-2xl">
+        <div className="flex justify-between items-end mb-12">
           <h2 className="text-3xl font-light tracking-wide text-[#2d4c63]">Latest Arrivals</h2>
           <Link href="/shop" className="text-sm font-medium text-[#567a97] border-b border-[#567a97]/30 pb-0.5 hover:text-[#2d4c63] hover:border-[#2d4c63] transition-colors">
             View All
@@ -45,13 +45,13 @@ export default async function Home() {
         </div>
         
         {products.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">
             {products.slice(0, 4).map((product: any) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
         ) : (
-          <div className="py-24 text-center text-[#567a97] glass-card">
+          <div className="py-24 text-center text-[#567a97]">
             <p>No ethereal goods found. Add some in Sanity Studio!</p>
           </div>
         )}

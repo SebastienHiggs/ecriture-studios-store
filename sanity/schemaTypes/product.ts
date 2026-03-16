@@ -32,10 +32,18 @@ export const productType = defineType({
       description: 'The price in cents (e.g., 2000 = $20.00)',
     }),
     defineField({
-      name: 'images',
-      title: 'Images',
-      type: 'array',
-      of: [{ type: 'image', options: { hotspot: true } }],
+      name: 'primaryImage',
+      title: 'Primary Image',
+      type: 'image',
+      options: { hotspot: true },
+      description: 'The main product image shown by default',
+    }),
+    defineField({
+      name: 'secondaryImage',
+      title: 'Secondary Image',
+      type: 'image',
+      options: { hotspot: true },
+      description: 'Shown on hover in product listings',
     }),
     defineField({
       name: 'category',
