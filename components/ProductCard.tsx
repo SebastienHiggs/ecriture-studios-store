@@ -26,13 +26,13 @@ export function ProductCard({ product }: ProductCardProps) {
             <img 
               src={product.imageUrl} 
               alt={product.title} 
-              className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 mix-blend-overlay opacity-90 ${product.secondaryImageUrl ? 'group-hover:opacity-0' : 'group-hover:opacity-100'}`}
+              className={`w-full h-full object-cover transition-all duration-500 mix-blend-overlay opacity-90 ${product.secondaryImageUrl ? 'group-hover:opacity-0' : 'group-hover:opacity-100'}`}
             />
             {product.secondaryImageUrl && (
               <img 
                 src={product.secondaryImageUrl} 
                 alt={`${product.title} alternate view`} 
-                className="absolute inset-0 w-full h-full object-cover transition-all duration-500 opacity-0 group-hover:scale-105 group-hover:opacity-100 mix-blend-overlay"
+                className="absolute inset-0 w-full h-full object-cover transition-all duration-500 opacity-0 group-hover:opacity-100 mix-blend-overlay"
               />
             )}
           </>

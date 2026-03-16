@@ -29,6 +29,12 @@ body {
   background-repeat: no-repeat;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  cursor: url('./logo_cursor.png'), auto;
+}
+
+/* Force the custom cursor on interactive elements to override Tailwind's base styles */
+a, button, input, select, textarea, [role="button"] {
+  cursor: url('./logo_cursor.png'), pointer !important;
 }
 
 /* Glassmorphism utilities for the ethereal aesthetic */
