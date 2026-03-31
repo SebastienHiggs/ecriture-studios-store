@@ -7,7 +7,7 @@ import { schemaTypes } from './sanity/schemaTypes'
 import { apiVersion, dataset, projectId } from './sanity/env'
 
 export default defineConfig({
-  basePath: '/studio',
+  basePath: '/sanity',
   projectId,
   dataset,
   // Add and edit the content schema in the './sanity/schemaTypes' folder
