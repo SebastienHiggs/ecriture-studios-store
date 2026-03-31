@@ -49,7 +49,13 @@ Cart state (CartProvider.tsx, React Context + localStorage) → POST /api/checko
 
 **Tone/Aesthetic:** celestial · ethereal · heavenly · serene · girly · vintage · romantic · restrained · suggestive · intimate. Content and UI should feel tactile, nostalgic, and handmade — not corporate or minimal-tech.
 
-**Typefaces:** Garamond, Libre Baskerville, Belina, Helvetica World. Use these when adding or changing typography.
+**Typefaces:**
+| Font | Role | How |
+|---|---|---|
+| Libre Baskerville | Headings, page titles | `font-serif` class (loaded via `next/font/google`) |
+| EB Garamond | Body text, descriptions | Default `body` font (loaded via `next/font/google`) |
+| Helvetica World | Nav, buttons, labels, prices | `font-sans` class (system font stack) |
+| Belina | Decorative accents | `font-belina` class (self-hosted in `public/fonts/`, `@font-face` in `globals.css`) |
 
 **Brand colours:**
 | # | Hex | Description |

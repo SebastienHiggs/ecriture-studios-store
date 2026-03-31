@@ -31,21 +31,21 @@ export function TicketCard({ ticket }: TicketCardProps) {
       <div className={`p-8 ${ticket.imageUrl ? 'md:w-2/3' : 'w-full'} flex flex-col justify-center`}>
         <div className="flex justify-between items-start mb-4">
           <div>
-            <span className="text-sm font-semibold tracking-widest text-[#8697A6] uppercase mb-2 block">
+            <span className="text-sm font-semibold tracking-widest text-white/60 uppercase mb-2 block font-sans">
               {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
             </span>
-            <h3 className="text-2xl font-light tracking-wide text-[#193B59]">{ticket.eventName}</h3>
+            <h3 className="text-2xl font-light tracking-wide text-white font-serif">{ticket.eventName}</h3>
           </div>
-          <div className="text-xl font-medium text-[#56738C]">
+          <div className="text-xl font-medium text-white font-sans">
             ${(ticket.price / 100).toFixed(2)}
           </div>
         </div>
 
-        <p className="text-[#56738C] mb-8 max-w-2xl font-light">
+        <p className="text-white/80 mb-8 max-w-2xl font-light">
           You are invited to step into the fragmented remains of a family home, remembered through the space&apos;s &lsquo;lived in&rsquo; interior. Curated antiques evoke the familiarity, warmth and community forged by the entwining of two souls.
         </p>
 
-        <button className="bg-[#D8CBBA] text-[#193B59] border border-white/60 px-8 py-4 rounded-full font-medium w-fit hover:bg-white hover:text-[#032542] shadow-sm hover:shadow-md transition-all">
+        <button className="bg-[#D8CBBA] text-white border border-white/60 px-8 py-4 rounded-full font-medium w-fit hover:bg-white hover:text-white/80 shadow-sm hover:shadow-md transition-all font-sans">
           Purchase Ticket
         </button>
       </div>

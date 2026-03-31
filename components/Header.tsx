@@ -18,26 +18,26 @@ export function Header() {
           <div className="flex items-center gap-4 md:gap-8">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="md:hidden p-2 -ml-2 text-[#56738C] hover:bg-white/60 rounded-full transition-all flex items-center justify-center cursor-pointer"
+              className="md:hidden p-2 -ml-2 text-white hover:bg-white/20 rounded-full transition-all flex items-center justify-center cursor-pointer"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <Link href="/" className="text-xl md:text-xl font-medium tracking-wide text-[#193B59] hover:opacity-80 transition-opacity drop-shadow-sm">
+            <Link href="/" className="text-xl md:text-xl font-medium tracking-wide text-white hover:text-white/70 transition-opacity drop-shadow-sm">
               Ecriture Studios
             </Link>
-            <nav className="hidden md:flex gap-6 text-sm font-medium text-[#56738C]">
-              <Link href="/" className="hover:text-[#193B59] transition-colors">Home</Link>
-              <Link href="/shop" className="hover:text-[#193B59] transition-colors">Shop</Link>
-              <Link href="/tickets" className="hover:text-[#193B59] transition-colors">Tickets</Link>
-              <Link href="/about" className="hover:text-[#193B59] transition-colors">Our Story</Link>
+            <nav className="hidden md:flex gap-6 text-sm font-medium text-white/80 font-sans">
+              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <Link href="/shop" className="hover:text-white transition-colors">Shop</Link>
+              <Link href="/tickets" className="hover:text-white transition-colors">Tickets</Link>
+              <Link href="/about" className="hover:text-white transition-colors">Our Story</Link>
             </nav>
           </div>
 
           <div className="flex items-center">
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2 text-[#56738C] hover:bg-white/60 hover:shadow-inner rounded-full transition-all flex items-center justify-center cursor-pointer"
+              className="relative p-2 text-white hover:bg-white/20 rounded-full transition-all flex items-center justify-center cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" />
               {itemCount > 0 && (
@@ -63,26 +63,26 @@ export function Header() {
           {/* Menu Panel */}
           <div className="relative w-4/5 max-w-sm bg-white/80 backdrop-blur-xl border-r border-white/50 shadow-2xl shadow-[rgba(3,37,66,0.08)] h-full flex flex-col pt-6 pb-8 px-6 animate-slide-in-left">
             <div className="flex items-center justify-between mb-12">
-              <span className="text-lg font-medium tracking-wide text-[#193B59]">
+              <span className="text-lg font-medium tracking-wide text-white">
                 Menu
               </span>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 -mr-2 text-[#8697A6] hover:text-[#193B59] rounded-full hover:bg-white/50 transition-colors"
+                className="p-2 -mr-2 text-white/60 hover:text-white rounded-full hover:bg-white/20 transition-colors"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <nav className="flex flex-col gap-8 text-xl font-light text-[#56738C]">
-              <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#193B59] transition-colors border-b border-white/40 pb-4">Home</Link>
-              <Link href="/shop" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#193B59] transition-colors border-b border-white/40 pb-4">Shop Collection</Link>
-              <Link href="/tickets" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#193B59] transition-colors border-b border-white/40 pb-4">Experiences</Link>
-              <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#193B59] transition-colors border-b border-white/40 pb-4">Our Story</Link>
+            <nav className="flex flex-col gap-8 text-xl font-light text-white/80 font-sans">
+              <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/40 pb-4">Home</Link>
+              <Link href="/shop" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/40 pb-4">Shop Collection</Link>
+              <Link href="/tickets" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/40 pb-4">Experiences</Link>
+              <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/40 pb-4">Our Story</Link>
             </nav>
 
-            <div className="mt-auto text-sm text-[#8697A6] font-light">
+            <div className="mt-auto text-sm text-white/50 font-light font-sans">
               <p>Ecriture Studios © {new Date().getFullYear()}</p>
             </div>
           </div>

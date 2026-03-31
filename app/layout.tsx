@@ -1,20 +1,24 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Libre_Baskerville, EB_Garamond } from 'next/font/google'
 import './globals.css'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const libreBaskerville = Libre_Baskerville({
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-libre-baskerville',
   subsets: ['latin'],
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const ebGaramond = EB_Garamond({
+  weight: ['400', '500'],
+  style: ['normal', 'italic'],
+  variable: '--font-eb-garamond',
   subsets: ['latin'],
 })
 
 export const metadata: Metadata = {
   title: 'Ecriture Studios',
-  description: 'A premium Next.js storefront',
+  description: 'Garments in celebration of relationship as sanctuary.',
 }
 
 export default function RootLayout({
@@ -24,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
+      <body className={`${libreBaskerville.variable} ${ebGaramond.variable} antialiased min-h-screen flex flex-col`}>
         {children}
       </body>
     </html>

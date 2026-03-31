@@ -38,13 +38,13 @@ export function ShoppingCart() {
       <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white/70 backdrop-blur-xl border-l border-white/60 shadow-2xl shadow-[rgba(3,37,66,0.08)] flex flex-col transform transition-transform duration-300 ease-in-out">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/40">
-          <h2 className="text-lg font-light tracking-wide text-[#193B59] flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-[#56738C]" />
+          <h2 className="text-lg font-light tracking-wide text-white flex items-center gap-2">
+            <ShoppingBag className="w-5 h-5 text-white/60" />
             Your Selection
           </h2>
           <button
             onClick={() => setIsCartOpen(false)}
-            className="p-2 -mr-2 text-[#8697A6] hover:text-[#193B59] rounded-full hover:bg-white/50 transition-colors"
+            className="p-2 -mr-2 text-white/60 hover:text-white rounded-full hover:bg-white/20 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -53,12 +53,12 @@ export function ShoppingCart() {
         {/* Cart Items */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {items.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-[#56738C] gap-4">
-              <ShoppingBag className="w-12 h-12 opacity-30 mix-blend-overlay" />
+            <div className="h-full flex flex-col items-center justify-center text-white/60 gap-4">
+              <ShoppingBag className="w-12 h-12 opacity-30" />
               <p className="font-light">Your basket is empty — begin your collection.</p>
               <button
                 onClick={() => setIsCartOpen(false)}
-                className="text-[#193B59] underline underline-offset-4 hover:opacity-70 transition-opacity"
+                className="text-white underline underline-offset-4 hover:text-white/70 transition-opacity"
               >
                 Continue Browsing
               </button>
@@ -70,28 +70,28 @@ export function ShoppingCart() {
                   <img src={item.imageUrl} alt={item.title} className="w-20 h-20 object-cover rounded-xl bg-white/30 border border-white/40 shadow-sm" />
                 ) : (
                   <div className="w-20 h-20 bg-white/40 rounded-xl border border-white/40 flex items-center justify-center shadow-sm">
-                    <ShoppingBag className="w-6 h-6 text-[#8697A6]" />
+                    <ShoppingBag className="w-6 h-6 text-white/40" />
                   </div>
                 )}
 
                 <div className="flex-1 flex flex-col">
                   <div className="flex justify-between items-start">
-                    <h3 className="text-sm font-medium text-[#193B59]">{item.title}</h3>
-                    <p className="text-sm font-medium ml-4 text-[#56738C]">${(item.price / 100).toFixed(2)}</p>
+                    <h3 className="text-sm font-medium text-white">{item.title}</h3>
+                    <p className="text-sm font-medium ml-4 text-white/80 font-sans">${(item.price / 100).toFixed(2)}</p>
                   </div>
 
                   <div className="mt-auto flex items-center justify-between">
-                    <div className="flex items-center bg-white/50 border border-white/40 rounded-full shadow-sm overflow-hidden">
+                    <div className="flex items-center bg-white/20 border border-white/30 rounded-full shadow-sm overflow-hidden">
                       <button
                         onClick={() => updateQuantity(item._id, item.quantity - 1)}
-                        className="px-2 py-1 text-[#56738C] hover:bg-white/60 transition-colors"
+                        className="px-2 py-1 text-white hover:bg-white/20 transition-colors"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="px-3 text-sm text-[#193B59] font-medium">{item.quantity}</span>
+                      <span className="px-3 text-sm text-white font-medium font-sans">{item.quantity}</span>
                       <button
                         onClick={() => updateQuantity(item._id, item.quantity + 1)}
-                        className="px-2 py-1 text-[#56738C] hover:bg-white/60 transition-colors"
+                        className="px-2 py-1 text-white hover:bg-white/20 transition-colors"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -99,7 +99,7 @@ export function ShoppingCart() {
 
                     <button
                       onClick={() => removeItem(item._id)}
-                      className="text-xs text-[#8697A6] hover:text-[#e47e7e] underline underline-offset-2 transition-colors"
+                      className="text-xs text-white/40 hover:text-red-300 underline underline-offset-2 transition-colors font-sans"
                     >
                       Remove
                     </button>
@@ -113,16 +113,16 @@ export function ShoppingCart() {
         {/* Footer */}
         {items.length > 0 && (
           <div className="border-t border-white/40 px-6 py-6 bg-white/30 backdrop-blur-md">
-            <div className="flex justify-between text-base font-medium mb-4 text-[#193B59]">
+            <div className="flex justify-between text-base font-medium mb-4 text-white">
               <p>Subtotal</p>
-              <p>${(cartTotal / 100).toFixed(2)}</p>
+              <p className="font-sans">${(cartTotal / 100).toFixed(2)}</p>
             </div>
-            <p className="text-sm text-[#56738C] mb-6 flex justify-between font-light">
-              <span>Shipping calculated at checkout.</span>
+            <p className="text-sm text-white/60 mb-6 font-light font-sans">
+              Shipping calculated at checkout.
             </p>
             <button
               onClick={handleCheckout}
-              className="w-full bg-[#D8CBBA] text-[#193B59] border border-white/60 px-6 py-4 rounded-full font-medium tracking-wide hover:bg-white hover:text-[#032542] hover:shadow-lg hover:shadow-[#D8CBBA]/50 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+              className="w-full bg-[#D8CBBA] text-white border border-white/60 px-6 py-4 rounded-full font-medium tracking-wide hover:bg-white hover:text-white/80 hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 font-sans"
             >
               Checkout
             </button>

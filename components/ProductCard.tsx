@@ -17,15 +17,15 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="relative aspect-square w-full">
         {product.imageUrl ? (
           <>
-            <img 
-              src={product.imageUrl} 
-              alt={product.title} 
+            <img
+              src={product.imageUrl}
+              alt={product.title}
               className={`w-full h-full object-contain transition-opacity duration-500 ${product.secondaryImageUrl ? 'group-hover:opacity-0' : ''}`}
             />
             {product.secondaryImageUrl && (
-              <img 
-                src={product.secondaryImageUrl} 
-                alt={`${product.title} alternate view`} 
+              <img
+                src={product.secondaryImageUrl}
+                alt={`${product.title} alternate view`}
                 className="absolute inset-0 w-full h-full object-contain transition-opacity duration-500 opacity-0 group-hover:opacity-100"
               />
             )}
@@ -34,7 +34,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="w-full h-full" />
         )}
       </div>
-      <span className="mt-3 text-sm text-center text-[#2d4c63]">{product.title}</span>
+      <span className="mt-3 text-sm text-center text-white font-light">{product.title}</span>
     </Link>
   )
 }

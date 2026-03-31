@@ -10,8 +10,8 @@ export default async function ShopPage() {
   return (
     <div className="pt-24 pb-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mb-16 text-center">
-        <h1 className="text-4xl md:text-5xl font-light tracking-wide mb-4 text-[#193B59] font-serif">The Collection</h1>
-        <p className="text-[#56738C] text-lg max-w-2xl mx-auto font-light leading-relaxed">
+        <h1 className="text-4xl md:text-5xl font-light tracking-wide mb-4 text-white font-serif">The Collection</h1>
+        <p className="text-white/80 text-lg max-w-2xl mx-auto font-light leading-relaxed">
           Bridal garments in celebration of relationship as sanctuary.
         </p>
       </div>
@@ -23,7 +23,7 @@ export default async function ShopPage() {
           ))}
         </div>
       ) : (
-        <div className="py-24 text-center text-[#56738C]">
+        <div className="py-24 text-center text-white/60">
           <p>No products available currently. Add some in Sanity Studio!</p>
         </div>
       )}
