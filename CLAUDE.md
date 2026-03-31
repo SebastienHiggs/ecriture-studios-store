@@ -60,10 +60,24 @@ Cart state (CartProvider.tsx, React Context + localStorage) → POST /api/checko
 | 4 | `#8697A6` | Muted blue-grey |
 | 5 | `#D8CBBA` | Warm sand / linen |
 
+### Logo Assets (`media/logos/`)
+
+Three variants — all use the gothic/blackletter wordmark in navy on sand:
+1. **Horizontal wordmark** — "ecriture studios" full text, wide format
+2. **Stacked lockup** — decorative leaf/script monogram mark + two-line "ecriture / studios"
+3. **Monogram tile** — 4-up repeat of the standalone decorative mark (pattern use)
+
+### Product Photography (`media/Night Dress/`)
+
+- `DSC06814_ecom.jpg` / `DSC06815_ecom.jpg` — e-commerce pair (primary/secondary images for the product card)
+- `DSC06843_3d.jpg` — 3D/structured shot
+- `DSC06370_blue.jpg` — blue-toned editorial variant
+- `DSC06360.jpg`, `DSC06720 copy1.jpg`, `WhatsApp Image 2026-02-24 at 10.04.32 PM.jpg` — additional editorial shots
+
 ### Key Design Details
 
 - Custom cursor: `public/logo_cursor.png` applied globally in `globals.css`
 - Glassmorphism utility classes defined in `globals.css` (e.g., `glass-card`)
-- Background: `public/sky-bg.png` used as full-page background
+- Background: `public/sky-bg.png` (source: `media/website sky background.jpg`)
 - Products have `primaryImage` and `secondaryImage` (swap on hover in `ProductCard.tsx`)
 - Path alias `@/*` maps to the project root

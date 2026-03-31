@@ -2,8 +2,8 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #f0f7fe;
-  --foreground: #476882;
+  --background: #f5efe6;
+  --foreground: #56738C;
 }
 
 @theme inline {
@@ -15,8 +15,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #cfebff;
-    --foreground: #2d4c63;
+    --background: #D8CBBA;
+    --foreground: #193B59;
   }
 }
 
@@ -32,6 +32,12 @@ body {
   cursor: url('/logo_cursor.png'), auto;
 }
 
+@media (max-width: 768px) {
+  body {
+    background-image: url('/sky-bg-mobile.jpg');
+  }
+}
+
 /* Force the custom cursor on interactive elements to override Tailwind's base styles */
 a, button, input, select, textarea, [role="button"] {
   cursor: url('/logo_cursor.png'), pointer !important;
@@ -39,11 +45,11 @@ a, button, input, select, textarea, [role="button"] {
 
 /* Glassmorphism utilities for the ethereal aesthetic */
 .glass-panel {
-  @apply bg-white/40 backdrop-blur-md border border-white/60 shadow-sm shadow-sky-900/5;
+  @apply bg-white/40 backdrop-blur-md border border-white/60 shadow-sm;
 }
 
 .glass-card {
-  @apply bg-white/50 backdrop-blur-lg border border-white/50 shadow-[0_8px_32px_0_rgba(135,206,235,0.15)] rounded-2xl;
+  @apply bg-white/50 backdrop-blur-lg border border-white/50 shadow-[0_8px_32px_0_rgba(3,37,66,0.08)] rounded-2xl;
 }
 
 @keyframes slideInLeft {

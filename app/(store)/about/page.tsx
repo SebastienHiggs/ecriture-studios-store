@@ -3,19 +3,19 @@ export default function AboutPage() {
     <div className="pt-24 pb-32">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="glass-card p-6 md:p-16">
-          <h1 className="text-4xl md:text-6xl font-light tracking-wide mb-10 text-[#2d4c63] font-serif">Our Story</h1>
-          <div className="prose prose-lg mx-auto text-[#567a97] font-light leading-relaxed">
-            <p className="mb-8 text-xl text-[#3a5871] font-normal leading-relaxed text-center">
-              Ecriture Studios was born from a singular vision: to create objects of lasting utility, bathed in quiet beauty and ethereal nostalgia.
+          <h1 className="text-4xl md:text-6xl font-light tracking-wide mb-10 text-[#193B59] font-serif">Our Story</h1>
+          <div className="prose prose-lg mx-auto text-[#56738C] font-light leading-relaxed">
+            <p className="mb-8 text-xl text-[#193B59] font-normal leading-relaxed text-center">
+              Ecriture Studios is a song of praise — a meditation on the word through the medium of bridal garments.
             </p>
             <p className="mb-6">
-              We believe that the things you interact with every day should elevate your routine softly. Our design philosophy is rooted in essentialism — stripping away the superfluous to reveal the pure function and form of each piece, illuminated by dreamy, pastel light.
+              We are concerned with the spiritual space that the viewer inhabits. Garments in celebration of relationship as sanctuary, and the beauty of interior worlds colliding.
             </p>
             <p className="mb-6">
-              From the delicate materials we source to the artisans we collaborate with, every decision is made with serene intention. We focus on durable, gentle objects that age gracefully, ensuring that an Ecriture piece becomes more uniquely yours over shifting seasons.
+              Our event &ldquo;A Mother&apos;s Wardrobe&rdquo; is an intimate collection of vintage garments; the fabric pages through which a generation&apos;s personal history unfolds. You are invited to step into the fragmented remains of a family home, remembered through the space&apos;s &lsquo;lived in&rsquo; interior. Curated antiques evoke the familiarity, warmth and community forged by the entwining of two souls.
             </p>
             <p>
-              Operating at the intersection of traditional craftsmanship and mindful modern existence, our studio produces limited runs of accessories and curates immersive event experiences to connect with our community in the open air.
+              Everything within this world — from the decor to the packaging — is an extension of this ethos; tactile, nostalgic, handmade with the love and care of a home cooked meal, a crocheted blanket, a toy made from cereal boxes and magazine cutouts. These objects are sigils carrying the fingerprints and stories hidden deep within us.
             </p>
           </div>
         </div>
