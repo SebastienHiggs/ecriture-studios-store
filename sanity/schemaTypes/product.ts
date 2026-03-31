@@ -33,17 +33,24 @@ export const productType = defineType({
     }),
     defineField({
       name: 'primaryImage',
-      title: 'Primary Image',
+      title: 'Preview Image — Primary',
       type: 'image',
       options: { hotspot: true },
-      description: 'The main product image shown by default',
+      description: 'Main image shown in the product listing grid',
     }),
     defineField({
       name: 'secondaryImage',
-      title: 'Secondary Image',
+      title: 'Preview Image — Secondary (hover)',
       type: 'image',
       options: { hotspot: true },
-      description: 'Shown on hover in product listings',
+      description: 'Swaps in on hover in the product listing grid',
+    }),
+    defineField({
+      name: 'gallery',
+      title: 'Product Gallery',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
+      description: 'Additional images shown inside the individual product page',
     }),
     defineField({
       name: 'category',

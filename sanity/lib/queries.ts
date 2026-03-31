@@ -51,6 +51,7 @@ export const getProductBySlugQuery = groq`
     careInstructions,
     "imageUrl": primaryImage.asset->url,
     "secondaryImageUrl": secondaryImage.asset->url,
+    "gallery": gallery[].asset->url,
     category->{
         title
     }

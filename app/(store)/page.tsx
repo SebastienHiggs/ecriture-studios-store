@@ -31,16 +31,16 @@ export default async function Home() {
           <p className="text-base md:text-lg text-white/80 max-w-sm mb-10 font-light leading-relaxed">
             Garments in celebration of relationship as sanctuary — and the beauty of interior worlds.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 w-full">
+          <div className="flex flex-col sm:flex-row gap-3 w-full justify-center">
             <a
               href="#collection"
-              className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all text-center font-sans text-sm tracking-wide"
+              className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all text-center font-sans text-sm tracking-wide w-full sm:w-auto"
             >
               Shop Collection
             </a>
             <a
               href="#story"
-              className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all text-center font-sans text-sm tracking-wide"
+              className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all text-center font-sans text-sm tracking-wide w-full sm:w-auto"
             >
               Our Story
             </a>

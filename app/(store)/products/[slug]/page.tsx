@@ -16,22 +16,42 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
   const shippingText = product.shippingReturns || 'Complimentary shipping. Free returns within 30 days.'
   const careText = product.careInstructions || 'Wipe clean only. Avoid prolonged exposure to harsh moisture.'
+  const gallery: string[] = product.gallery ?? []
 
   return (
     <div className="pt-24 pb-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col lg:flex-row gap-16 glass-card p-8 md:p-12">
-        {/* Image Gallery */}
-        <div className="lg:w-1/2">
-          {product.imageUrl ? (
-            <div className="aspect-square relative glass-panel rounded-3xl overflow-hidden border border-white/50 shadow-inner">
+
+        {/* Images */}
+        <div className="lg:w-1/2 flex flex-col gap-4">
+          {/* Primary image */}
+          {product.imageUrl && (
+            <div className="aspect-square rounded-2xl overflow-hidden bg-white">
               <img
                 src={product.imageUrl}
                 alt={product.title}
-                className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-90"
+                className="w-full h-full object-cover"
               />
             </div>
-          ) : (
-            <div className="aspect-square glass-panel rounded-3xl flex items-center justify-center text-white/40">
+          )}
+
+          {/* Gallery */}
+          {gallery.length > 0 && (
+            <div className="grid grid-cols-2 gap-4">
+              {gallery.map((url: string, i: number) => (
+                <div key={i} className="aspect-square rounded-xl overflow-hidden bg-white">
+                  <img
+                    src={url}
+                    alt={`${product.title} ${i + 2}`}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {!product.imageUrl && (
+            <div className="aspect-square rounded-2xl bg-white/10 flex items-center justify-center text-white/40">
               No Image Available
             </div>
           )}
@@ -61,7 +81,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
           <AddToCartButton product={product} />
 
-          <div className="mt-12 pt-8 border-t border-white/40 grid grid-cols-2 gap-8 text-sm text-white/70 font-sans">
+          <div className="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 gap-8 text-sm text-white/70 font-sans">
             <div>
               <h4 className="font-medium text-white mb-2 tracking-wide">Shipping & Returns</h4>
               <p className="whitespace-pre-line font-light leading-relaxed">{shippingText}</p>
