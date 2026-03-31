@@ -1,7 +1,11 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { client } from '@/sanity/lib/client'
 import { getAllProductsQuery, getTicketsQuery } from '@/sanity/lib/queries'
 import { ProductCard } from '@/components/ProductCard'
+import { TicketCard } from '@/components/TicketCard'
+
+export const revalidate = 60
 
 export default async function Home() {
   const products = await client.fetch(getAllProductsQuery)
@@ -9,9 +13,18 @@ export default async function Home() {
 
   return (
     <div>
-      {/* Hero — fills exactly one viewport, nothing below visible until scroll */}
-      <section className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4">
-        <div className="text-center flex flex-col items-center max-w-2xl mx-auto glass-card px-8 py-16 md:px-16 md:py-24">
+
+      {/* ── HERO ─────────────────────────────────────────────────── */}
+      <section id="hero" className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4">
+        <div className="text-center flex flex-col items-center max-w-2xl mx-auto bg-[#032542]/55 backdrop-blur-lg border border-white/15 rounded-2xl px-8 py-16 md:px-16 md:py-24 shadow-[0_8px_32px_0_rgba(3,37,66,0.35)]">
+          <Image
+            src="/square-logo-nobg.png"
+            alt=""
+            width={64}
+            height={64}
+            className="w-14 h-14 mb-8 opacity-80"
+            style={{ filter: 'brightness(0) invert(1)' }}
+          />
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-light tracking-wide text-white mb-6 font-serif leading-tight">
             Celestial.<br />Romantic.<br />Intimate.
           </h1>
@@ -19,78 +32,95 @@ export default async function Home() {
             Garments in celebration of relationship as sanctuary — and the beauty of interior worlds.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 w-full">
-            <Link
-              href="/shop"
-              className="bg-white/80 backdrop-blur-sm text-white/80 px-8 py-3.5 rounded-full font-medium shadow-sm hover:bg-white hover:text-white/90 hover:shadow-md transition-all text-center font-sans text-sm tracking-wide"
+            <a
+              href="#collection"
+              className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all text-center font-sans text-sm tracking-wide"
             >
               Shop Collection
-            </Link>
-            <Link
-              href="/about"
-              className="bg-transparent border border-white/60 text-white/80 px-8 py-3.5 rounded-full font-medium hover:bg-white/30 backdrop-blur-sm transition-all text-center font-sans text-sm tracking-wide"
+            </a>
+            <a
+              href="#story"
+              className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all text-center font-sans text-sm tracking-wide"
             >
               Our Story
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── STORY ────────────────────────────────────────────────── */}
+      <section id="story" className="py-32 md:py-40 px-4 sm:px-8 lg:px-12">
+        <div className="max-w-3xl mx-auto glass-card p-8 md:p-16 text-center">
+          <Image
+            src="/medium-logo-nobg.png"
+            alt="Ecriture Studios"
+            width={100}
+            height={60}
+            className="h-16 w-auto mx-auto mb-10 opacity-80"
+            style={{ filter: 'brightness(0) invert(1)' }}
+          />
+          <h2 className="text-3xl md:text-5xl font-light tracking-wide mb-10 text-white font-serif">Our Story</h2>
+          <div className="space-y-6 font-light leading-relaxed text-left">
+            <p className="text-lg text-white font-normal text-center leading-relaxed">
+              Ecriture Studios is a song of praise — a meditation on the word through the medium of bridal garments.
+            </p>
+            <p className="text-white/80">
+              We are concerned with the spiritual space that the viewer inhabits. Garments in celebration of relationship as sanctuary, and the beauty of interior worlds colliding.
+            </p>
+            <p className="text-white/80">
+              Our event &ldquo;A Mother&apos;s Wardrobe&rdquo; is an intimate collection of vintage garments; the fabric pages through which a generation&apos;s personal history unfolds. You are invited to step into the fragmented remains of a family home, remembered through the space&apos;s &lsquo;lived in&rsquo; interior. Curated antiques evoke the familiarity, warmth and community forged by the entwining of two souls.
+            </p>
+            <p className="text-white/80">
+              Everything within this world — from the decor to the packaging — is an extension of this ethos; tactile, nostalgic, handmade with the love and care of a home cooked meal, a crocheted blanket, a toy made from cereal boxes and magazine cutouts. These objects are sigils carrying the fingerprints and stories hidden deep within us.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── COLLECTION ───────────────────────────────────────────── */}
+      <section id="collection" className="py-32 md:py-40 px-6 sm:px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex justify-between items-baseline mb-16">
+            <h2 className="text-2xl md:text-3xl font-light tracking-widest text-white font-serif">The Collection</h2>
+            <Link
+              href="/shop"
+              className="text-xs font-sans font-medium tracking-widest uppercase text-white/60 border-b border-white/30 pb-0.5 hover:text-white hover:border-white transition-colors"
+            >
+              View All
             </Link>
           </div>
-        </div>
-      </section>
 
-      {/* Featured Products */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-28 md:py-40">
-        <div className="flex justify-between items-baseline mb-16">
-          <h2 className="text-2xl md:text-3xl font-light tracking-widest text-white font-serif">Latest Arrivals</h2>
-          <Link
-            href="/shop"
-            className="text-xs font-sans font-medium tracking-widest uppercase text-white/60 border-b border-white/30 pb-0.5 hover:text-white hover:border-white transition-colors"
-          >
-            View All
-          </Link>
-        </div>
-
-        {products.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-14">
-            {products.slice(0, 4).map((product: any) => (
-              <ProductCard key={product._id} product={product} />
-            ))}
-          </div>
-        ) : (
-          <div className="py-24 text-center text-white/60">
-            <p>No products found. Add some in Sanity Studio!</p>
-          </div>
-        )}
-      </section>
-
-      {/* Highlighted Event/Ticket */}
-      {tickets.length > 0 && (
-        <section className="px-6 sm:px-8 lg:px-12 pb-40">
-          <div className="max-w-7xl mx-auto glass-card overflow-hidden flex flex-col md:flex-row shadow-xl shadow-[rgba(3,37,66,0.08)]">
-            <div className="md:w-1/2 p-12 lg:p-20 flex flex-col justify-center bg-white/30">
-              <span className="text-xs font-sans font-semibold tracking-widest uppercase mb-6 text-white/60">Upcoming Event</span>
-              <h2 className="text-3xl lg:text-4xl font-light tracking-wide mb-6 text-white font-serif">{tickets[0].eventName}</h2>
-              <p className="text-white/80 mb-10 max-w-sm leading-relaxed font-light">
-                An intimate collection of vintage garments; the fabric pages through which a generation&apos;s personal history unfolds.
-              </p>
-              <Link
-                href="/tickets"
-                className="inline-flex items-center justify-center bg-[#D8CBBA] text-white border border-white/50 shadow-sm px-8 py-3.5 rounded-full font-sans text-sm font-medium tracking-wide w-fit hover:bg-white hover:shadow-md transition-all"
-              >
-                Get Tickets
-              </Link>
+          {products.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-14">
+              {products.slice(0, 4).map((product: any) => (
+                <ProductCard key={product._id} product={product} />
+              ))}
             </div>
-            {tickets[0].imageUrl ? (
-              <div className="md:w-1/2 h-72 md:h-auto relative">
-                <img
-                  src={tickets[0].imageUrl}
-                  alt={tickets[0].eventName}
-                  className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-80"
-                />
-              </div>
-            ) : (
-              <div className="md:w-1/2 h-72 md:h-auto bg-gradient-to-br from-[#D8CBBA] to-[#f0e8df]" />
-            )}
+          ) : (
+            <div className="py-24 text-center text-white/60">
+              <p>No products found. Add some in Sanity Studio!</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── EVENTS ───────────────────────────────────────────────── */}
+      {tickets.length > 0 && (
+        <section id="events" className="py-32 md:py-40 px-6 sm:px-8 lg:px-12 pb-40">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-16">
+              <span className="text-xs font-sans font-semibold tracking-widest uppercase text-white/50 block mb-4">Upcoming</span>
+              <h2 className="text-2xl md:text-3xl font-light tracking-widest text-white font-serif">Events & Tickets</h2>
+            </div>
+            <div className="space-y-8">
+              {tickets.map((ticket: any) => (
+                <TicketCard key={ticket._id} ticket={ticket} />
+              ))}
+            </div>
           </div>
         </section>
       )}
+
     </div>
   )
 }

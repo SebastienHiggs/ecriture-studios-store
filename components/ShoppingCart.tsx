@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import Image from 'next/image'
 import { X, Minus, Plus, ShoppingBag } from 'lucide-react'
 import { useCart } from './CartProvider'
 
@@ -35,11 +36,18 @@ export function ShoppingCart() {
       />
 
       {/* Slide-over panel */}
-      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white/70 backdrop-blur-xl border-l border-white/60 shadow-2xl shadow-[rgba(3,37,66,0.08)] flex flex-col transform transition-transform duration-300 ease-in-out">
+      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#032542]/80 backdrop-blur-xl border-l border-white/15 shadow-2xl shadow-[rgba(3,37,66,0.3)] flex flex-col transform transition-transform duration-300 ease-in-out">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/40">
-          <h2 className="text-lg font-light tracking-wide text-white flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-white/60" />
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/15">
+          <Image
+            src="/medium-logo-nobg.png"
+            alt="Ecriture Studios"
+            width={80}
+            height={48}
+            className="h-9 w-auto"
+            style={{ filter: 'brightness(0) invert(1)', opacity: 0.85 }}
+          />
+          <h2 className="text-sm font-light tracking-widest text-white/70 font-sans uppercase">
             Your Selection
           </h2>
           <button
@@ -112,7 +120,7 @@ export function ShoppingCart() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="border-t border-white/40 px-6 py-6 bg-white/30 backdrop-blur-md">
+          <div className="border-t border-white/15 px-6 py-6 bg-[#032542]/40 backdrop-blur-md">
             <div className="flex justify-between text-base font-medium mb-4 text-white">
               <p>Subtotal</p>
               <p className="font-sans">${(cartTotal / 100).toFixed(2)}</p>
@@ -122,7 +130,7 @@ export function ShoppingCart() {
             </p>
             <button
               onClick={handleCheckout}
-              className="w-full bg-[#D8CBBA] text-white border border-white/60 px-6 py-4 rounded-full font-medium tracking-wide hover:bg-white hover:text-white/80 hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 font-sans"
+              className="w-full bg-[#D8CBBA] text-[#032542] border border-white/30 px-6 py-4 rounded-full font-medium tracking-wide hover:bg-white hover:text-[#032542] hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 font-sans"
             >
               Checkout
             </button>

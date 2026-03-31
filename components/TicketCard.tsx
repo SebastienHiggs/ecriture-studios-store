@@ -20,7 +20,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
   return (
     <div className="flex flex-col md:flex-row gap-8 glass-card overflow-hidden hover:shadow-2xl hover:shadow-[rgba(3,37,66,0.1)] transition-shadow">
       {ticket.imageUrl && (
-        <div className="md:w-1/3 aspect-[4/3] md:aspect-auto bg-white/40 relative border-r border-white/50">
+        <div className="md:w-1/3 aspect-[4/3] md:aspect-auto bg-[#032542]/40 relative border-r border-white/15">
           <img
             src={ticket.imageUrl}
             alt={ticket.eventName}
@@ -45,7 +45,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
           You are invited to step into the fragmented remains of a family home, remembered through the space&apos;s &lsquo;lived in&rsquo; interior. Curated antiques evoke the familiarity, warmth and community forged by the entwining of two souls.
         </p>
 
-        <button className="bg-[#D8CBBA] text-white border border-white/60 px-8 py-4 rounded-full font-medium w-fit hover:bg-white hover:text-white/80 shadow-sm hover:shadow-md transition-all font-sans">
+        <button className="bg-[#D8CBBA] text-[#032542] border border-white/30 px-8 py-4 rounded-full font-medium w-fit hover:bg-white hover:text-[#032542] shadow-sm hover:shadow-md transition-all font-sans">
           Purchase Ticket
         </button>
       </div>
