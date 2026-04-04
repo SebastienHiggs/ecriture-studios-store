@@ -9,6 +9,7 @@ export default function StoreLayout({
 }) {
   return (
     <CartProvider>
+      <div className="site-bg" />
       <Header />
       <main className="flex-1 mt-16">
         {children}

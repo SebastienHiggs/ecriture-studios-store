@@ -11,7 +11,7 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #f5efe6;
+  --background: #032542;
   --foreground: #ffffff;
 }
 
@@ -39,20 +39,27 @@ html {
 
 body {
   background-color: var(--background);
-  background-image: url('/sky-bg.png');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
   color: var(--foreground);
   /* EB Garamond → body text and descriptions */
   font-family: var(--font-eb-garamond), Georgia, serif;
   cursor: url('/logo_cursor.png'), auto;
 }
 
-@media (max-width: 768px) {
-  body {
-    background-image: url('/sky-bg-mobile.jpg');
+/* Fixed background div — stays put on mobile regardless of URL bar */
+/* inset: -50px extends beyond viewport to cover curved display edges */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background-color: #032542;
+  background-image: url('/sky-bg-mobile.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+@media (min-width: 769px) {
+  .site-bg {
+    background-image: url('/sky-bg.png');
   }
 }
 
