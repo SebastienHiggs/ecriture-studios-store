@@ -16,7 +16,7 @@ export default async function Home() {
 
       {/* ── HERO ─────────────────────────────────────────────────── */}
       <section id="hero" className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4">
-        <div className="text-center flex flex-col items-center max-w-2xl mx-auto bg-[#032542]/55 backdrop-blur-lg border border-white/15 rounded-2xl px-8 py-16 md:px-16 md:py-24 shadow-[0_8px_32px_0_rgba(3,37,66,0.35)]">
+        <div className="text-center flex flex-col items-center max-w-2xl mx-auto bg-[#032542]/55 backdrop-blur-lg border border-white/15 px-8 py-16 md:px-16 md:py-24 shadow-[0_8px_32px_0_rgba(3,37,66,0.35)] [outline:1px_solid_rgba(255,255,255,0.5)] [outline-offset:-8px]">
           <Image
             src="/square-logo-nobg.png"
             alt=""

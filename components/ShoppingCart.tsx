@@ -73,7 +73,7 @@ export function ShoppingCart() {
             </div>
           ) : (
             items.map((item) => (
-              <div key={item._id} className="flex gap-4 glass-panel p-3 rounded-2xl">
+              <div key={item._id} className="flex gap-4 glass-panel p-3">
                 {item.imageUrl ? (
                   <img src={item.imageUrl} alt={item.title} className="w-20 h-20 object-cover rounded-xl bg-white/30 border border-white/40 shadow-sm" />
                 ) : (

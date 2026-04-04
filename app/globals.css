@@ -64,10 +64,14 @@ a, button, input, select, textarea, [role="button"] {
 /* Glassmorphism utilities for the ethereal aesthetic */
 .glass-panel {
   @apply bg-[#032542]/55 backdrop-blur-md border border-white/15 shadow-sm;
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  outline-offset: -8px;
 }
 
 .glass-card {
-  @apply bg-[#032542]/55 backdrop-blur-lg border border-white/15 shadow-[0_8px_32px_0_rgba(3,37,66,0.35)] rounded-2xl;
+  @apply bg-[#032542]/55 backdrop-blur-lg border border-white/15 shadow-[0_8px_32px_0_rgba(3,37,66,0.35)];
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  outline-offset: -8px;
 }
 
 @keyframes slideInLeft {
