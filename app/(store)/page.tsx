@@ -34,13 +34,13 @@ export default async function Home() {
           <div className="flex flex-col sm:flex-row gap-3 w-full justify-center">
             <a
               href="#collection"
-              className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all text-center font-sans text-sm tracking-wide w-full sm:w-auto"
+              className="btn-ribbon bg-white/15 text-white px-12 py-3.5 font-medium hover:bg-white/25 transition-all text-center font-sans text-sm tracking-wide w-full sm:w-auto"
             >
               Shop Collection
             </a>
             <a
               href="#story"
-              className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all text-center font-sans text-sm tracking-wide w-full sm:w-auto"
+              className="btn-ribbon bg-white/15 text-white px-12 py-3.5 font-medium hover:bg-white/25 transition-all text-center font-sans text-sm tracking-wide w-full sm:w-auto"
             >
               Our Story
             </a>

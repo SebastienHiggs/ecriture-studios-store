@@ -74,6 +74,10 @@ a, button, input, select, textarea, [role="button"] {
   outline-offset: -8px;
 }
 
+.btn-ribbon {
+  clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+}
+
 @keyframes slideInLeft {
   from {
     transform: translateX(-100%);
