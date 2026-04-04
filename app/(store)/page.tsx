@@ -26,21 +26,21 @@ export default async function Home() {
             style={{ filter: 'brightness(0) invert(1)' }}
           />
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-light tracking-wide text-white mb-6 font-serif leading-tight">
-            Celestial.<br />Romantic.<br />Intimate.
+            Garments in celebration of relationship as sanctuary
           </h1>
           <p className="text-base md:text-lg text-white/80 max-w-sm mb-10 font-light leading-relaxed">
-            Garments in celebration of relationship as sanctuary — and the beauty of interior worlds.
+            ...
           </p>
           <div className="flex flex-col sm:flex-row gap-3 w-full justify-center">
             <a
               href="#collection"
-              className="btn-ribbon bg-white/15 text-white px-12 py-3.5 font-medium hover:bg-white/25 transition-all text-center font-sans text-sm tracking-wide w-full sm:w-auto"
+              className="btn-ribbon bg-white/15 text-white px-12 py-3.5 font-medium hover:bg-white/25 transition-all text-center italic text-base tracking-wide w-full sm:w-auto"
             >
               Shop Collection
             </a>
             <a
               href="#story"
-              className="btn-ribbon bg-white/15 text-white px-12 py-3.5 font-medium hover:bg-white/25 transition-all text-center font-sans text-sm tracking-wide w-full sm:w-auto"
+              className="btn-ribbon bg-white/15 text-white px-12 py-3.5 font-medium hover:bg-white/25 transition-all text-center italic text-base tracking-wide w-full sm:w-auto"
             >
               Our Story
             </a>
