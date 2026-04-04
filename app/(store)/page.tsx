@@ -26,7 +26,7 @@ export default async function Home() {
             style={{ filter: 'brightness(0) invert(1)' }}
           />
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-light tracking-wide text-white mb-6 font-serif leading-tight">
-            Garments <br />in celebration of relationship as sanctuary
+            garments <br />in celebration of relationship as sanctuary
           </h1>
           <p className="text-base md:text-lg text-white/80 max-w-sm mb-10 font-light italic leading-relaxed">
             The beauty of interior worlds colliding
