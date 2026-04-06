@@ -14,6 +14,7 @@
     "@sanity/vision": "^5.13.0",
     "@stripe/stripe-js": "^8.9.0",
     "@tailwindcss/typography": "^0.5.19",
+    "embla-carousel-react": "^8.6.0",
     "lucide-react": "^0.577.0",
     "next": "16.1.6",
     "next-sanity": "^12.1.1",
@@ -21,7 +22,8 @@
     "react-dom": "19.2.3",
     "sanity": "^5.13.0",
     "stripe": "^20.4.1",
-    "styled-components": "^6.3.11"
+    "styled-components": "^6.3.11",
+    "yet-another-react-lightbox": "^3.30.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

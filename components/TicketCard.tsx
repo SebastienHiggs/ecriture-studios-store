@@ -18,14 +18,16 @@ export function TicketCard({ ticket }: TicketCardProps) {
   const dateObj = new Date(ticket.date)
 
   return (
-    <div className="flex flex-col md:flex-row gap-8 glass-card overflow-hidden hover:shadow-2xl hover:shadow-[rgba(3,37,66,0.1)] transition-shadow">
+    <div className="flex flex-col md:flex-row glass-card hover:shadow-2xl hover:shadow-[rgba(3,37,66,0.1)] transition-shadow">
       {ticket.imageUrl && (
-        <div className="md:w-1/3 aspect-[4/3] md:aspect-auto bg-[#032542]/40 relative border-r border-white/15">
-          <img
-            src={ticket.imageUrl}
-            alt={ticket.eventName}
-            className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-90"
-          />
+        <div className="md:w-1/3 flex-shrink-0 p-8 pb-0 md:pb-8 md:pr-0">
+          <div className="relative aspect-[4/3] md:aspect-auto md:h-full overflow-hidden">
+            <img
+              src={ticket.imageUrl}
+              alt={ticket.eventName}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
         </div>
       )}
       <div className={`p-8 ${ticket.imageUrl ? 'md:w-2/3' : 'w-full'} flex flex-col justify-center`}>
@@ -45,7 +47,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
           You are invited to step into the fragmented remains of a family home, remembered through the space&apos;s &lsquo;lived in&rsquo; interior. Curated antiques evoke the familiarity, warmth and community forged by the entwining of two souls.
         </p>
 
-        <button className="bg-[#D8CBBA] text-[#032542] border border-white/30 px-8 py-4 rounded-full font-medium w-fit hover:bg-white hover:text-[#032542] shadow-sm hover:shadow-md transition-all font-sans">
+        <button className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium w-fit hover:bg-white/15 transition-all">
           Purchase Ticket
         </button>
       </div>

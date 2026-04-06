@@ -16,7 +16,7 @@ export function AddToCartButton({ product }: { product: any }) {
           imageUrl: product.imageUrl
         })
       }}
-      className="bg-[#D8CBBA] text-[#032542] border border-white/30 px-8 py-5 rounded-full font-medium tracking-wide hover:bg-white hover:text-[#032542] shadow-sm hover:shadow-lg transition-all w-full sm:w-auto text-lg flex items-center justify-center gap-3 backdrop-blur-md font-sans"
+      className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all w-full sm:w-auto flex items-center justify-center gap-3"
     >
       Add to Basket — ${(product.price / 100).toFixed(2)}
     </button>

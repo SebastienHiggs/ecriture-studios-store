@@ -38,6 +38,7 @@ export function Header() {
               <a href="/#collection" className="hover:text-white transition-colors">Shop</a>
               <a href="/#events" className="hover:text-white transition-colors">Tickets</a>
               <a href="/#story" className="hover:text-white transition-colors">Our Story</a>
+              <a href="/#contact" className="hover:text-white transition-colors">Contact</a>
             </nav>
           </div>
 
@@ -89,6 +90,7 @@ export function Header() {
               <a href="/#collection" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Shop Collection</a>
               <a href="/#events" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Experiences</a>
               <a href="/#story" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Our Story</a>
+              <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Contact</a>
             </nav>
 
             <div className="mt-auto text-sm text-white/40 font-light font-sans">

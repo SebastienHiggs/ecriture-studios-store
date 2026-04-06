@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "WebFetch(domain:www.orchardnyc.com)"
+      "WebFetch(domain:www.orchardnyc.com)",
+      "Bash(npm install:*)"
     ]
   }
 }

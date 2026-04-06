@@ -14,7 +14,7 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   return (
     <Link href={`/products/${product.slug}`} className="group flex flex-col items-center">
-      <div className="relative aspect-square w-full">
+      <div className="relative w-full" style={{ aspectRatio: '4/5' }}>
         {product.imageUrl ? (
           <>
             <img
