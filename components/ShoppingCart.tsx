@@ -75,31 +75,31 @@ export function ShoppingCart() {
             items.map((item) => (
               <div key={item._id} className="flex gap-4 glass-panel p-3">
                 {item.imageUrl ? (
-                  <img src={item.imageUrl} alt={item.title} className="w-20 h-20 object-cover rounded-xl bg-white/30 border border-white/40 shadow-sm" />
+                  <img src={item.imageUrl} alt={item.title} className="w-20 h-20 object-cover rounded-xl bg-[#335474]/10 border border-[#335474]/20 shadow-sm" />
                 ) : (
-                  <div className="w-20 h-20 bg-white/40 rounded-xl border border-white/40 flex items-center justify-center shadow-sm">
-                    <ShoppingBag className="w-6 h-6 text-white/40" />
+                  <div className="w-20 h-20 bg-[#335474]/10 rounded-xl border border-[#335474]/20 flex items-center justify-center shadow-sm">
+                    <ShoppingBag className="w-6 h-6 text-[#335474]/40" />
                   </div>
                 )}
 
                 <div className="flex-1 flex flex-col">
                   <div className="flex justify-between items-start">
-                    <h3 className="text-sm font-medium text-white">{item.title}</h3>
-                    <p className="text-sm font-medium ml-4 text-white/80 font-sans">${(item.price / 100).toFixed(2)}</p>
+                    <h3 className="text-sm font-medium text-[#335474]">{item.title}</h3>
+                    <p className="text-sm font-medium ml-4 text-[#335474]/80 font-sans">${(item.price / 100).toFixed(2)}</p>
                   </div>
 
                   <div className="mt-auto flex items-center justify-between">
-                    <div className="flex items-center bg-white/20 border border-white/30 rounded-full shadow-sm overflow-hidden">
+                    <div className="flex items-center bg-[#335474]/10 border border-[#335474]/20 rounded-full shadow-sm overflow-hidden">
                       <button
                         onClick={() => updateQuantity(item._id, item.quantity - 1)}
-                        className="px-2 py-1 text-white hover:bg-white/20 transition-colors"
+                        className="px-2 py-1 text-[#335474] hover:bg-[#335474]/15 transition-colors"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="px-3 text-sm text-white font-medium font-sans">{item.quantity}</span>
+                      <span className="px-3 text-sm text-[#335474] font-medium font-sans">{item.quantity}</span>
                       <button
                         onClick={() => updateQuantity(item._id, item.quantity + 1)}
-                        className="px-2 py-1 text-white hover:bg-white/20 transition-colors"
+                        className="px-2 py-1 text-[#335474] hover:bg-[#335474]/15 transition-colors"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -107,7 +107,7 @@ export function ShoppingCart() {
 
                     <button
                       onClick={() => removeItem(item._id)}
-                      className="text-xs text-white/40 hover:text-red-300 underline underline-offset-2 transition-colors font-sans"
+                      className="text-xs text-[#335474]/50 hover:text-red-400 underline underline-offset-2 transition-colors font-sans"
                     >
                       Remove
                     </button>

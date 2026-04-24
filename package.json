@@ -16,7 +16,7 @@
     "@tailwindcss/typography": "^0.5.19",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^0.577.0",
-    "next": "16.1.6",
+    "next": "^16.1.6",
     "next-sanity": "^12.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",

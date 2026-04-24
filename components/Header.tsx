@@ -35,8 +35,8 @@ export function Header() {
               />
             </Link>
             <nav className="hidden md:flex gap-6 text-sm font-medium text-white/80 font-sans">
-              <a href="/#collection" className="hover:text-white transition-colors">Shop</a>
               <a href="/#events" className="hover:text-white transition-colors">Tickets</a>
+              <a href="/#collection" className="hover:text-white transition-colors">Shop</a>
               <a href="/#story" className="hover:text-white transition-colors">Our Story</a>
               <a href="/#contact" className="hover:text-white transition-colors">Contact</a>
             </nav>
@@ -86,14 +86,14 @@ export function Header() {
               </button>
             </div>
 
-            <nav className="flex flex-col gap-8 text-xl font-light text-white/80 font-sans">
-              <a href="/#collection" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Shop Collection</a>
+            <nav className="flex flex-col gap-8 text-xl font-light text-white/80">
               <a href="/#events" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Experiences</a>
+              <a href="/#collection" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Shop Collection</a>
               <a href="/#story" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Our Story</a>
               <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Contact</a>
             </nav>
 
-            <div className="mt-auto text-sm text-white/40 font-light font-sans">
+            <div className="mt-auto text-sm text-white/40 font-light">
               <p>Ecriture Studios © {new Date().getFullYear()}</p>
             </div>
           </div>

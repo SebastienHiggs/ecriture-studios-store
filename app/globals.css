@@ -52,14 +52,14 @@ body {
   inset: 0;
   z-index: -10;
   background-color: #032542;
-  background-image: url('/sky-bg-mobile.jpg');
+  background-image: url('/background_3.jpg');
   background-size: cover;
   background-position: center;
 }
 
 @media (min-width: 769px) {
   .site-bg {
-    background-image: url('/sky-bg.png');
+    background-image: url('/background_3.jpg');
   }
 }
 
@@ -68,16 +68,16 @@ a, button, input, select, textarea, [role="button"] {
   cursor: url('/logo_cursor.png'), pointer !important;
 }
 
-/* Glassmorphism utilities for the ethereal aesthetic */
+/* Card utilities for the ethereal aesthetic */
 .glass-panel {
-  @apply bg-[#032542]/55 backdrop-blur-md border border-white/15 shadow-sm;
-  outline: 1px solid rgba(255, 255, 255, 0.5);
+  @apply bg-[#f4f0e5] border border-[#335474]/15 shadow-sm text-[#335474];
+  outline: 1px solid rgba(51, 84, 116, 0.3);
   outline-offset: -8px;
 }
 
 .glass-card {
-  @apply bg-[#032542]/55 backdrop-blur-lg border border-white/15 shadow-[0_8px_32px_0_rgba(3,37,66,0.35)];
-  outline: 1px solid rgba(255, 255, 255, 0.5);
+  @apply bg-[#f4f0e5] border border-[#335474]/15 shadow-[0_8px_32px_0_rgba(3,37,66,0.18)] text-[#335474];
+  outline: 1px solid rgba(51, 84, 116, 0.3);
   outline-offset: -8px;
 }
 

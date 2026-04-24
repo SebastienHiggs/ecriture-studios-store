@@ -34,14 +34,14 @@ export default async function ProductPage({ params }: { params: { slug: string }
         {/* Product Details */}
         <div className="lg:w-1/2 flex flex-col justify-center">
           {product.category && (
-            <span className="text-xs font-sans font-semibold tracking-widest text-white/60 uppercase mb-4 block">
+            <span className="text-xs font-sans font-semibold tracking-widest text-[#335474]/60 uppercase mb-4 block">
               {product.category.title}
             </span>
           )}
-          <h1 className="text-4xl sm:text-5xl font-light tracking-wide mb-4 text-white font-serif">{product.title}</h1>
-          <p className="text-2xl font-medium mb-8 text-white font-sans">${(product.price / 100).toFixed(2)}</p>
+          <h1 className="text-4xl sm:text-5xl font-light tracking-wide mb-4 text-[#335474] font-serif">{product.title}</h1>
+          <p className="text-2xl font-medium mb-8 text-[#335474] font-sans">${(product.price / 100).toFixed(2)}</p>
 
-          <div className="prose prose-invert font-light mb-12 whitespace-pre-line leading-relaxed text-white/80">
+          <div className="prose font-light mb-12 whitespace-pre-line leading-relaxed text-[#335474]/80">
             {product.description ? (
               Array.isArray(product.description) ? (
                 <PortableText value={product.description} />
@@ -55,13 +55,13 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
           <AddToCartButton product={product} />
 
-          <div className="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 gap-8 text-sm text-white/70">
+          <div className="mt-12 pt-8 border-t border-[#335474]/15 grid grid-cols-2 gap-8 text-sm text-[#335474]/70">
             <div>
-              <h4 className="font-medium text-white mb-2 tracking-wide font-serif">Shipping & Returns</h4>
+              <h4 className="font-medium text-[#335474] mb-2 tracking-wide font-serif">Shipping & Returns</h4>
               <p className="whitespace-pre-line font-light leading-relaxed">{shippingText}</p>
             </div>
             <div>
-              <h4 className="font-medium text-white mb-2 tracking-wide font-serif">Care Instructions</h4>
+              <h4 className="font-medium text-[#335474] mb-2 tracking-wide font-serif">Care Instructions</h4>
               <p className="whitespace-pre-line font-light leading-relaxed">{careText}</p>
             </div>
           </div>
