@@ -15,7 +15,7 @@ export default async function Home() {
     <div>
 
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section id="hero" className="min-h-[calc(100dvh-4rem)] flex items-center justify-center px-4">
+      <section id="hero" className="min-h-[calc(100dvh-4rem)] flex items-center justify-center px-8">
         <div className="glass-card text-center flex flex-col items-center max-w-2xl mx-auto px-8 py-16 md:px-16 md:py-24">
           <Image
             src="/quadruple_blue_logo_nobg.png"
@@ -49,11 +49,11 @@ export default async function Home() {
 
       {/* ── EVENTS ───────────────────────────────────────────────── */}
       {tickets.length > 0 && (
-        <section id="events" className="py-32 md:py-40 px-6 sm:px-8 lg:px-12">
-          <div className="max-w-5xl mx-auto">
+        <section id="events" className="py-32 md:py-40 px-8 lg:px-12">
+          <div className="max-w-2xl mx-auto">
             <div className="text-center mb-16">
-              <span className="text-xs font-sans font-semibold tracking-widest uppercase text-white/50 block mb-4">Upcoming</span>
-              <h2 className="text-2xl md:text-3xl font-light tracking-widest text-white font-serif">Events & Tickets</h2>
+              <span className="text-xs font-sans font-semibold tracking-widest uppercase text-[#335474]/60 block mb-4">Upcoming</span>
+              <h2 className="text-2xl md:text-3xl font-light tracking-widest text-[#335474] font-serif">Events & Tickets</h2>
             </div>
             <div className="space-y-8">
               {tickets.map((ticket: any) => (
@@ -68,10 +68,10 @@ export default async function Home() {
       <section id="collection" className="py-32 md:py-40 px-6 sm:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="flex justify-between items-baseline mb-16">
-            <h2 className="text-2xl md:text-3xl font-light tracking-widest text-white font-serif">The Collection</h2>
+            <h2 className="text-2xl md:text-3xl font-light tracking-widest text-[#335474] font-serif">The Collection</h2>
             <Link
               href="/shop"
-              className="text-xs font-sans font-medium tracking-widest uppercase text-white/60 border-b border-white/30 pb-0.5 hover:text-white hover:border-white transition-colors"
+              className="text-xs font-sans font-medium tracking-widest uppercase text-[#335474]/70 border-b border-[#335474]/30 pb-0.5 hover:text-[#335474] hover:border-[#335474] transition-colors"
             >
               View All
             </Link>
@@ -92,8 +92,8 @@ export default async function Home() {
       </section>
 
       {/* ── STORY ────────────────────────────────────────────────── */}
-      <section id="story" className="py-32 md:py-40 px-4 sm:px-8 lg:px-12 pb-40">
-        <div className="max-w-3xl mx-auto glass-card p-8 md:p-16 text-center">
+      <section id="story" className="py-32 md:py-40 px-8 lg:px-12 pb-40">
+        <div className="max-w-2xl mx-auto glass-card p-8 md:p-16 text-center">
           <Image
             src="/blue_ecriture_studios_with_logo_nobg.png"
             alt="Ecriture Studios"
@@ -124,8 +124,8 @@ export default async function Home() {
       </section>
 
       {/* ── CONTACT ──────────────────────────────────────────────── */}
-      <section id="contact" className="py-32 md:py-40 px-4 sm:px-8 lg:px-12 pb-40">
-        <div className="max-w-3xl mx-auto glass-card p-8 md:p-16 text-center">
+      <section id="contact" className="py-32 md:py-40 px-8 lg:px-12 pb-40">
+        <div className="max-w-2xl mx-auto glass-card p-8 md:p-16 text-center">
           <h2 className="text-3xl md:text-5xl font-light tracking-wide mb-6 text-[#335474] font-serif">Contact Us</h2>
           <p className="text-[#335474]/80 font-light leading-relaxed mb-10">
             Follow our journey and reach out to us on Instagram.
