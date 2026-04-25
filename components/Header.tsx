@@ -73,7 +73,7 @@ export function Header() {
                 alt="Ecriture Studios"
                 width={1868}
                 height={240}
-                className="h-12 w-auto"
+                className="h-7 w-auto"
               />
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
