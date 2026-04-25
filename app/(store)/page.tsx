@@ -18,11 +18,11 @@ export default async function Home() {
       <section id="hero" className="min-h-[calc(100dvh-4rem)] flex items-center justify-center px-4">
         <div className="glass-card text-center flex flex-col items-center max-w-2xl mx-auto px-8 py-16 md:px-16 md:py-24">
           <Image
-            src="/square-logo-nobg.png"
+            src="/quadruple_blue_logo_nobg.png"
             alt=""
-            width={64}
-            height={64}
-            className="w-14 h-14 mb-8 opacity-80"
+            width={2000}
+            height={1414}
+            className="w-24 h-auto mb-8 opacity-80"
           />
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-light tracking-wide text-[#335474] mb-6 font-serif leading-tight">
             garments <br />in celebration of relationship as sanctuary
@@ -95,11 +95,11 @@ export default async function Home() {
       <section id="story" className="py-32 md:py-40 px-4 sm:px-8 lg:px-12 pb-40">
         <div className="max-w-3xl mx-auto glass-card p-8 md:p-16 text-center">
           <Image
-            src="/medium-logo-nobg.png"
+            src="/blue_ecriture_studios_with_logo_nobg.png"
             alt="Ecriture Studios"
-            width={100}
-            height={60}
-            className="h-16 w-auto mx-auto mb-10 opacity-80"
+            width={2000}
+            height={1414}
+            className="h-20 w-auto mx-auto mb-10 opacity-80"
           />
           <h2 className="text-3xl md:text-5xl font-light tracking-wide mb-10 text-[#335474] font-serif">Our Story</h2>
           <div className="space-y-6 font-light leading-relaxed text-left">

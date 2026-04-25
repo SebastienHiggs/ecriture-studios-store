@@ -13,43 +13,42 @@ export function Header() {
 
   return (
     <>
-    <header className="fixed top-0 w-full bg-[#032542]/50 backdrop-blur-lg z-40 border-b border-white/15 shadow-sm transition-all duration-300">
+    <header className="fixed top-0 w-full bg-[#faf7ef] z-40 border-b border-[#335474]/15 shadow-sm transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center gap-4 md:gap-8">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="md:hidden p-2 -ml-2 text-white hover:bg-white/10 rounded-full transition-all flex items-center justify-center cursor-pointer"
+              className="md:hidden p-2 -ml-2 text-[#335474] hover:bg-[#335474]/10 rounded-full transition-all flex items-center justify-center cursor-pointer"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
             <Link href="/" className="hover:opacity-70 transition-opacity">
               <Image
-                src="/wide-logo-nobg.png"
+                src="/blue_ecriture_studios_with_stars_nobg.png"
                 alt="Ecriture Studios"
-                width={180}
-                height={36}
+                width={1868}
+                height={240}
                 className="h-8 w-auto"
-                style={{ filter: 'brightness(0) invert(1)' }}
               />
             </Link>
-            <nav className="hidden md:flex gap-6 text-sm font-medium text-white/80 font-sans">
-              <a href="/#events" className="hover:text-white transition-colors">Tickets</a>
-              <a href="/#collection" className="hover:text-white transition-colors">Shop</a>
-              <a href="/#story" className="hover:text-white transition-colors">Our Story</a>
-              <a href="/#contact" className="hover:text-white transition-colors">Contact</a>
+            <nav className="hidden md:flex gap-6 text-sm font-medium text-[#335474]/80 font-sans">
+              <a href="/#events" className="hover:text-[#335474] transition-colors">Tickets</a>
+              <a href="/#collection" className="hover:text-[#335474] transition-colors">Shop</a>
+              <a href="/#story" className="hover:text-[#335474] transition-colors">Our Story</a>
+              <a href="/#contact" className="hover:text-[#335474] transition-colors">Contact</a>
             </nav>
           </div>
 
           <div className="flex items-center">
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2 text-white hover:bg-white/10 rounded-full transition-all flex items-center justify-center cursor-pointer"
+              className="relative p-2 text-[#335474] hover:bg-[#335474]/10 rounded-full transition-all flex items-center justify-center cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" />
               {itemCount > 0 && (
-                <span className="absolute top-0 right-0 bg-[#8697A6] text-white shadow-sm text-[10px] sm:text-xs w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center font-medium translate-x-1/4 -translate-y-1/4">
+                <span className="absolute top-0 right-0 bg-[#335474] text-[#faf7ef] shadow-sm text-[10px] sm:text-xs w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center font-medium translate-x-1/4 -translate-y-1/4">
                   {itemCount}
                 </span>
               )}
@@ -70,12 +69,11 @@ export function Header() {
           <div className="relative w-4/5 max-w-sm bg-[#032542]/80 backdrop-blur-xl border-r border-white/15 shadow-2xl h-full flex flex-col pt-6 pb-8 px-6 animate-slide-in-left">
             <div className="flex items-center justify-between mb-12">
               <Image
-                src="/medium-logo-nobg.png"
+                src="/blue_ecriture_studios_with_stars_nobg.png"
                 alt="Ecriture Studios"
-                width={100}
-                height={60}
+                width={1868}
+                height={240}
                 className="h-12 w-auto"
-                style={{ filter: 'brightness(0) invert(1)' }}
               />
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
