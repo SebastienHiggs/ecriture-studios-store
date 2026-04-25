@@ -104,16 +104,20 @@ export default async function Home() {
           <h2 className="text-3xl md:text-5xl font-light tracking-wide mb-10 text-[#335474] font-serif">Our Story</h2>
           <div className="space-y-6 font-light leading-relaxed text-left">
             <p className="text-lg text-[#335474] font-normal text-center leading-relaxed">
-              Ecriture Studios is a song of praise — a meditation on the word through the medium of bridal garments.
+              Ecriture Studios is a song of praise; a meditation on the word through the medium of bridal garments.
             </p>
             <p className="text-[#335474]/80">
-              We are concerned with the spiritual space that the viewer inhabits. Garments in celebration of relationship as sanctuary, and the beauty of interior worlds colliding.
+              Our bridal garments celebrate the beauty of interior worlds colliding; a sanctuary space crafted through relationship.
             </p>
+            <div className="text-[#335474]/80 text-center italic space-y-1">
+              <p>Ecriture is&hellip;</p>
+              <p>celestial / ethereal / heavenly / serene</p>
+              <p>girly / vintage / romantic</p>
+              <p>suggestive / intimate</p>
+              <p>concerned with the sacred space the wearer and the viewer inhabits</p>
+            </div>
             <p className="text-[#335474]/80">
-              Our event &ldquo;A Mother&apos;s Wardrobe&rdquo; is an intimate collection of vintage garments; the fabric pages through which a generation&apos;s personal history unfolds. You are invited to step into the fragmented remains of a family home, remembered through the space&apos;s &lsquo;lived in&rsquo; interior. Curated antiques evoke the familiarity, warmth and community forged by the entwining of two souls.
-            </p>
-            <p className="text-[#335474]/80">
-              Everything within this world — from the decor to the packaging — is an extension of this ethos; tactile, nostalgic, handmade with the love and care of a home cooked meal, a crocheted blanket, a toy made from cereal boxes and magazine cutouts. These objects are sigils carrying the fingerprints and stories hidden deep within us.
+              Everything from the interior decor to the packaging is an extension of this unique world; nostalgic, tactile and handmade with the love and care of a home cooked meal, a crochet blanket or a toy made from cereal boxes. These objects are sigils carrying stories and fingerprints hidden deep inside us.
             </p>
           </div>
         </div>

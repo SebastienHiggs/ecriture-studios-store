@@ -66,7 +66,7 @@ export function Header() {
             onClick={() => setIsMobileMenuOpen(false)}
           />
 
-          <div className="relative w-4/5 max-w-sm bg-[#032542]/80 backdrop-blur-xl border-r border-white/15 shadow-2xl h-full flex flex-col pt-6 pb-8 px-6 animate-slide-in-left">
+          <div className="relative w-4/5 max-w-sm bg-[#f7f5f2] border-r border-[#335474]/15 shadow-2xl h-full flex flex-col pt-6 pb-8 px-6 animate-slide-in-left">
             <div className="flex items-center justify-between mb-12">
               <Image
                 src="/blue_ecriture_studios_with_stars_nobg.png"
@@ -77,21 +77,21 @@ export function Header() {
               />
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 -mr-2 text-white/60 hover:text-white rounded-full hover:bg-white/10 transition-colors"
+                className="p-2 -mr-2 text-[#335474]/70 hover:text-[#335474] rounded-full hover:bg-[#335474]/10 transition-colors"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <nav className="flex flex-col gap-8 text-xl font-light text-white/80">
-              <a href="/#events" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Experiences</a>
-              <a href="/#collection" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Shop Collection</a>
-              <a href="/#story" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Our Story</a>
-              <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-white transition-colors border-b border-white/15 pb-4">Contact</a>
+            <nav className="flex flex-col gap-8 text-xl font-light text-[#335474]">
+              <a href="/#events" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#335474]/70 transition-colors border-b border-[#335474]/15 pb-4">Experiences</a>
+              <a href="/#collection" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#335474]/70 transition-colors border-b border-[#335474]/15 pb-4">Shop Collection</a>
+              <a href="/#story" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#335474]/70 transition-colors border-b border-[#335474]/15 pb-4">Our Story</a>
+              <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#335474]/70 transition-colors border-b border-[#335474]/15 pb-4">Contact</a>
             </nav>
 
-            <div className="mt-auto text-sm text-white/40 font-light">
+            <div className="mt-auto text-sm text-[#335474]/50 font-light">
               <p>Ecriture Studios © {new Date().getFullYear()}</p>
             </div>
           </div>
