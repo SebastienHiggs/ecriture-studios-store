@@ -2,29 +2,19 @@
 
 import React from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { X, Minus, Plus, ShoppingBag } from 'lucide-react'
 import { useCart } from './CartProvider'
 
 export function ShoppingCart() {
   const { isCartOpen, setIsCartOpen, items, updateQuantity, removeItem, cartTotal } = useCart()
+  const router = useRouter()
 
   if (!isCartOpen) return null
 
-  const handleCheckout = async () => {
-    try {
-      const response = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items }),
-      })
-      const data = await response.json()
-      if (data.url) {
-        window.location.href = data.url
-      }
-    } catch (error) {
-      console.error('Checkout error:', error)
-      alert('Failed to initiate checkout process.')
-    }
+  const handleCheckout = () => {
+    setIsCartOpen(false)
+    router.push('/checkout')
   }
 
   return (

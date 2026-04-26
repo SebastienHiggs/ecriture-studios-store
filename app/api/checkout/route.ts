@@ -1,25 +1,38 @@
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
-// Initialize Stripe with secret key (if null in dev, this will fail gracefully but it needs an env var for prod)
+
 const stripeKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder'
 const stripe = new Stripe(stripeKey, {
   apiVersion: '2026-02-25.clover',
 })
 
+interface IncomingItem {
+  _id: string
+  title: string
+  price: number
+  quantity: number
+  imageUrl?: string
+  stripePriceId?: string
+}
+
 export async function POST(req: Request) {
   try {
-    const { items } = await req.json()
+    const { items } = (await req.json()) as { items: IncomingItem[] }
 
     if (!items || items.length === 0) {
       return NextResponse.json({ error: 'No items in cart' }, { status: 400 })
     }
 
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
-      mode: 'payment',
-      line_items: items.map((item: any) => ({
+    const lineItems = items.map((item) => {
+      if (item.stripePriceId) {
+        return {
+          price: item.stripePriceId,
+          quantity: item.quantity,
+        }
+      }
+      return {
         price_data: {
-          currency: 'usd',
+          currency: 'aud',
           product_data: {
             name: item.title,
             images: item.imageUrl ? [item.imageUrl] : [],
@@ -27,17 +40,25 @@ export async function POST(req: Request) {
           unit_amount: item.price,
         },
         quantity: item.quantity,
-      })),
-      success_url: `${req.headers.get('origin')}/success`,
-      cancel_url: `${req.headers.get('origin')}/`,
+      }
+    })
+
+    const origin = req.headers.get('origin') ?? ''
+
+    const session = await stripe.checkout.sessions.create({
+      ui_mode: 'embedded',
+      mode: 'payment',
+      line_items: lineItems,
+      return_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
       shipping_address_collection: {
-        allowed_countries: ['US', 'CA', 'GB', 'AU'],
+        allowed_countries: ['AU', 'NZ', 'US', 'CA', 'GB'],
       },
     })
 
-    return NextResponse.json({ url: session.url })
-  } catch (error: any) {
+    return NextResponse.json({ clientSecret: session.client_secret })
+  } catch (error) {
     console.error('Stripe checkout error:', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    const message = error instanceof Error ? error.message : 'Checkout failed'
+    return NextResponse.json({ error: message }, { status: 500 })
   }
 }

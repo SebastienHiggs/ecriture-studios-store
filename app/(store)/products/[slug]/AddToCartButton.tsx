@@ -13,7 +13,8 @@ export function AddToCartButton({ product }: { product: any }) {
           title: product.title,
           price: product.price,
           quantity: 1,
-          imageUrl: product.imageUrl
+          imageUrl: product.imageUrl,
+          stripePriceId: product.stripePriceId,
         })
       }}
       className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all w-full sm:w-auto flex items-center justify-center gap-3"

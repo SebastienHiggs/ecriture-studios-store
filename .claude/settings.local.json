@@ -8,7 +8,8 @@
       "Bash(gh pr *)",
       "PowerShell(gh pr view --json title,body,number,url)",
       "PowerShell(npm run *)",
-      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -First 30)"
+      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -First 30)",
+      "Bash(npm run *)"
     ]
   }
 }

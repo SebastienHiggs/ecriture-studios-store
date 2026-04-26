@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { PortableText } from '@portabletext/react'
+import { useCart } from './CartProvider'
 
 interface TicketCardProps {
   ticket: {
@@ -10,6 +11,7 @@ interface TicketCardProps {
     slug: string
     date: string
     price: number
+    stripePriceId?: string
     description?: any
     imageUrl?: string
   }
@@ -17,6 +19,18 @@ interface TicketCardProps {
 
 export function TicketCard({ ticket }: TicketCardProps) {
   const dateObj = new Date(ticket.date)
+  const { addItem } = useCart()
+
+  const handlePurchase = () => {
+    addItem({
+      _id: ticket._id,
+      title: ticket.eventName,
+      price: ticket.price,
+      quantity: 1,
+      imageUrl: ticket.imageUrl,
+      stripePriceId: ticket.stripePriceId,
+    })
+  }
 
   return (
     <div className="flex flex-col md:flex-row glass-card hover:shadow-2xl hover:shadow-[rgba(3,37,66,0.15)] transition-shadow">
@@ -50,7 +64,10 @@ export function TicketCard({ ticket }: TicketCardProps) {
           </div>
         )}
 
-        <button className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium w-fit hover:bg-[#335474]/10 transition-all">
+        <button
+          onClick={handlePurchase}
+          className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium w-fit hover:bg-[#335474]/10 transition-all"
+        >
           Purchase Ticket
         </button>
       </div>

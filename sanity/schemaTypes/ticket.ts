@@ -42,6 +42,13 @@ export const ticketType = defineType({
       validation: (Rule) => Rule.required().integer().min(0),
     }),
     defineField({
+      name: 'stripePriceId',
+      title: 'Stripe Price ID',
+      type: 'string',
+      description:
+        'Optional. Paste the Stripe Price ID (starts with "price_") to charge via the Stripe catalog. If empty, Stripe receives the price above inline.',
+    }),
+    defineField({
       name: 'description',
       title: 'Description',
       type: 'array',

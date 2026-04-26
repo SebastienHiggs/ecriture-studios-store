@@ -10,6 +10,7 @@ export const getTicketsQuery = groq`
     "slug": slug.current,
     date,
     price,
+    stripePriceId,
     description,
     "imageUrl": image.asset->url
   }
@@ -23,6 +24,7 @@ export const getAccessoriesQuery = groq`
     title,
     "slug": slug.current,
     price,
+    stripePriceId,
     description,
     "imageUrl": primaryImage.asset->url,
     "secondaryImageUrl": secondaryImage.asset->url
@@ -37,6 +39,7 @@ export const getAllProductsQuery = groq`
     title,
     "slug": slug.current,
     price,
+    stripePriceId,
     description,
     "imageUrl": primaryImage.asset->url,
     "secondaryImageUrl": secondaryImage.asset->url
@@ -50,6 +53,7 @@ export const getProductBySlugQuery = groq`
     title,
     "slug": slug.current,
     price,
+    stripePriceId,
     description,
     shippingReturns,
     careInstructions,
