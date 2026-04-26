@@ -34,7 +34,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="w-full h-full" />
         )}
       </div>
-      <span className="mt-3 text-sm text-center text-white font-light">{product.title}</span>
+      <span className="mt-3 text-sm text-center text-[#335474] font-light">{product.title}</span>
     </Link>
   )
 }

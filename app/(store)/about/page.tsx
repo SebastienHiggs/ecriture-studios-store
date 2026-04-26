@@ -3,9 +3,9 @@ export default function AboutPage() {
     <div className="pt-24 pb-32">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="glass-card p-6 md:p-16">
-          <h1 className="text-4xl md:text-6xl font-light tracking-wide mb-10 text-[#335474] font-serif">Our Story</h1>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-wide mb-10 text-[#335474] font-sans">Our Story</h1>
           <div className="prose prose-lg mx-auto font-light leading-relaxed">
-            <p className="mb-8 text-xl text-[#335474] font-normal leading-relaxed text-center">
+            <p className="mb-6 text-[#335474]/80">
               Ecriture Studios is a song of praise — a meditation on the word through the medium of bridal garments.
             </p>
             <p className="mb-6 text-[#335474]/80">

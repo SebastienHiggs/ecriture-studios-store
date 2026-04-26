@@ -18,13 +18,13 @@ export default async function Home() {
       <section id="hero" className="min-h-[calc(100dvh-4rem)] flex items-center justify-center px-8">
         <div className="glass-card text-center flex flex-col items-center max-w-2xl mx-auto px-8 py-16 md:px-16 md:py-24">
           <Image
-            src="/quadruple_blue_logo_nobg.png"
+            src="/triple_blue_logo_nobg.png"
             alt=""
             width={2000}
             height={1414}
             className="w-24 h-auto mb-8 opacity-80"
           />
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-light tracking-wide text-[#335474] mb-6 font-serif leading-tight">
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-wide text-[#335474] mb-6 font-sans leading-tight">
             garments <br />in celebration of relationship as sanctuary
           </h1>
           <p className="text-base md:text-lg text-[#335474]/80 max-w-sm mb-10 font-light italic leading-relaxed">
@@ -36,12 +36,6 @@ export default async function Home() {
               className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium hover:bg-[#335474]/10 transition-all text-center text-sm tracking-wide w-full sm:w-auto"
             >
               Shop Collection
-            </a>
-            <a
-              href="#story"
-              className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium hover:bg-[#335474]/10 transition-all text-center text-sm tracking-wide w-full sm:w-auto"
-            >
-              Our Story
             </a>
           </div>
         </div>
@@ -95,15 +89,15 @@ export default async function Home() {
       <section id="story" className="py-32 md:py-40 px-8 lg:px-12 pb-40">
         <div className="max-w-2xl mx-auto glass-card p-8 md:p-16 text-center">
           <Image
-            src="/blue_ecriture_studios_with_logo_nobg.png"
+            src="/triple_blue_logo_nobg.png"
             alt="Ecriture Studios"
             width={2000}
             height={1414}
             className="h-20 w-auto mx-auto mb-10 opacity-80"
           />
-          <h2 className="text-3xl md:text-5xl font-light tracking-wide mb-10 text-[#335474] font-serif">Our Story</h2>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-wide mb-10 text-[#335474] font-sans">Our Story</h2>
           <div className="space-y-6 font-light leading-relaxed text-left">
-            <p className="text-lg text-[#335474] font-normal text-center leading-relaxed">
+            <p className="text-[#335474]/80">
               Ecriture Studios is a song of praise; a meditation on the word through the medium of bridal garments.
             </p>
             <p className="text-[#335474]/80">
@@ -126,7 +120,7 @@ export default async function Home() {
       {/* ── CONTACT ──────────────────────────────────────────────── */}
       <section id="contact" className="py-32 md:py-40 px-8 lg:px-12 pb-40">
         <div className="max-w-2xl mx-auto glass-card p-8 md:p-16 text-center">
-          <h2 className="text-3xl md:text-5xl font-light tracking-wide mb-6 text-[#335474] font-serif">Contact Us</h2>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-wide mb-6 text-[#335474] font-sans">Contact Us</h2>
           <p className="text-[#335474]/80 font-light leading-relaxed mb-10">
             Follow our journey and reach out to us on Instagram.
           </p>
