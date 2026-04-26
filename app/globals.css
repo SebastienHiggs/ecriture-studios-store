@@ -42,7 +42,8 @@ body {
   color: var(--foreground);
   /* EB Garamond → body text and descriptions */
   font-family: var(--font-eb-garamond), Georgia, serif;
-  cursor: url('/logo_cursor.png'), auto;
+  /* Custom cursor — disabled. Re-enable by uncommenting the line below. */
+  /* cursor: url('/logo_cursor.png'), auto; */
 }
 
 /* Fixed background div — stays put on mobile regardless of URL bar */
@@ -63,10 +64,13 @@ body {
   }
 }
 
-/* Force the custom cursor on interactive elements to override Tailwind's base styles */
+/* Force the custom cursor on interactive elements to override Tailwind's base styles.
+   Disabled — re-enable by uncommenting the rule below. */
+/*
 a, button, input, select, textarea, [role="button"] {
   cursor: url('/logo_cursor.png'), pointer !important;
 }
+*/
 
 /* Card utilities for the ethereal aesthetic */
 .glass-panel,

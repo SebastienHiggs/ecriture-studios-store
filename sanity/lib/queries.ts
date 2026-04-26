@@ -3,7 +3,8 @@ import { groq } from 'next-sanity'
 // Fetch upcoming tickets (date >= now). Past events are intentionally excluded
 // from the public listings; the Studio still shows everything.
 export const getTicketsQuery = groq`
-  *[_type == "ticket" && date >= now()] | order(date asc) {
+  *[_type == "ticket" && date >= now()]
+    | order(coalesce(displayOrder, 9999) asc, date asc) {
     _id,
     eventName,
     "slug": slug.current,

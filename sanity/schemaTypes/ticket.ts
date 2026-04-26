@@ -28,6 +28,13 @@ export const ticketType = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'displayOrder',
+      title: 'Display Order',
+      type: 'number',
+      description: 'Lower numbers appear first. Leave blank to sort by event date.',
+      validation: (Rule) => Rule.integer().min(0),
+    }),
+    defineField({
       name: 'price',
       title: 'Price (in cents)',
       type: 'number',
