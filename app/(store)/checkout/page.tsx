@@ -58,7 +58,7 @@ export default function CheckoutPage() {
         </p>
       </div>
 
-      <div className="glass-card p-4 md:p-6">
+      <div className="bg-[#f7f5f2] p-4 md:p-6 shadow-[0_8px_32px_0_rgba(3,37,66,0.18)]">
         <EmbeddedCheckoutProvider
           stripe={getStripe()}
           options={{ fetchClientSecret }}
