@@ -9,6 +9,7 @@ export const categoryType = defineType({
       name: 'title',
       title: 'Title',
       type: 'string',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'slug',
@@ -18,6 +19,7 @@ export const categoryType = defineType({
         source: 'title',
         maxLength: 96,
       },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'description',
@@ -25,4 +27,16 @@ export const categoryType = defineType({
       type: 'text',
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      description: 'description',
+    },
+    prepare({ title, description }) {
+      return {
+        title: title || 'Untitled category',
+        subtitle: description,
+      }
+    },
+  },
 })

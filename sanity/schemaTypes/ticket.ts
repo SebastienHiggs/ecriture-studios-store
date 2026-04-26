@@ -9,6 +9,7 @@ export const ticketType = defineType({
       name: 'eventName',
       title: 'Event Name',
       type: 'string',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'slug',
@@ -18,17 +19,20 @@ export const ticketType = defineType({
         source: 'eventName',
         maxLength: 96,
       },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'date',
       title: 'Event Date & Time',
       type: 'datetime',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'price',
       title: 'Price (in cents)',
       type: 'number',
       description: 'The price in cents (e.g., 5000 = $50.00)',
+      validation: (Rule) => Rule.required().integer().min(0),
     }),
     defineField({
       name: 'description',
@@ -43,4 +47,28 @@ export const ticketType = defineType({
       options: { hotspot: true },
     }),
   ],
+  preview: {
+    select: {
+      title: 'eventName',
+      date: 'date',
+      price: 'price',
+      media: 'image',
+    },
+    prepare({ title, date, price, media }) {
+      const formattedPrice =
+        typeof price === 'number' ? `$${(price / 100).toFixed(2)}` : 'No price'
+      const formattedDate = date
+        ? new Date(date).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          })
+        : 'No date'
+      return {
+        title: title || 'Untitled event',
+        subtitle: `${formattedDate} · ${formattedPrice}`,
+        media,
+      }
+    },
+  },
 })

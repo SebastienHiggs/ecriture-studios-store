@@ -5,5 +5,5 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true, // Set to false if statically generating pages, using ISR or tag-based revalidation
+  useCdn: false, // Pages use ISR (`export const revalidate`), so prefer fresh reads over the CDN's ~60s cache
 })

@@ -15,7 +15,8 @@ export const getTicketsQuery = groq`
 
 // Fetch all accessory products
 export const getAccessoriesQuery = groq`
-  *[_type == "product" && category->title match "Accessor*"] | order(_createdAt desc) {
+  *[_type == "product" && category->slug.current == "accessories"]
+    | order(coalesce(displayOrder, 9999) asc, _createdAt desc) {
     _id,
     title,
     "slug": slug.current,
@@ -28,7 +29,8 @@ export const getAccessoriesQuery = groq`
 
 // Fetch all products
 export const getAllProductsQuery = groq`
-  *[_type == "product"] | order(_createdAt desc) {
+  *[_type == "product"]
+    | order(coalesce(displayOrder, 9999) asc, _createdAt desc) {
     _id,
     title,
     "slug": slug.current,
