@@ -1,8 +1,9 @@
 import { groq } from 'next-sanity'
 
-// Fetch all tickets
+// Fetch upcoming tickets (date >= now). Past events are intentionally excluded
+// from the public listings; the Studio still shows everything.
 export const getTicketsQuery = groq`
-  *[_type == "ticket"] | order(date asc) {
+  *[_type == "ticket" && date >= now()] | order(date asc) {
     _id,
     eventName,
     "slug": slug.current,
@@ -15,7 +16,8 @@ export const getTicketsQuery = groq`
 
 // Fetch all accessory products
 export const getAccessoriesQuery = groq`
-  *[_type == "product" && category->title match "Accessor*"] | order(_createdAt desc) {
+  *[_type == "product" && category->slug.current == "accessories"]
+    | order(coalesce(displayOrder, 9999) asc, _createdAt desc) {
     _id,
     title,
     "slug": slug.current,
@@ -28,7 +30,8 @@ export const getAccessoriesQuery = groq`
 
 // Fetch all products
 export const getAllProductsQuery = groq`
-  *[_type == "product"] | order(_createdAt desc) {
+  *[_type == "product"]
+    | order(coalesce(displayOrder, 9999) asc, _createdAt desc) {
     _id,
     title,
     "slug": slug.current,
@@ -51,7 +54,7 @@ export const getProductBySlugQuery = groq`
     careInstructions,
     "imageUrl": primaryImage.asset->url,
     "secondaryImageUrl": secondaryImage.asset->url,
-    "gallery": gallery[].asset->url,
+    "gallery": gallery[]{ "url": asset->url, alt },
     category->{
         title
     }

@@ -9,6 +9,7 @@ export const productType = defineType({
       name: 'title',
       title: 'Title',
       type: 'string',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'slug',
@@ -18,11 +19,20 @@ export const productType = defineType({
         source: 'title',
         maxLength: 96,
       },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'displayOrder',
+      title: 'Display Order',
+      type: 'number',
+      description: 'Lower numbers appear first. Leave blank to sort by date created.',
+      validation: (Rule) => Rule.integer().min(0),
     }),
     defineField({
       name: 'description',
       title: 'Description',
-      type: 'text',
+      type: 'array',
+      of: [{ type: 'block' }],
       description: 'A short description of the product',
     }),
     defineField({
@@ -30,6 +40,7 @@ export const productType = defineType({
       title: 'Price (in cents)',
       type: 'number',
       description: 'The price in cents (e.g., 2000 = $20.00)',
+      validation: (Rule) => Rule.required().integer().min(0),
     }),
     defineField({
       name: 'primaryImage',
@@ -37,6 +48,7 @@ export const productType = defineType({
       type: 'image',
       options: { hotspot: true },
       description: 'Main image shown in the product listing grid',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'secondaryImage',
@@ -49,7 +61,20 @@ export const productType = defineType({
       name: 'gallery',
       title: 'Product Gallery',
       type: 'array',
-      of: [{ type: 'image', options: { hotspot: true } }],
+      of: [
+        {
+          type: 'image',
+          options: { hotspot: true },
+          fields: [
+            {
+              name: 'alt',
+              title: 'Alt text',
+              type: 'string',
+              description: 'Describe the image for screen readers and search engines',
+            },
+          ],
+        },
+      ],
       description: 'Additional images shown inside the individual product page',
     }),
     defineField({
@@ -71,4 +96,21 @@ export const productType = defineType({
       description: 'Instructions on how to care for the product. Leave empty to use defaults.',
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      price: 'price',
+      media: 'primaryImage',
+      category: 'category.title',
+    },
+    prepare({ title, price, media, category }) {
+      const formattedPrice =
+        typeof price === 'number' ? `$${(price / 100).toFixed(2)}` : 'No price'
+      return {
+        title: title || 'Untitled product',
+        subtitle: category ? `${category} · ${formattedPrice}` : formattedPrice,
+        media,
+      }
+    },
+  },
 })

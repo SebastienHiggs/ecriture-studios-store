@@ -4,7 +4,11 @@
       "WebFetch(domain:www.orchardnyc.com)",
       "Bash(npm install:*)",
       "Bash(node -e \"const sizeOf = require\\('image-size'\\); ['blue_ecriture_studios_with_stars_nobg.png','quadruple_blue_logo_nobg.png','blue_ecriture_studios_with_logo_nobg.png'].forEach\\(f => { const d = sizeOf\\('public/'+f\\); console.log\\(f, d.width+'x'+d.height\\); }\\);\")",
-      "Bash(node *)"
+      "Bash(node *)",
+      "Bash(gh pr *)",
+      "PowerShell(gh pr view --json title,body,number,url)",
+      "PowerShell(npm run *)",
+      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -First 30)"
     ]
   }
 }
