@@ -26,7 +26,7 @@ export function ShoppingCart() {
       />
 
       {/* Slide-over panel */}
-      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#032542]/80 backdrop-blur-xl border-l border-white/15 shadow-2xl shadow-[rgba(3,37,66,0.3)] flex flex-col transform transition-transform duration-300 ease-in-out">
+      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#56738C]/80 backdrop-blur-xl border-l border-white/15 shadow-2xl shadow-[rgba(3,37,66,0.3)] flex flex-col transform transition-transform duration-300 ease-in-out">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/15">
           <Image
@@ -110,7 +110,7 @@ export function ShoppingCart() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="border-t border-white/15 px-6 py-6 bg-[#032542]/40 backdrop-blur-md">
+          <div className="border-t border-white/15 px-6 py-6 bg-[#56738C]/40 backdrop-blur-md">
             <div className="flex justify-between text-base font-medium mb-4 text-white">
               <p>Subtotal</p>
               <p className="font-sans">${(cartTotal / 100).toFixed(2)}</p>
