@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { PortableText } from '@portabletext/react'
 
 interface TicketCardProps {
   ticket: {
@@ -43,9 +44,11 @@ export function TicketCard({ ticket }: TicketCardProps) {
           </div>
         </div>
 
-        <p className="text-[#335474]/80 mb-8 max-w-2xl font-light">
-          You are invited to step into the fragmented remains of a family home, remembered through the space&apos;s &lsquo;lived in&rsquo; interior. Curated antiques evoke the familiarity, warmth and community forged by the entwining of two souls.
-        </p>
+        {ticket.description && (
+          <div className="text-[#335474]/80 mb-8 max-w-2xl font-light prose prose-sm prose-p:my-2">
+            <PortableText value={ticket.description} />
+          </div>
+        )}
 
         <button className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium w-fit hover:bg-[#335474]/10 transition-all">
           Purchase Ticket
