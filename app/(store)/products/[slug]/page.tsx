@@ -4,16 +4,19 @@ import { notFound } from 'next/navigation'
 import { AddToCartButton } from './AddToCartButton'
 import { PortableText } from '@portabletext/react'
 import { ProductGallery } from '@/components/ProductGallery'
+import { withStripePrice } from '@/lib/stripe-server'
 
 export const revalidate = 60
 
 export default async function ProductPage({ params }: { params: { slug: string } }) {
   const { slug } = await params
-  const product = await client.fetch(getProductBySlugQuery, { slug })
+  const fetched = await client.fetch(getProductBySlugQuery, { slug })
 
-  if (!product) {
+  if (!fetched) {
     notFound()
   }
+
+  const product = await withStripePrice(fetched) ?? fetched
 
   const shippingText = product.shippingReturns || 'Complimentary shipping. Free returns within 30 days.'
   const careText = product.careInstructions || 'Wipe clean only. Avoid prolonged exposure to harsh moisture.'

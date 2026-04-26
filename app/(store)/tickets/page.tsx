@@ -1,11 +1,12 @@
 import { client } from '@/sanity/lib/client'
 import { getTicketsQuery } from '@/sanity/lib/queries'
 import { TicketCard } from '@/components/TicketCard'
+import { withStripePrices } from '@/lib/stripe-server'
 
 export const revalidate = 60
 
 export default async function TicketsPage() {
-  const tickets = await client.fetch(getTicketsQuery)
+  const tickets = await withStripePrices(await client.fetch(getTicketsQuery))
 
   return (
     <div className="pt-24 pb-32 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

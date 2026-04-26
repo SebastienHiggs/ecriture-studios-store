@@ -37,9 +37,10 @@ export const productType = defineType({
     }),
     defineField({
       name: 'price',
-      title: 'Price (in cents)',
+      title: 'Fallback Price (in cents)',
       type: 'number',
-      description: 'The price in cents (e.g., 2000 = $20.00)',
+      description:
+        'Only used when Stripe Price ID below is empty. When a Stripe Price ID is set, the live Stripe price is used everywhere — both for display and for charging — and this value is ignored. In cents (e.g., 2000 = $20.00).',
       validation: (Rule) => Rule.required().integer().min(0),
     }),
     defineField({
@@ -47,7 +48,7 @@ export const productType = defineType({
       title: 'Stripe Price ID',
       type: 'string',
       description:
-        'Optional. Paste the Stripe Price ID (starts with "price_") to charge via the Stripe catalog. If empty, Stripe receives the price above inline.',
+        'Recommended. Paste the Stripe Price ID (starts with "price_") from your Stripe dashboard. When set, this overrides the fallback price above for both display and checkout.',
     }),
     defineField({
       name: 'primaryImage',
