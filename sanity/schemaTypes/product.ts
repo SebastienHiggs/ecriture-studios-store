@@ -61,7 +61,20 @@ export const productType = defineType({
       name: 'gallery',
       title: 'Product Gallery',
       type: 'array',
-      of: [{ type: 'image', options: { hotspot: true } }],
+      of: [
+        {
+          type: 'image',
+          options: { hotspot: true },
+          fields: [
+            {
+              name: 'alt',
+              title: 'Alt text',
+              type: 'string',
+              description: 'Describe the image for screen readers and search engines',
+            },
+          ],
+        },
+      ],
       description: 'Additional images shown inside the individual product page',
     }),
     defineField({

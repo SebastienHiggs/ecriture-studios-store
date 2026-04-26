@@ -6,8 +6,13 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Lightbox from 'yet-another-react-lightbox'
 import 'yet-another-react-lightbox/styles.css'
 
+interface GalleryImage {
+  src: string
+  alt: string
+}
+
 interface ProductGalleryProps {
-  images: string[]
+  images: GalleryImage[]
   title: string
 }
 
@@ -35,7 +40,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
     )
   }
 
-  const slides = images.map(src => ({ src }))
+  const slides = images.map(({ src, alt }) => ({ src, alt }))
 
   return (
     <>
@@ -45,7 +50,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
         <div className="relative group">
           <div className="overflow-hidden cursor-zoom-in" ref={emblaRef}>
             <div className="flex">
-              {images.map((url, i) => (
+              {images.map(({ src, alt }, i) => (
                 <div
                   key={i}
                   className="flex-[0_0_100%] min-w-0"
@@ -53,8 +58,8 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
                 >
                   <div className="aspect-square bg-white overflow-hidden">
                     <img
-                      src={url}
-                      alt={`${title} ${i + 1}`}
+                      src={src}
+                      alt={alt || `${title} ${i + 1}`}
                       className="w-full h-full object-cover select-none"
                       draggable={false}
                     />
@@ -103,7 +108,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
         {/* Thumbnails */}
         {images.length > 1 && (
           <div className="flex gap-2 overflow-x-auto pb-1">
-            {images.map((url, i) => (
+            {images.map(({ src, alt }, i) => (
               <button
                 key={i}
                 onClick={() => scrollTo(i)}
@@ -113,7 +118,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
                     : 'opacity-50 hover:opacity-80'
                 }`}
               >
-                <img src={url} alt={`${title} ${i + 1}`} className="w-full h-full object-cover" />
+                <img src={src} alt={alt || `${title} ${i + 1}`} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>

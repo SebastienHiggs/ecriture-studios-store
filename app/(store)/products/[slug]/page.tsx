@@ -17,7 +17,13 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
   const shippingText = product.shippingReturns || 'Complimentary shipping. Free returns within 30 days.'
   const careText = product.careInstructions || 'Wipe clean only. Avoid prolonged exposure to harsh moisture.'
-  const gallery: string[] = product.gallery ?? []
+  const gallery: { url: string; alt?: string }[] = product.gallery ?? []
+  const images = [
+    ...(product.imageUrl ? [{ src: product.imageUrl, alt: product.title }] : []),
+    ...gallery
+      .filter((g) => g.url)
+      .map((g) => ({ src: g.url, alt: g.alt || product.title })),
+  ]
 
   return (
     <div className="pt-24 pb-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,10 +31,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
         {/* Images */}
         <div className="lg:w-1/2">
-          <ProductGallery
-            images={[...(product.imageUrl ? [product.imageUrl] : []), ...gallery]}
-            title={product.title}
-          />
+          <ProductGallery images={images} title={product.title} />
         </div>
 
         {/* Product Details */}
