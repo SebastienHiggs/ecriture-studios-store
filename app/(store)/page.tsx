@@ -25,7 +25,7 @@ export default async function Home() {
             className="w-24 h-auto mb-8 opacity-80"
           />
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-wide text-[#335474] mb-6 font-sans leading-tight">
-            garments <br />in celebration of relationship as sanctuary
+            Garments <br />in celebration of relationship as sanctuary
           </h1>
           <p className="text-base md:text-lg text-[#335474]/80 max-w-sm mb-10 font-light italic leading-relaxed">
             The beauty of interior worlds colliding
