@@ -28,7 +28,7 @@ export default async function Home() {
             className="w-24 h-auto mb-8 opacity-80"
           />
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-wide text-[#335474] mb-6 font-sans leading-tight">
-            Garments <br />in celebration of relationship as sanctuary
+            GARMENTS <br/>IN CELEBRATION OF RELATIONSHIP AS SANCTUARY
           </h1>
           <p className="text-base md:text-lg text-[#335474]/80 max-w-sm mb-10 font-light italic leading-relaxed">
             Ecriture Studios is a song of praise; a meditation on The Word through the medium of bridal garments.
@@ -49,8 +49,8 @@ export default async function Home() {
         <section id="events" className="py-32 md:py-40 px-8 lg:px-12">
           <div className="max-w-2xl mx-auto">
             <div className="text-center mb-16">
-              <span className="text-xs font-sans font-semibold tracking-widest uppercase text-[#335474]/60 block mb-4">Upcoming</span>
-              <h2 className="text-2xl md:text-3xl font-light tracking-widest text-[#335474] font-serif">Events & Tickets</h2>
+              <span className="text-xs font-sans font-semibold tracking-widest uppercase text-[#335474]/60 block mb-4">Events</span>
+              <h2 className="text-2xl md:text-3xl font-light tracking-widest text-[#335474] font-serif">Step Inside Our World</h2>
             </div>
             <div className="space-y-8">
               {tickets.map((ticket: any) => (
@@ -123,7 +123,7 @@ export default async function Home() {
       {/* ── CONTACT ──────────────────────────────────────────────── */}
       <section id="contact" className="py-32 md:py-40 px-8 lg:px-12 pb-40">
         <div className="max-w-2xl mx-auto glass-card p-8 md:p-16 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-wide mb-6 text-[#335474] font-sans">Contact Us</h2>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-wide mb-6 text-[#335474] font-sans">CONTACT US</h2>
           <p className="text-[#335474]/80 font-light leading-relaxed mb-10">
             Follow our journey and reach out to us on Instagram.
           </p>
