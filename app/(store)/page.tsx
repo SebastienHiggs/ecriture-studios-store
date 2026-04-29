@@ -100,10 +100,25 @@ export default async function Home() {
           />
           <h2 className="text-3xl md:text-5xl font-bold tracking-wide mb-10 text-[#335474] font-sans">OUR STORY</h2>
           <div className="space-y-6 font-light leading-relaxed text-left">
-            <p className="text-[#335474]/80">
-              Ecriture Studios is a song of praise; a meditation on the word through the medium of bridal garments.
+            <p className="text-[#335474]/80 text-center italic">
+              Ecriture Studios is a song of praise; a meditation on The Word through the medium of bridal garments.
+              <br/>
+            </p>
+            <p className="text-[#335474]/80 text-center">
+              Our bridal garments celebrate the beauty of interior worlds colliding; a sanctuary space crafted through relationship.
+              <br/>
             </p>
             <p className="text-[#335474]/80">
+              Everything from the interior decor to the packaging is an extension of this unique world; nostalgic, tactile and handmade with the love and care of a home cooked meal, a crochet blanket or a toy made from cereal boxes. These objects - these sigils carrying stories and fingerprints hidden deep inside us - create a visual language that continues into the bridal garments themselves.
+              <br/>
+            </p>
+            <p className="text-[#335474]/80 text-center">
+              The power of bridal garments lies in their symbolic meaning; forgiveness, an aching beauty, covering our brokenness; making us gorgeous, ravishing as we bathe in the light of an undying love.
+            </p>
+            <p className="text-[#335474]/80 text-center text-lg">
+            Bridal garments are the seal of a sacred covenant binding us forever and always to our beloved.
+            </p>
+            {/* <p className="text-[#335474]/80">
               Our bridal garments celebrate the beauty of interior worlds colliding; a sanctuary space crafted through relationship.
             </p>
             <div className="text-[#335474]/80 text-center italic space-y-1">
@@ -115,7 +130,7 @@ export default async function Home() {
             </div>
             <p className="text-[#335474]/80">
               Everything from the interior decor to the packaging is an extension of this unique world; nostalgic, tactile and handmade with the love and care of a home cooked meal, a crochet blanket or a toy made from cereal boxes. These objects are sigils carrying stories and fingerprints hidden deep inside us.
-            </p>
+            </p> */}
           </div>
         </div>
       </section>
