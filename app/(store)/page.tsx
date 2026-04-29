@@ -31,7 +31,7 @@ export default async function Home() {
             GARMENTS <br/>IN CELEBRATION OF RELATIONSHIP AS SANCTUARY
           </h1>
           <p className="text-base md:text-lg text-[#335474]/80 max-w-sm mb-10 font-light italic leading-relaxed">
-            Ecriture Studios is a song of praise; a meditation on The Word through the medium of bridal garments.
+            The beauty of interior worlds colliding
           </p>
           <div className="flex flex-col sm:flex-row gap-3 w-full justify-center">
             <a
