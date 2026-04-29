@@ -50,6 +50,8 @@ export function TicketCard({ ticket }: TicketCardProps) {
           <div>
             <span className="text-sm font-semibold tracking-widest text-[#335474]/60 uppercase mb-2 block font-sans">
               {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+              {' · '}
+              {dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}
             </span>
             <h3 className="text-2xl font-light tracking-wide text-[#335474] font-serif">{ticket.eventName}</h3>
           </div>
