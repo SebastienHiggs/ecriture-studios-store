@@ -27,7 +27,7 @@ export default async function Home() {
             height={1414}
             className="w-24 h-auto mb-8 opacity-80"
           />
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-wide text-[#335474] mb-6 font-sans leading-tight">
+          <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-wide text-[#335474] mb-6 font-sans leading-tight">
             GARMENTS <br/>IN CELEBRATION OF RELATIONSHIP AS SANCTUARY
           </h1>
           <p className="text-base md:text-lg text-[#335474]/80 max-w-sm mb-10 font-light italic leading-relaxed">
