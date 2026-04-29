@@ -9,6 +9,8 @@ export const getTicketsQuery = groq`
     eventName,
     "slug": slug.current,
     date,
+    endDate,
+    allDay,
     price,
     stripePriceId,
     description,

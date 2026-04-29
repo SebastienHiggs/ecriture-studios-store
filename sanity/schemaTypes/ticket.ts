@@ -23,9 +23,25 @@ export const ticketType = defineType({
     }),
     defineField({
       name: 'date',
-      title: 'Event Date & Time',
+      title: 'Event Date & Start Time',
       type: 'datetime',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'endDate',
+      title: 'End Time',
+      type: 'datetime',
+      description:
+        'Optional. When set, the event displays as a time range (e.g. "7:00 PM – 10:00 PM"). Ignored if "All day" is checked.',
+      validation: (Rule) =>
+        Rule.min(Rule.valueOfField('date')).warning('End time should be after the start time.'),
+    }),
+    defineField({
+      name: 'allDay',
+      title: 'All-day event',
+      type: 'boolean',
+      description: 'When checked, the time is hidden and the event displays as "All day".',
+      initialValue: false,
     }),
     defineField({
       name: 'displayOrder',

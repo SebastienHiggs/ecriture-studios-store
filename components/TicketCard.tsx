@@ -10,6 +10,8 @@ interface TicketCardProps {
     eventName: string
     slug: string
     date: string
+    endDate?: string
+    allDay?: boolean
     price: number
     stripePriceId?: string
     description?: any
@@ -17,9 +19,18 @@ interface TicketCardProps {
   }
 }
 
+const timeFormat: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-digit' }
+
 export function TicketCard({ ticket }: TicketCardProps) {
   const dateObj = new Date(ticket.date)
+  const endObj = ticket.endDate ? new Date(ticket.endDate) : null
   const { addItem } = useCart()
+
+  const timeLabel = ticket.allDay
+    ? 'All day'
+    : endObj
+      ? `${dateObj.toLocaleTimeString('en-US', timeFormat)} – ${endObj.toLocaleTimeString('en-US', timeFormat)}`
+      : dateObj.toLocaleTimeString('en-US', timeFormat)
 
   const handlePurchase = () => {
     addItem({
@@ -51,7 +62,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
             <span className="text-sm font-semibold tracking-widest text-[#335474]/60 uppercase mb-2 block font-sans">
               {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
               {' · '}
-              {dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}
+              {timeLabel}
             </span>
             <h3 className="text-2xl font-light tracking-wide text-[#335474] font-serif">{ticket.eventName}</h3>
           </div>
