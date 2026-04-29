@@ -98,7 +98,7 @@ export default async function Home() {
             height={1414}
             className="h-20 w-auto mx-auto mb-10 opacity-80"
           />
-          <h2 className="text-3xl md:text-5xl font-bold tracking-wide mb-10 text-[#335474] font-sans">Our Story</h2>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-wide mb-10 text-[#335474] font-sans">OUR STORY</h2>
           <div className="space-y-6 font-light leading-relaxed text-left">
             <p className="text-[#335474]/80">
               Ecriture Studios is a song of praise; a meditation on the word through the medium of bridal garments.
