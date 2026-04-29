@@ -17,7 +17,7 @@ export function AddToCartButton({ product }: { product: any }) {
           stripePriceId: product.stripePriceId,
         })
       }}
-      className="border border-white/50 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/15 transition-all w-full sm:w-auto flex items-center justify-center gap-3"
+      className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium hover:bg-[#335474]/10 transition-all w-full sm:w-auto flex items-center justify-center gap-3"
     >
       Add to Basket — ${(product.price / 100).toFixed(2)}
     </button>
