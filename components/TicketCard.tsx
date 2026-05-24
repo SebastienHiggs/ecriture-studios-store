@@ -13,7 +13,6 @@ interface TicketCardProps {
     endDate?: string
     allDay?: boolean
     price: number
-    stripePriceId?: string
     description?: any
     imageUrl?: string
   }
@@ -39,7 +38,6 @@ export function TicketCard({ ticket }: TicketCardProps) {
       price: ticket.price,
       quantity: 1,
       imageUrl: ticket.imageUrl,
-      stripePriceId: ticket.stripePriceId,
     })
   }
 

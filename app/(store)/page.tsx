@@ -4,14 +4,12 @@ import { client } from '@/sanity/lib/client'
 import { getAllProductsQuery, getTicketsQuery } from '@/sanity/lib/queries'
 import { ProductCard } from '@/components/ProductCard'
 import { TicketCard } from '@/components/TicketCard'
-import { withStripePrices } from '@/lib/stripe-server'
-
 export const revalidate = 60
 
 export default async function Home() {
   const [products, tickets] = await Promise.all([
-    withStripePrices(await client.fetch(getAllProductsQuery)),
-    withStripePrices(await client.fetch(getTicketsQuery)),
+    client.fetch(getAllProductsQuery),
+    client.fetch(getTicketsQuery),
   ])
 
   return (

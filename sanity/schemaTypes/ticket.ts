@@ -52,18 +52,10 @@ export const ticketType = defineType({
     }),
     defineField({
       name: 'price',
-      title: 'Fallback Price (in cents)',
+      title: 'Price (in cents)',
       type: 'number',
-      description:
-        'Only used when Stripe Price ID below is empty. When a Stripe Price ID is set, the live Stripe price is used everywhere — both for display and for charging — and this value is ignored. In cents (e.g., 5000 = $50.00).',
+      description: 'In cents (e.g., 5000 = $50.00). This is passed to Stripe at checkout.',
       validation: (Rule) => Rule.required().integer().min(0),
-    }),
-    defineField({
-      name: 'stripePriceId',
-      title: 'Stripe Price ID',
-      type: 'string',
-      description:
-        'Recommended. Paste the Stripe Price ID (starts with "price_") from your Stripe dashboard. When set, this overrides the fallback price above for both display and checkout.',
     }),
     defineField({
       name: 'description',

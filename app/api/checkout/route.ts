@@ -12,7 +12,6 @@ interface IncomingItem {
   price: number
   quantity: number
   imageUrl?: string
-  stripePriceId?: string
 }
 
 export async function POST(req: Request) {
@@ -23,25 +22,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'No items in cart' }, { status: 400 })
     }
 
-    const lineItems = items.map((item) => {
-      if (item.stripePriceId) {
-        return {
-          price: item.stripePriceId,
-          quantity: item.quantity,
-        }
-      }
-      return {
-        price_data: {
-          currency: 'aud',
-          product_data: {
-            name: item.title,
-            images: item.imageUrl ? [item.imageUrl] : [],
-          },
-          unit_amount: item.price,
+    const lineItems = items.map((item) => ({
+      price_data: {
+        currency: 'aud',
+        product_data: {
+          name: item.title,
+          images: item.imageUrl ? [item.imageUrl] : [],
         },
-        quantity: item.quantity,
-      }
-    })
+        unit_amount: item.price,
+      },
+      quantity: item.quantity,
+    }))
 
     const origin = req.headers.get('origin') ?? ''
 

@@ -1,12 +1,10 @@
 import { client } from '@/sanity/lib/client'
 import { getAllProductsQuery } from '@/sanity/lib/queries'
 import { ProductCard } from '@/components/ProductCard'
-import { withStripePrices } from '@/lib/stripe-server'
-
 export const revalidate = 60
 
 export default async function ShopPage() {
-  const products = await withStripePrices(await client.fetch(getAllProductsQuery))
+  const products = await client.fetch(getAllProductsQuery)
 
   return (
     <div className="pt-24 pb-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
