@@ -12,6 +12,10 @@ export const getTicketsQuery = groq`
     endDate,
     allDay,
     price,
+    "timeslots": timeslots[]{ _key, label, capacity, booked },
+    sweetSnacks,
+    savourySnacks,
+    drinks,
     description,
     "imageUrl": image.asset->url
   }

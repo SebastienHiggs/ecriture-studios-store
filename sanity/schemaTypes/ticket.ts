@@ -58,6 +58,68 @@ export const ticketType = defineType({
       validation: (Rule) => Rule.required().integer().min(0),
     }),
     defineField({
+      name: 'timeslots',
+      title: 'Timeslots',
+      type: 'array',
+      description: 'Add available timeslots for this event. Booked count is updated automatically when a ticket is purchased.',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            {
+              name: 'label',
+              title: 'Label',
+              type: 'string',
+              description: 'e.g. 11am – 1pm',
+            },
+            {
+              name: 'capacity',
+              title: 'Capacity',
+              type: 'number',
+              initialValue: 20,
+            },
+            {
+              name: 'booked',
+              title: 'Booked',
+              type: 'number',
+              initialValue: 0,
+              description: 'Updated automatically — do not edit manually.',
+            },
+          ],
+          preview: {
+            select: { label: 'label', capacity: 'capacity', booked: 'booked' },
+            prepare({ label, capacity, booked }: { label: string; capacity: number; booked: number }) {
+              return {
+                title: label,
+                subtitle: `${booked ?? 0} / ${capacity ?? 20} booked`,
+              }
+            },
+          },
+        },
+      ],
+    }),
+    defineField({
+      name: 'sweetSnacks',
+      title: 'Sweet Snack Options',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: 'e.g. Macarons, Chocolate tart',
+    }),
+    defineField({
+      name: 'savourySnacks',
+      title: 'Savoury Snack Options',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: 'e.g. Cheese board, Bruschetta',
+    }),
+    defineField({
+      name: 'drinks',
+      title: 'Drink Options',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: 'e.g. Champagne, Elderflower spritz',
+    }),
+    defineField({
       name: 'description',
       title: 'Description',
       type: 'array',

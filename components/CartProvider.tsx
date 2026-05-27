@@ -8,6 +8,10 @@ export interface CartItem {
   price: number
   quantity: number
   imageUrl?: string
+  timeslot?: string
+  sweetSnack?: string
+  savourySnack?: string
+  drink?: string
 }
 
 interface CartContextType {

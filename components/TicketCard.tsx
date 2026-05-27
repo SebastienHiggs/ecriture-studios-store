@@ -1,8 +1,15 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { PortableText } from '@portabletext/react'
 import { useCart } from './CartProvider'
+
+interface Timeslot {
+  _key: string
+  label: string
+  capacity: number
+  booked: number
+}
 
 interface TicketCardProps {
   ticket: {
@@ -13,6 +20,10 @@ interface TicketCardProps {
     endDate?: string
     allDay?: boolean
     price: number
+    timeslots?: Timeslot[]
+    sweetSnacks?: string[]
+    savourySnacks?: string[]
+    drinks?: string[]
     description?: any
     imageUrl?: string
   }
@@ -20,10 +31,30 @@ interface TicketCardProps {
 
 const timeFormat: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-digit' }
 
+const selectClass =
+  'w-full border border-[#335474]/30 bg-white/60 text-[#335474] px-4 py-2.5 rounded-full text-sm font-sans focus:outline-none focus:border-[#335474]/60 appearance-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
+
 export function TicketCard({ ticket }: TicketCardProps) {
   const dateObj = new Date(ticket.date)
   const endObj = ticket.endDate ? new Date(ticket.endDate) : null
   const { addItem } = useCart()
+
+  const hasTimeslots = (ticket.timeslots?.length ?? 0) > 0
+  const hasSweetSnacks = (ticket.sweetSnacks?.length ?? 0) > 0
+  const hasSavourySnacks = (ticket.savourySnacks?.length ?? 0) > 0
+  const hasDrinks = (ticket.drinks?.length ?? 0) > 0
+  const hasIntake = hasTimeslots || hasSweetSnacks || hasSavourySnacks || hasDrinks
+
+  const [timeslot, setTimeslot] = useState('')
+  const [sweetSnack, setSweetSnack] = useState('')
+  const [savourySnack, setSavourySnack] = useState('')
+  const [drink, setDrink] = useState('')
+
+  const canPurchase =
+    (!hasTimeslots || timeslot) &&
+    (!hasSweetSnacks || sweetSnack) &&
+    (!hasSavourySnacks || savourySnack) &&
+    (!hasDrinks || drink)
 
   const timeLabel = ticket.allDay
     ? 'All day'
@@ -38,6 +69,10 @@ export function TicketCard({ ticket }: TicketCardProps) {
       price: ticket.price,
       quantity: 1,
       imageUrl: ticket.imageUrl,
+      ...(timeslot && { timeslot }),
+      ...(sweetSnack && { sweetSnack }),
+      ...(savourySnack && { savourySnack }),
+      ...(drink && { drink }),
     })
   }
 
@@ -64,7 +99,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
             </span>
             <h3 className="text-2xl font-light tracking-wide text-[#335474] font-serif">{ticket.eventName}</h3>
           </div>
-          <div className="text-xl font-medium text-[#335474] font-sans">
+          <div className="text-xl font-medium text-[#335474] font-sans ml-4 shrink-0">
             ${(ticket.price / 100).toFixed(2)}
           </div>
         </div>
@@ -75,9 +110,80 @@ export function TicketCard({ ticket }: TicketCardProps) {
           </div>
         )}
 
+        {hasIntake && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+            {hasTimeslots && (
+              <div className="relative">
+                <select
+                  value={timeslot}
+                  onChange={(e) => setTimeslot(e.target.value)}
+                  className={selectClass}
+                >
+                  <option value="">Select a timeslot</option>
+                  {ticket.timeslots!.map((slot) => {
+                    const remaining = (slot.capacity ?? 20) - (slot.booked ?? 0)
+                    const full = remaining <= 0
+                    return (
+                      <option key={slot._key} value={slot.label} disabled={full}>
+                        {slot.label}{full ? ' — Full' : ` — ${remaining} spots left`}
+                      </option>
+                    )
+                  })}
+                </select>
+              </div>
+            )}
+
+            {hasSweetSnacks && (
+              <div className="relative">
+                <select
+                  value={sweetSnack}
+                  onChange={(e) => setSweetSnack(e.target.value)}
+                  className={selectClass}
+                >
+                  <option value="">Sweet snack</option>
+                  {ticket.sweetSnacks!.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {hasSavourySnacks && (
+              <div className="relative">
+                <select
+                  value={savourySnack}
+                  onChange={(e) => setSavourySnack(e.target.value)}
+                  className={selectClass}
+                >
+                  <option value="">Savoury snack</option>
+                  {ticket.savourySnacks!.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {hasDrinks && (
+              <div className="relative">
+                <select
+                  value={drink}
+                  onChange={(e) => setDrink(e.target.value)}
+                  className={selectClass}
+                >
+                  <option value="">Select a drink</option>
+                  {ticket.drinks!.map((d) => (
+                    <option key={d} value={d}>{d}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+        )}
+
         <button
           onClick={handlePurchase}
-          className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium w-fit hover:bg-[#335474]/10 transition-all"
+          disabled={!canPurchase}
+          className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium w-fit hover:bg-[#335474]/10 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           Purchase Ticket
         </button>

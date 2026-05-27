@@ -12,6 +12,10 @@ interface IncomingItem {
   price: number
   quantity: number
   imageUrl?: string
+  timeslot?: string
+  sweetSnack?: string
+  savourySnack?: string
+  drink?: string
 }
 
 export async function POST(req: Request) {
@@ -22,17 +26,29 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'No items in cart' }, { status: 400 })
     }
 
-    const lineItems = items.map((item) => ({
-      price_data: {
-        currency: 'aud',
-        product_data: {
-          name: item.title,
-          images: item.imageUrl ? [item.imageUrl] : [],
+    const lineItems = items.map((item) => {
+      const metadata: Record<string, string> = {}
+      if (item.timeslot) {
+        metadata.sanity_id = item._id
+        metadata.timeslot = item.timeslot
+      }
+      if (item.sweetSnack) metadata.sweet_snack = item.sweetSnack
+      if (item.savourySnack) metadata.savoury_snack = item.savourySnack
+      if (item.drink) metadata.drink = item.drink
+
+      return {
+        price_data: {
+          currency: 'aud',
+          product_data: {
+            name: item.title,
+            images: item.imageUrl ? [item.imageUrl] : [],
+            ...(Object.keys(metadata).length > 0 && { metadata }),
+          },
+          unit_amount: item.price,
         },
-        unit_amount: item.price,
-      },
-      quantity: item.quantity,
-    }))
+        quantity: item.quantity,
+      }
+    })
 
     const origin = req.headers.get('origin') ?? ''
 
