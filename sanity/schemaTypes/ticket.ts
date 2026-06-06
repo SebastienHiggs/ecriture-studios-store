@@ -88,7 +88,7 @@ export const ticketType = defineType({
           ],
           preview: {
             select: { label: 'label', capacity: 'capacity', booked: 'booked' },
-            prepare({ label, capacity, booked }: { label: string; capacity: number; booked: number }) {
+            prepare({ label, capacity, booked }) {
               return {
                 title: label,
                 subtitle: `${booked ?? 0} / ${capacity ?? 20} booked`,
