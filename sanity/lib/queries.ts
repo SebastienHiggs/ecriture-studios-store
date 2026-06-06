@@ -21,6 +21,9 @@ export const getTicketsQuery = groq`
   }
 `
 
+// Count upcoming tickets — used to conditionally show the Events nav links
+export const getTicketCountQuery = groq`count(*[_type == "ticket" && date >= now()])`
+
 // Fetch all accessory products
 export const getAccessoriesQuery = groq`
   *[_type == "product" && category->slug.current == "accessories"]

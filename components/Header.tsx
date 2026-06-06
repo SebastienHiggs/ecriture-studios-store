@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { ShoppingBag, Menu, X } from 'lucide-react'
 import { useCart } from './CartProvider'
 
-export function Header() {
+export function Header({ hasTickets = false }: { hasTickets?: boolean }) {
   const { items, setIsCartOpen } = useCart()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0)
@@ -34,7 +34,7 @@ export function Header() {
               />
             </Link>
             <nav className="hidden md:flex gap-6 text-sm font-medium text-[#335474]/80 font-sans">
-              <a href="/#events" className="hover:text-[#335474] transition-colors">Tickets</a>
+              {hasTickets && <a href="/#events" className="hover:text-[#335474] transition-colors">Tickets</a>}
               <a href="/#collection" className="hover:text-[#335474] transition-colors">Shop</a>
               <a href="/#story" className="hover:text-[#335474] transition-colors">Our Story</a>
               <a href="/#contact" className="hover:text-[#335474] transition-colors">Contact</a>
@@ -85,7 +85,7 @@ export function Header() {
             </div>
 
             <nav className="flex flex-col gap-8 text-xl font-light text-[#335474]">
-              <a href="/#events" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#335474]/70 transition-colors border-b border-[#335474]/15 pb-4">Experiences</a>
+              {hasTickets && <a href="/#events" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#335474]/70 transition-colors border-b border-[#335474]/15 pb-4">Experiences</a>}
               <a href="/#collection" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#335474]/70 transition-colors border-b border-[#335474]/15 pb-4">Shop Collection</a>
               <a href="/#story" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#335474]/70 transition-colors border-b border-[#335474]/15 pb-4">Our Story</a>
               <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#335474]/70 transition-colors border-b border-[#335474]/15 pb-4">Contact</a>
