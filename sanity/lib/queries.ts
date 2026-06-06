@@ -1,9 +1,10 @@
 import { groq } from 'next-sanity'
 
-// Fetch upcoming tickets (date >= now). Past events are intentionally excluded
-// from the public listings; the Studio still shows everything.
+// Fetch upcoming, non-hidden tickets (date >= now). Past events are intentionally
+// excluded from the public listings, and events flagged "Hide from store" are too;
+// the Studio still shows everything.
 export const getTicketsQuery = groq`
-  *[_type == "ticket" && date >= now()]
+  *[_type == "ticket" && date >= now() && hidden != true]
     | order(coalesce(displayOrder, 9999) asc, date asc) {
     _id,
     eventName,
@@ -21,8 +22,8 @@ export const getTicketsQuery = groq`
   }
 `
 
-// Count upcoming tickets — used to conditionally show the Events nav links
-export const getTicketCountQuery = groq`count(*[_type == "ticket" && date >= now()])`
+// Count upcoming, non-hidden tickets — used to conditionally show the Events nav links
+export const getTicketCountQuery = groq`count(*[_type == "ticket" && date >= now() && hidden != true])`
 
 // Fetch all accessory products
 export const getAccessoriesQuery = groq`

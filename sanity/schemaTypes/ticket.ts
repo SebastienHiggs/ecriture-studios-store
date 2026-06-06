@@ -44,6 +44,14 @@ export const ticketType = defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'hidden',
+      title: 'Hide from store',
+      type: 'boolean',
+      description:
+        'When checked, this event is hidden from the public store (nav link and section) even if it is upcoming. Past events are always hidden automatically.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'displayOrder',
       title: 'Display Order',
       type: 'number',
@@ -138,8 +146,9 @@ export const ticketType = defineType({
       date: 'date',
       price: 'price',
       media: 'image',
+      hidden: 'hidden',
     },
-    prepare({ title, date, price, media }) {
+    prepare({ title, date, price, media, hidden }) {
       const formattedPrice =
         typeof price === 'number' ? `$${(price / 100).toFixed(2)}` : 'No price'
       const formattedDate = date
@@ -150,8 +159,8 @@ export const ticketType = defineType({
           })
         : 'No date'
       return {
-        title: title || 'Untitled event',
-        subtitle: `${formattedDate} · ${formattedPrice}`,
+        title: `${hidden ? '🚫 ' : ''}${title || 'Untitled event'}`,
+        subtitle: `${formattedDate} · ${formattedPrice}${hidden ? ' · Hidden' : ''}`,
         media,
       }
     },
