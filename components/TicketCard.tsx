@@ -155,81 +155,88 @@ export function TicketCard({ ticket }: TicketCardProps) {
             onClick={() => setIsModalOpen(false)}
           />
 
-          {/* Panel */}
-          <div className="glass-card relative w-full max-w-md max-h-[90vh] overflow-y-auto p-8">
-            <button
-              onClick={() => setIsModalOpen(false)}
-              className="absolute top-4 right-4 p-2 text-[#335474]/50 hover:text-[#335474] rounded-full hover:bg-[#335474]/10 transition-colors"
-              aria-label="Close"
-            >
-              <X className="w-5 h-5" />
-            </button>
+          {/* Panel. The close button lives inside an inner wrapper, not directly
+              on .glass-card — whose `> *` rule force-resets children to
+              position:relative and would cancel the button's absolute placement
+              (Tailwind v4 can't beat that unlayered rule by specificity). */}
+          <div className="glass-card relative w-full max-w-md max-h-[90vh] overflow-y-auto">
+            <div className="relative p-8">
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="absolute top-4 right-4 z-10 p-2 text-[#335474]/50 hover:text-[#335474] rounded-full hover:bg-[#335474]/10 transition-colors"
+                aria-label="Close"
+              >
+                <X className="w-5 h-5" />
+              </button>
 
-            <span className="text-xs font-semibold tracking-widest text-[#335474]/60 uppercase mb-2 block font-sans">
-              {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
-              {' · '}
-              {timeLabel}
-            </span>
-            <h3 className="text-2xl font-light tracking-wide text-[#335474] font-serif mb-6 pr-8">
-              {ticket.eventName}
-            </h3>
+              <div className="pr-10">
+                <span className="text-xs font-semibold tracking-widest text-[#335474]/60 uppercase mb-2 block font-sans">
+                  {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+                  {' · '}
+                  {timeLabel}
+                </span>
+                <h3 className="text-2xl font-light tracking-wide text-[#335474] font-serif mb-6">
+                  {ticket.eventName}
+                </h3>
+              </div>
 
-            <div className="flex flex-col gap-4 mb-8">
-              {hasTimeslots && (
-                <label className="flex items-center gap-3">
-                  <span className="shrink-0 font-sans font-medium text-[#335474]">Timeslot:</span>
-                  <div className="relative flex-1">
-                    <select
-                      value={timeslot}
-                      onChange={(e) => setTimeslot(e.target.value)}
-                      className={selectClass}
-                    >
-                      <option value="">Select…</option>
-                      {ticket.timeslots!.map((slot) => {
-                        const full = (slot.capacity ?? 20) - (slot.booked ?? 0) <= 0
-                        return (
-                          <option key={slot._key} value={slot.label} disabled={full}>
-                            {slot.label}{full ? ' — Full' : ''}
-                          </option>
-                        )
-                      })}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 w-4 h-4 text-[#335474]/60" />
-                  </div>
-                </label>
-              )}
+              <div className="flex flex-col gap-4 mb-8">
+                {hasTimeslots && (
+                  <label className="flex items-center gap-3">
+                    <span className="shrink-0 font-sans font-medium text-[#335474]">Timeslot:</span>
+                    <div className="relative flex-1">
+                      <select
+                        value={timeslot}
+                        onChange={(e) => setTimeslot(e.target.value)}
+                        className={selectClass}
+                      >
+                        <option value="">Select…</option>
+                        {ticket.timeslots!.map((slot) => {
+                          const full = (slot.capacity ?? 20) - (slot.booked ?? 0) <= 0
+                          return (
+                            <option key={slot._key} value={slot.label} disabled={full}>
+                              {slot.label}{full ? ' — Full' : ''}
+                            </option>
+                          )
+                        })}
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 w-4 h-4 text-[#335474]/60" />
+                    </div>
+                  </label>
+                )}
 
-              {groups.map((group) => (
-                <label className="flex items-center gap-3" key={group._key}>
-                  <span className="shrink-0 font-sans font-medium text-[#335474]">
-                    {group.title}:
-                  </span>
-                  <div className="relative flex-1">
-                    <select
-                      value={selections[group._key] ?? ''}
-                      onChange={(e) =>
-                        setSelections((s) => ({ ...s, [group._key]: e.target.value }))
-                      }
-                      className={selectClass}
-                    >
-                      <option value="">{group.required ? 'Select…' : 'Select… (optional)'}</option>
-                      {group.options!.map((o) => (
-                        <option key={o} value={o}>{o}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 w-4 h-4 text-[#335474]/60" />
-                  </div>
-                </label>
-              ))}
+                {groups.map((group) => (
+                  <label className="flex items-center gap-3" key={group._key}>
+                    <span className="shrink-0 font-sans font-medium text-[#335474]">
+                      {group.title}:
+                    </span>
+                    <div className="relative flex-1">
+                      <select
+                        value={selections[group._key] ?? ''}
+                        onChange={(e) =>
+                          setSelections((s) => ({ ...s, [group._key]: e.target.value }))
+                        }
+                        className={selectClass}
+                      >
+                        <option value="">{group.required ? 'Select…' : 'Select… (optional)'}</option>
+                        {group.options!.map((o) => (
+                          <option key={o} value={o}>{o}</option>
+                        ))}
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 w-4 h-4 text-[#335474]/60" />
+                    </div>
+                  </label>
+                ))}
+              </div>
+
+              <button
+                onClick={handlePurchase}
+                disabled={!canPurchase}
+                className="w-full border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium hover:bg-[#335474]/10 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                Add to Cart — ${(ticket.price / 100).toFixed(2)}
+              </button>
             </div>
-
-            <button
-              onClick={handlePurchase}
-              disabled={!canPurchase}
-              className="w-full border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium hover:bg-[#335474]/10 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              Add to Cart — ${(ticket.price / 100).toFixed(2)}
-            </button>
           </div>
         </div>,
         document.body
