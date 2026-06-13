@@ -2,6 +2,11 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
 
+export interface CartOption {
+  group: string
+  value: string
+}
+
 export interface CartItem {
   _id: string
   title: string
@@ -9,16 +14,17 @@ export interface CartItem {
   quantity: number
   imageUrl?: string
   timeslot?: string
-  sweetSnack?: string
-  savourySnack?: string
-  drink?: string
+  options?: CartOption[]
+  // Unique per (event + timeslot + option choices) so the same event booked with
+  // different selections shows as separate lines. Set automatically by addItem.
+  cartKey?: string
 }
 
 interface CartContextType {
   items: CartItem[]
   addItem: (item: CartItem) => void
-  removeItem: (id: string) => void
-  updateQuantity: (id: string, quantity: number) => void
+  removeItem: (key: string) => void
+  updateQuantity: (key: string, quantity: number) => void
   clearCart: () => void
   isCartOpen: boolean
   setIsCartOpen: (isOpen: boolean) => void
@@ -53,28 +59,34 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items, isClient])
 
   const addItem = (newItem: CartItem) => {
+    const cartKey = [
+      newItem._id,
+      newItem.timeslot ?? '',
+      ...(newItem.options ?? []).map((o) => `${o.group}:${o.value}`),
+    ].join('|')
+    const item = { ...newItem, cartKey }
     setItems((currentItems) => {
-      const existingItem = currentItems.find((item) => item._id === newItem._id)
+      const existingItem = currentItems.find((i) => (i.cartKey ?? i._id) === cartKey)
       if (existingItem) {
-        return currentItems.map((item) =>
-          item._id === newItem._id
-            ? { ...item, quantity: item.quantity + newItem.quantity }
-            : item
+        return currentItems.map((i) =>
+          (i.cartKey ?? i._id) === cartKey
+            ? { ...i, quantity: i.quantity + newItem.quantity }
+            : i
         )
       }
-      return [...currentItems, newItem]
+      return [...currentItems, item]
     })
     setIsCartOpen(true)
   }
 
-  const removeItem = (id: string) => {
-    setItems((currentItems) => currentItems.filter((item) => item._id !== id))
+  const removeItem = (key: string) => {
+    setItems((currentItems) => currentItems.filter((item) => (item.cartKey ?? item._id) !== key))
   }
 
-  const updateQuantity = (id: string, quantity: number) => {
+  const updateQuantity = (key: string, quantity: number) => {
     setItems((currentItems) =>
       currentItems.map((item) =>
-        item._id === id ? { ...item, quantity: Math.max(0, quantity) } : item
+        (item.cartKey ?? item._id) === key ? { ...item, quantity: Math.max(0, quantity) } : item
       ).filter(item => item.quantity > 0)
     )
   }

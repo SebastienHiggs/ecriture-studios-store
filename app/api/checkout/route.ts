@@ -13,9 +13,7 @@ interface IncomingItem {
   quantity: number
   imageUrl?: string
   timeslot?: string
-  sweetSnack?: string
-  savourySnack?: string
-  drink?: string
+  options?: { group: string; value: string }[]
 }
 
 export async function POST(req: Request) {
@@ -32,9 +30,17 @@ export async function POST(req: Request) {
         metadata.sanity_id = item._id
         metadata.timeslot = item.timeslot
       }
-      if (item.sweetSnack) metadata.sweet_snack = item.sweetSnack
-      if (item.savourySnack) metadata.savoury_snack = item.savourySnack
-      if (item.drink) metadata.drink = item.drink
+      // Flatten each chosen option into readable metadata (shown in the Stripe
+      // dashboard for fulfilment). Category names are slugged into safe keys.
+      for (const opt of item.options ?? []) {
+        const key =
+          opt.group
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '_')
+            .replace(/^_+|_+$/g, '')
+            .slice(0, 40) || 'option'
+        metadata[key] = opt.value
+      }
 
       return {
         price_data: {

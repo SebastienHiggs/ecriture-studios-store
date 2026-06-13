@@ -11,6 +11,13 @@ interface Timeslot {
   booked: number
 }
 
+interface OptionGroup {
+  _key: string
+  title: string
+  required?: boolean
+  options?: string[]
+}
+
 interface TicketCardProps {
   ticket: {
     _id: string
@@ -21,9 +28,7 @@ interface TicketCardProps {
     allDay?: boolean
     price: number
     timeslots?: Timeslot[]
-    sweetSnacks?: string[]
-    savourySnacks?: string[]
-    drinks?: string[]
+    optionGroups?: OptionGroup[]
     description?: any
     imageUrl?: string
   }
@@ -40,21 +45,15 @@ export function TicketCard({ ticket }: TicketCardProps) {
   const { addItem } = useCart()
 
   const hasTimeslots = (ticket.timeslots?.length ?? 0) > 0
-  const hasSweetSnacks = (ticket.sweetSnacks?.length ?? 0) > 0
-  const hasSavourySnacks = (ticket.savourySnacks?.length ?? 0) > 0
-  const hasDrinks = (ticket.drinks?.length ?? 0) > 0
-  const hasIntake = hasTimeslots || hasSweetSnacks || hasSavourySnacks || hasDrinks
+  const groups = (ticket.optionGroups ?? []).filter((g) => (g.options?.length ?? 0) > 0)
+  const hasIntake = hasTimeslots || groups.length > 0
 
   const [timeslot, setTimeslot] = useState('')
-  const [sweetSnack, setSweetSnack] = useState('')
-  const [savourySnack, setSavourySnack] = useState('')
-  const [drink, setDrink] = useState('')
+  const [selections, setSelections] = useState<Record<string, string>>({})
 
   const canPurchase =
     (!hasTimeslots || timeslot) &&
-    (!hasSweetSnacks || sweetSnack) &&
-    (!hasSavourySnacks || savourySnack) &&
-    (!hasDrinks || drink)
+    groups.every((g) => !g.required || selections[g._key])
 
   const timeLabel = ticket.allDay
     ? 'All day'
@@ -63,6 +62,9 @@ export function TicketCard({ ticket }: TicketCardProps) {
       : dateObj.toLocaleTimeString('en-US', timeFormat)
 
   const handlePurchase = () => {
+    const options = groups
+      .map((g) => ({ group: g.title, value: selections[g._key] }))
+      .filter((o): o is { group: string; value: string } => Boolean(o.value))
     addItem({
       _id: ticket._id,
       title: ticket.eventName,
@@ -70,9 +72,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
       quantity: 1,
       imageUrl: ticket.imageUrl,
       ...(timeslot && { timeslot }),
-      ...(sweetSnack && { sweetSnack }),
-      ...(savourySnack && { savourySnack }),
-      ...(drink && { drink }),
+      ...(options.length > 0 && { options }),
     })
   }
 
@@ -133,50 +133,24 @@ export function TicketCard({ ticket }: TicketCardProps) {
               </div>
             )}
 
-            {hasSweetSnacks && (
-              <div className="relative">
+            {groups.map((group) => (
+              <div className="relative" key={group._key}>
                 <select
-                  value={sweetSnack}
-                  onChange={(e) => setSweetSnack(e.target.value)}
+                  value={selections[group._key] ?? ''}
+                  onChange={(e) =>
+                    setSelections((s) => ({ ...s, [group._key]: e.target.value }))
+                  }
                   className={selectClass}
                 >
-                  <option value="">Sweet snack</option>
-                  {ticket.sweetSnacks!.map((s) => (
-                    <option key={s} value={s}>{s}</option>
+                  <option value="">
+                    {group.title}{group.required ? '' : ' (optional)'}
+                  </option>
+                  {group.options!.map((o) => (
+                    <option key={o} value={o}>{o}</option>
                   ))}
                 </select>
               </div>
-            )}
-
-            {hasSavourySnacks && (
-              <div className="relative">
-                <select
-                  value={savourySnack}
-                  onChange={(e) => setSavourySnack(e.target.value)}
-                  className={selectClass}
-                >
-                  <option value="">Savoury snack</option>
-                  {ticket.savourySnacks!.map((s) => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {hasDrinks && (
-              <div className="relative">
-                <select
-                  value={drink}
-                  onChange={(e) => setDrink(e.target.value)}
-                  className={selectClass}
-                >
-                  <option value="">Select a drink</option>
-                  {ticket.drinks!.map((d) => (
-                    <option key={d} value={d}>{d}</option>
-                  ))}
-                </select>
-              </div>
-            )}
+            ))}
           </div>
         )}
 

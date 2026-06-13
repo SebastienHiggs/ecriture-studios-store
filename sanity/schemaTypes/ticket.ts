@@ -107,25 +107,50 @@ export const ticketType = defineType({
       ],
     }),
     defineField({
-      name: 'sweetSnacks',
-      title: 'Sweet Snack Options',
+      name: 'optionGroups',
+      title: 'Food & Drink Options',
       type: 'array',
-      of: [{ type: 'string' }],
-      description: 'e.g. Macarons, Chocolate tart',
-    }),
-    defineField({
-      name: 'savourySnacks',
-      title: 'Savoury Snack Options',
-      type: 'array',
-      of: [{ type: 'string' }],
-      description: 'e.g. Cheese board, Bruschetta',
-    }),
-    defineField({
-      name: 'drinks',
-      title: 'Drink Options',
-      type: 'array',
-      of: [{ type: 'string' }],
-      description: 'e.g. Champagne, Elderflower spritz',
+      description:
+        'Add option categories customers choose from at checkout (e.g. Hot Drinks, Sweet Snacks). Add as many categories as you like — each becomes its own dropdown on the event.',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            {
+              name: 'title',
+              title: 'Category Name',
+              type: 'string',
+              description: 'e.g. Hot Drinks, Cold Drinks, Sweet Snacks',
+              validation: (Rule) => Rule.required(),
+            },
+            {
+              name: 'required',
+              title: 'Required?',
+              type: 'boolean',
+              description:
+                'When on, the customer must choose one option from this category before they can purchase.',
+              initialValue: true,
+            },
+            {
+              name: 'options',
+              title: 'Options',
+              type: 'array',
+              of: [{ type: 'string' }],
+              description: 'e.g. Earl Grey, Chai, Espresso',
+            },
+          ],
+          preview: {
+            select: { title: 'title', options: 'options', required: 'required' },
+            prepare({ title, options, required }) {
+              const count = options?.length ?? 0
+              return {
+                title: title || 'Untitled category',
+                subtitle: `${count} option${count === 1 ? '' : 's'} · ${required ? 'required' : 'optional'}`,
+              }
+            },
+          },
+        },
+      ],
     }),
     defineField({
       name: 'description',

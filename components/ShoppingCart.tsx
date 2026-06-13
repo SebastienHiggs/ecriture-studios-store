@@ -62,8 +62,10 @@ export function ShoppingCart() {
               </button>
             </div>
           ) : (
-            items.map((item) => (
-              <div key={item._id} className="flex gap-4 glass-panel p-3">
+            items.map((item) => {
+              const itemKey = item.cartKey ?? item._id
+              return (
+              <div key={itemKey} className="flex gap-4 glass-panel p-3">
                 {item.imageUrl ? (
                   <img src={item.imageUrl} alt={item.title} className="w-20 h-20 object-cover rounded-xl bg-[#335474]/10 border border-[#335474]/20 shadow-sm" />
                 ) : (
@@ -78,17 +80,26 @@ export function ShoppingCart() {
                     <p className="text-sm font-medium ml-4 text-[#335474]/80 font-sans">${(item.price / 100).toFixed(2)}</p>
                   </div>
 
+                  {(item.timeslot || (item.options?.length ?? 0) > 0) && (
+                    <div className="mt-1 text-xs text-[#335474]/60 font-sans space-y-0.5">
+                      {item.timeslot && <p>{item.timeslot}</p>}
+                      {item.options?.map((o) => (
+                        <p key={o.group}>{o.group}: {o.value}</p>
+                      ))}
+                    </div>
+                  )}
+
                   <div className="mt-auto flex items-center justify-between">
                     <div className="flex items-center bg-[#335474]/10 border border-[#335474]/20 rounded-full shadow-sm overflow-hidden">
                       <button
-                        onClick={() => updateQuantity(item._id, item.quantity - 1)}
+                        onClick={() => updateQuantity(itemKey, item.quantity - 1)}
                         className="px-2 py-1 text-[#335474] hover:bg-[#335474]/15 transition-colors"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
                       <span className="px-3 text-sm text-[#335474] font-medium font-sans">{item.quantity}</span>
                       <button
-                        onClick={() => updateQuantity(item._id, item.quantity + 1)}
+                        onClick={() => updateQuantity(itemKey, item.quantity + 1)}
                         className="px-2 py-1 text-[#335474] hover:bg-[#335474]/15 transition-colors"
                       >
                         <Plus className="w-3 h-3" />
@@ -96,7 +107,7 @@ export function ShoppingCart() {
                     </div>
 
                     <button
-                      onClick={() => removeItem(item._id)}
+                      onClick={() => removeItem(itemKey)}
                       className="text-xs text-[#335474]/50 hover:text-red-400 underline underline-offset-2 transition-colors font-sans"
                     >
                       Remove
@@ -104,7 +115,8 @@ export function ShoppingCart() {
                   </div>
                 </div>
               </div>
-            ))
+              )
+            })
           )}
         </div>
 
