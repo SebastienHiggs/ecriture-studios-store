@@ -1,7 +1,9 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { PortableText } from '@portabletext/react'
+import { ChevronDown, X } from 'lucide-react'
 import { useCart } from './CartProvider'
 
 interface Timeslot {
@@ -36,8 +38,11 @@ interface TicketCardProps {
 
 const timeFormat: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-digit' }
 
+// Native <select> styled to match the brand. Native is the most robust option
+// on mobile (it uses the OS picker). The chevron is decorative only — taps pass
+// straight through to the select.
 const selectClass =
-  'w-full border border-[#335474]/30 bg-white/60 text-[#335474] px-4 py-2.5 rounded-full text-sm font-sans focus:outline-none focus:border-[#335474]/60 appearance-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'
+  'w-full appearance-none cursor-pointer border border-[#335474]/50 text-[#335474] pl-8 pr-12 py-3.5 rounded-full font-medium hover:bg-[#335474]/10 transition-all focus:outline-none'
 
 export function TicketCard({ ticket }: TicketCardProps) {
   const dateObj = new Date(ticket.date)
@@ -50,10 +55,25 @@ export function TicketCard({ ticket }: TicketCardProps) {
 
   const [timeslot, setTimeslot] = useState('')
   const [selections, setSelections] = useState<Record<string, string>>({})
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   const canPurchase =
     (!hasTimeslots || timeslot) &&
     groups.every((g) => !g.required || selections[g._key])
+
+  // Close the modal on Escape, and lock background scroll while it's open.
+  useEffect(() => {
+    if (!isModalOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsModalOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [isModalOpen])
 
   const timeLabel = ticket.allDay
     ? 'All day'
@@ -74,6 +94,10 @@ export function TicketCard({ ticket }: TicketCardProps) {
       ...(timeslot && { timeslot }),
       ...(options.length > 0 && { options }),
     })
+    // Reset for the next purchase and close the modal (addItem opens the cart).
+    setTimeslot('')
+    setSelections({})
+    setIsModalOpen(false)
   }
 
   return (
@@ -110,58 +134,106 @@ export function TicketCard({ ticket }: TicketCardProps) {
           </div>
         )}
 
-        {hasIntake && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-            {hasTimeslots && (
-              <div className="relative">
-                <select
-                  value={timeslot}
-                  onChange={(e) => setTimeslot(e.target.value)}
-                  className={selectClass}
-                >
-                  <option value="">Select a timeslot</option>
-                  {ticket.timeslots!.map((slot) => {
-                    const remaining = (slot.capacity ?? 20) - (slot.booked ?? 0)
-                    const full = remaining <= 0
-                    return (
-                      <option key={slot._key} value={slot.label} disabled={full}>
-                        {slot.label}{full ? ' — Full' : ` — ${remaining} spots left`}
-                      </option>
-                    )
-                  })}
-                </select>
-              </div>
-            )}
-
-            {groups.map((group) => (
-              <div className="relative" key={group._key}>
-                <select
-                  value={selections[group._key] ?? ''}
-                  onChange={(e) =>
-                    setSelections((s) => ({ ...s, [group._key]: e.target.value }))
-                  }
-                  className={selectClass}
-                >
-                  <option value="">
-                    {group.title}{group.required ? '' : ' (optional)'}
-                  </option>
-                  {group.options!.map((o) => (
-                    <option key={o} value={o}>{o}</option>
-                  ))}
-                </select>
-              </div>
-            ))}
-          </div>
-        )}
-
         <button
-          onClick={handlePurchase}
-          disabled={!canPurchase}
-          className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium w-fit hover:bg-[#335474]/10 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          onClick={() => (hasIntake ? setIsModalOpen(true) : handlePurchase())}
+          className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium w-fit hover:bg-[#335474]/10 transition-all"
         >
           Purchase Ticket
         </button>
       </div>
+
+      {isModalOpen && createPortal(
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Purchase ${ticket.eventName}`}
+        >
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-[#D8CBBA]/20 backdrop-blur-sm cursor-pointer"
+            onClick={() => setIsModalOpen(false)}
+          />
+
+          {/* Panel */}
+          <div className="glass-card relative w-full max-w-md max-h-[90vh] overflow-y-auto p-8">
+            <button
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-4 right-4 p-2 text-[#335474]/50 hover:text-[#335474] rounded-full hover:bg-[#335474]/10 transition-colors"
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <span className="text-xs font-semibold tracking-widest text-[#335474]/60 uppercase mb-2 block font-sans">
+              {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+              {' · '}
+              {timeLabel}
+            </span>
+            <h3 className="text-2xl font-light tracking-wide text-[#335474] font-serif mb-6 pr-8">
+              {ticket.eventName}
+            </h3>
+
+            <div className="flex flex-col gap-4 mb-8">
+              {hasTimeslots && (
+                <label className="flex items-center gap-3">
+                  <span className="shrink-0 font-sans font-medium text-[#335474]">Timeslot:</span>
+                  <div className="relative flex-1">
+                    <select
+                      value={timeslot}
+                      onChange={(e) => setTimeslot(e.target.value)}
+                      className={selectClass}
+                    >
+                      <option value="">Select…</option>
+                      {ticket.timeslots!.map((slot) => {
+                        const full = (slot.capacity ?? 20) - (slot.booked ?? 0) <= 0
+                        return (
+                          <option key={slot._key} value={slot.label} disabled={full}>
+                            {slot.label}{full ? ' — Full' : ''}
+                          </option>
+                        )
+                      })}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 w-4 h-4 text-[#335474]/60" />
+                  </div>
+                </label>
+              )}
+
+              {groups.map((group) => (
+                <label className="flex items-center gap-3" key={group._key}>
+                  <span className="shrink-0 font-sans font-medium text-[#335474]">
+                    {group.title}:
+                  </span>
+                  <div className="relative flex-1">
+                    <select
+                      value={selections[group._key] ?? ''}
+                      onChange={(e) =>
+                        setSelections((s) => ({ ...s, [group._key]: e.target.value }))
+                      }
+                      className={selectClass}
+                    >
+                      <option value="">{group.required ? 'Select…' : 'Select… (optional)'}</option>
+                      {group.options!.map((o) => (
+                        <option key={o} value={o}>{o}</option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 w-4 h-4 text-[#335474]/60" />
+                  </div>
+                </label>
+              ))}
+            </div>
+
+            <button
+              onClick={handlePurchase}
+              disabled={!canPurchase}
+              className="w-full border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium hover:bg-[#335474]/10 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Add to Cart — ${(ticket.price / 100).toFixed(2)}
+            </button>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   )
 }
