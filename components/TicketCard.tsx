@@ -53,6 +53,12 @@ export function TicketCard({ ticket }: TicketCardProps) {
   const groups = (ticket.optionGroups ?? []).filter((g) => (g.options?.length ?? 0) > 0)
   const hasIntake = hasTimeslots || groups.length > 0
 
+  // The whole event is sold out only when it has timeslots and every one is full.
+  // (Drink/snack options have no capacity, so they can't sell an event out.)
+  const soldOut =
+    hasTimeslots &&
+    ticket.timeslots!.every((s) => (s.capacity ?? 20) - (s.booked ?? 0) <= 0)
+
   const [timeslot, setTimeslot] = useState('')
   const [selections, setSelections] = useState<Record<string, string>>({})
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -136,9 +142,10 @@ export function TicketCard({ ticket }: TicketCardProps) {
 
         <button
           onClick={() => (hasIntake ? setIsModalOpen(true) : handlePurchase())}
-          className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium w-fit hover:bg-[#335474]/10 transition-all"
+          disabled={soldOut}
+          className="border border-[#335474]/50 text-[#335474] px-8 py-3.5 rounded-full font-medium w-fit hover:bg-[#335474]/10 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
         >
-          Purchase Ticket
+          {soldOut ? 'Sold Out' : 'Purchase Ticket'}
         </button>
       </div>
 
