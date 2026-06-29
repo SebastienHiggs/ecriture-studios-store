@@ -1,17 +1,12 @@
-# Order → Sheet + Ticket Email Plan (Pipedream + Resend)
+# Order → Sheet + Ticket Email (in-app: googleapis + Resend)
 
 Goal: when someone completes checkout, automatically (a) log their booking to a
 Google Sheet for catering/planning, and (b) email them a ticket with a QR code
 that carries a unique id we can check off at the door later.
 
-## What changed from v1
-
-v1 wired Google Sheets directly into the app webhook with `googleapis` and a
-service-account key. We're dropping that. Instead **Pipedream** subscribes to the
-Stripe event and does all the work — Sheet append, QR generation, and the Resend
-email. Upshot: **almost no code in this repo changes.** The fiddly
-service-account auth and the multiline `GOOGLE_PRIVATE_KEY`-on-Vercel pain both
-go away (Pipedream holds the Google + Resend connections).
+**Status: code-complete.** Everything below is wired directly into the app's
+Stripe webhook — no Pipedream, no external workflow tool. What remains is config
++ verification (see Phase 4).
 
 ## The shape of it
 
@@ -20,142 +15,129 @@ Customer checks out
       ↓
 Stripe processes payment   ← source of truth (never lost)
       ↓
-checkout.session.completed   ── fires to TWO endpoints ──┐
-      │                                                   │
-      ↓ (1) our app webhook                               ↓ (2) Pipedream (NEW)
-  app/api/webhooks/stripe/route.ts                    Stripe trigger
-  → increments Sanity `booked`                            ↓
-  (unchanged — keep as is)                            for each ticket line item:
-                                                        • generate unique code
-                                                        • append row to Google Sheet
-                                                        • render QR for the code
-                                                        • Resend → email the ticket
+checkout.session.completed
+      ↓
+app/api/webhooks/stripe/route.ts   ← verifies signature, then:
+      │
+      ├─ (existing) increments Sanity `booked` for each ticket line item
+      │
+      └─ (ticketing) for each ticket line item:
+           • mint a unique code            (lib/ticket.ts → ticketCode)
+           • build a one-page PDF w/ QR    (lib/ticket.ts → buildTicketPdf)
+           • email the ticket to the guest (lib/email.ts  → sendTicketEmail)
+           • append a row to Google Sheet  (lib/sheets.ts → appendBookingRows)
 ```
 
-Stripe lets one event hit multiple webhook endpoints, so the app webhook and
-Pipedream run side by side and independently. We deliberately **don't** move the
-Sanity logic into Pipedream — it already works in-app and keeps the app
-self-contained. Pipedream only owns the new Sheet + email path.
+It's all one webhook handler. The Sheet + email path is wrapped in a `try/catch`
+so any failure there **never** fails the webhook — a missed row is annoying, but
+a failed webhook makes Stripe retry forever. Stripe stays the record of truth.
 
-## What the QR / unique id should be
+## The unique id (QR payload + check-off key)
 
-Recommendation: **generate a short unique code per ticket inside Pipedream**
-(e.g. a `nanoid`/UUID), encode *that* in the QR, and write it into its own
-column in the Sheet. Then check-off later = scan QR → get code → find the row →
-tick an `Attended` column. The Sheet becomes the door ledger.
+A short, human-readable code is minted **per ticket line item** in
+`lib/ticket.ts` (`ticketCode()` — 8 chars from an unambiguous alphabet, no
+`0/O/1/I`). That same code is:
+- encoded in the QR on the PDF ticket,
+- printed as text on the ticket (read aloud / typed at the door if a scan fails),
+- written to the **Ticket Code** column in the Sheet.
 
-Why not the alternatives:
-- **Name** — not unique (two guests can share a name, one guest books twice),
-  and nothing to reconcile against. Fine on the ticket as *display* text, bad as
-  the *identifier*.
-- **Stripe session id** — unique per *order*, not per *ticket*; a 2-timeslot
-  order would share one code. Usable (`{session_id}-{index}`) but uglier than a
-  purpose-made code, and leaks a Stripe id into the QR.
-
-Since the code is generated in Pipedream, **nothing in this repo needs to change
-for this** — Pipedream is the only place that mints and stores it.
+Check-off later = scan QR → get code → find the row → tick the **Attended**
+column. The Sheet is the door ledger.
 
 ## What a Sheet row looks like
 
-One row **per ticket line item** (each timeslot booking is its own row).
+One row **per ticket line item** (each timeslot booking is its own row). Column
+order is defined in `lib/sheets.ts` and **must match the Sheet's header row**:
 
-| Column | Source |
+| Column | Source (in `app/api/webhooks/stripe/route.ts`) |
 |---|---|
-| Timestamp | Stripe event time |
-| Ticket Code | generated in Pipedream (also QR payload + check-off key) |
+| Timestamp | `new Date().toISOString()` |
+| Ticket Code | `ticketCode()` (also QR payload + check-off key) |
 | Order ID | Stripe checkout session id (dedupe key) |
-| Name | `session.customer_details.name` |
+| Name | `session.customer_details.name` (falls back to "Guest") |
 | Email | `session.customer_details.email` |
 | Event | line item / product name |
 | Timeslot | product metadata `timeslot` |
 | Choices | option groups joined, e.g. `Hot Drinks: Earl Grey; Sweet Snacks: Macarons` |
 | Quantity | line item quantity |
-| Amount | line item amount |
+| Amount | line item `amount_total` / 100 |
 | Attended | blank — you tick this at the door |
 
-## Phase 1 — Accounts & connections (browser, ~20 min)
+"Tickets" are distinguished from accessories by the presence of `timeslot`
+metadata; line items without it are skipped.
 
-- [ ] **Google Sheet:** create it, add the header row above, note the Sheet URL.
-      (With Pipedream you'll connect Google via OAuth — no service-account JSON,
-      no sharing-with-a-`...iam.gserviceaccount.com` step.)
-- [ ] **Pipedream account** (pipedream.com). Connect: Stripe, Google Sheets, Resend.
-- [ ] **Resend account** (resend.com): verify your sending domain (or use
-      `onboarding@resend.dev` for first tests), grab an API key, connect it in
-      Pipedream.
+## Phase 1 — Accounts & connections (browser, ~20 min)  ✅ done
 
-## Phase 2 — Build the Pipedream workflow
+- [x] **Google Sheet:** created, header row added (column order above), Sheet URL
+      noted. Sheet **shared with the service-account email as Editor** (else every
+      write 403s).
+- [x] **Google Cloud service account:** created, Sheets API enabled, JSON key
+      downloaded (`GOOGLE_SERVICE_ACCOUNT_EMAIL` + `GOOGLE_PRIVATE_KEY`).
+- [x] **Resend account:** sending domain verified (or `onboarding@resend.dev` for
+      first tests), API key created.
 
-- [ ] **Trigger:** Stripe → "New Event" (or the `checkout.session.completed`
-      trigger). Connect your Stripe account; Pipedream registers its own webhook
-      endpoint in Stripe automatically. Filter to `checkout.session.completed`.
-- [ ] **Fetch line items:** the event payload doesn't include expanded products,
-      so add a Stripe step: list line items for `session.id` with
-      `expand[]=data.price.product` — same call the app webhook makes — so each
-      item carries `metadata.sanity_id`, `metadata.timeslot`, and the option keys.
-- [ ] **Loop per ticket line item** (skip items with no `timeslot` metadata —
-      that's how we tell a ticket from an accessory). For each:
-  - [ ] **Mint code** — Node step: `nanoid()` (or `crypto.randomUUID()`).
-  - [ ] **Append row** — Google Sheets "Add Single Row" with the columns above.
-  - [ ] **Render QR** — encode the code. Easiest with no extra deps: build a URL
-        like `https://api.qrserver.com/v1/create-qr-code/?data=<code>&size=300x300`
-        and drop it straight into the email `<img src>`. (Or a Node `qrcode` step
-        that returns a data-URI if you'd rather not depend on a third-party
-        image host.)
-  - [ ] **Send email** — Resend step: to `customer_details.email`, with the
-        ticket layout (name, event, timeslot, the QR image, the code as text
-        fallback).
+## Phase 2 — Code  ✅ done
 
-## Phase 3 — Make it safe
+All in the repo today:
 
-- [ ] **Idempotency:** Stripe retries events, so a session can arrive twice →
-      duplicate rows + duplicate emails (worse than a dup row). Guard it: before
-      processing, look up `Order ID` in the Sheet (Google Sheets "Find Row") and
-      bail if it's already there. Pipedream also dedupes by event id on the
-      Stripe trigger — lean on that too.
-- [ ] **Don't let one failure cascade:** if the email step fails, the row still
-      wrote (and vice versa). Pipedream retries per step; fine for our volume.
-- [ ] The app webhook's Sanity `booked` increment has the *same* retry-dup
-      exposure today (independent of this) — still worth guarding in its own pass.
+- [x] `lib/sheets.ts` — `googleapis` JWT auth (service account), `orderAlreadyLogged()`
+      (reads the Order ID column for idempotency) and `appendBookingRows()`.
+- [x] `lib/ticket.ts` — `ticketCode()` and `buildTicketPdf()` (QR via `qrcode`,
+      PDF via `pdf-lib`, returned base64).
+- [x] `lib/email.ts` — `sendTicketEmail()` via Resend, HTML body + PDF attachment.
+- [x] `app/api/webhooks/stripe/route.ts` — ties it together: Sanity `booked`
+      bump, then the Sheet + email path (idempotency guard, tickets-only filter,
+      failures swallowed so the webhook still 200s).
 
-## Phase 4 — Test
+## Phase 3 — Env vars  ✅ set (local + production)
+
+All documented in `.env.placeholder`:
+
+```
+EVENT_NAME                      # shown on ticket/email/Sheet
+GOOGLE_SHEETS_ID                # the long string in the Sheet URL
+GOOGLE_SHEETS_TAB               # tab name (optional, defaults to "Sheet1")
+GOOGLE_SERVICE_ACCOUNT_EMAIL    # ...iam.gserviceaccount.com — share the Sheet with this!
+GOOGLE_PRIVATE_KEY              # from the service-account JSON; literal \n for newlines, quoted
+RESEND_API_KEY                  # re_... from resend.com
+RESEND_FROM                     # "Ecriture Studios <tickets@yourdomain.com>" — verify domain first
+STRIPE_WEBHOOK_SECRET           # whsec_... — Stripe CLI (local) or dashboard (production)
+```
+
+> Note: `lib/email.ts` and `lib/sheets.ts` construct their clients at module
+> load. If an env var is missing, the build can fail at "Collecting page data"
+> (this is exactly the `RESEND_API_KEY` build break we hit). Keep all of these
+> present in every environment that builds.
+
+## Phase 4 — Test  ⬜ remaining
 
 - [ ] In Stripe **test mode**, do a real test purchase (or `stripe trigger
       checkout.session.completed`) → confirm one Sheet row + one email per ticket.
-- [ ] Replay the same event in Stripe → confirm **no** duplicate row/email.
+- [ ] Replay the same event in Stripe → confirm **no** duplicate row/email
+      (the `orderAlreadyLogged` guard).
 - [ ] Buy 2 different timeslots in one order → confirm 2 rows + 2 emails, each
       with its own code/QR.
 - [ ] Scan a QR → confirm it reads back the exact code in the Sheet.
 
-## Does the repo change at all?
+## Known gaps / follow-ups
 
-Mostly no. Two optional touch-ups, neither required to ship:
-1. Nothing is needed for the happy path — Pipedream reads metadata the
-   `checkout` route already attaches (`timeslot`, `sanity_id`, option groups).
-2. *If* you later want the code minted at purchase time (so the app also knows
-   it), generate it in `app/api/checkout/route.ts` and stash it in product
-   metadata — but generating in Pipedream is simpler and keeps this repo clean.
+1. **Idempotency is best-effort, not atomic.** `orderAlreadyLogged()` reads the
+   Sheet then writes — two near-simultaneous deliveries of the same event could
+   both pass the check before either appends. Low risk at our volume; Stripe's
+   own retry spacing makes a true race unlikely. The email is the worse dup
+   (a second row is easy to ignore; a second email isn't).
+2. **Sheet + email aren't transactional.** If the email send throws mid-loop, any
+   rows already pushed in that request still get appended at the end — but rows
+   for items after the throw won't. Acceptable for now; revisit if it bites.
+3. **Capacity bugs in the Sanity `booked` path (pre-existing, independent):**
+   `quantity > 1` still counts as a single booked seat, and there's no
+   server-side "slot still available?" check (oversell risk).
 
-## Open questions / decisions
+## Reference (code touchpoints)
 
-1. **QR payload** — recommend a generated per-ticket code (above), not name.
-2. **One row per ticket only, or also accessories?** Recommend tickets only
-   (the `timeslot`-metadata filter gives this for free).
-3. **QR rendering** — third-party image URL (zero deps, simplest) vs. a `qrcode`
-   Node step returning a data-URI (no external dependency, slightly more setup).
-   Recommend starting with the URL, switch later if you dislike the dependency.
-4. Capacity bugs still live in the app webhook, independent of this work:
-   quantity > 1 counts as 1 booked seat; no server-side "slot still available?"
-   check (oversell risk).
-
-## Effort
-
-Roughly **45–60 min**, almost all of it clicking through the Pipedream workflow
-and verifying the Resend domain — there's little-to-no code to write or deploy.
-
-## Reference (current code touchpoints)
-
-- `app/api/webhooks/stripe/route.ts` — the app webhook; verifies signatures,
-  handles `checkout.session.completed`, fetches line items with product metadata
-  expanded, increments Sanity `booked`. **Unchanged** under this plan.
+- `app/api/webhooks/stripe/route.ts` — the webhook; signature verify,
+  `checkout.session.completed`, line-item fetch with product metadata expanded,
+  Sanity `booked` bump, then Sheet log + ticket email.
 - `app/api/checkout/route.ts` — attaches `timeslot`, `sanity_id`, and each option
-  group to line-item product metadata. This is what Pipedream reads back.
+  group to line-item product metadata. This is what the webhook reads back.
+- `lib/sheets.ts` · `lib/ticket.ts` · `lib/email.ts` — Sheet, ticket/QR/PDF, email.
