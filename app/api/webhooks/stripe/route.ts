@@ -15,8 +15,11 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || ''
 
-// The event these tickets are for — shown on the ticket/email/Sheet.
+// Fallback event name, only used if a line item somehow has no product name.
 const EVENT_NAME = process.env.EVENT_NAME || 'Ecriture Studios Event'
+
+// Default Sheet tab when an event doesn't set its own `sheetTab` in Sanity.
+const DEFAULT_TAB = process.env.GOOGLE_SHEETS_TAB || 'Sheet1'
 
 // Turn slugged option metadata keys back into readable labels, e.g.
 // "hot_drinks" -> "Hot Drinks".
@@ -75,20 +78,37 @@ export async function POST(req: Request) {
     // Wrapped so any failure here NEVER fails the webhook (a missed row is
     // annoying; a failed webhook makes Stripe retry forever).
     try {
-      // Idempotency: Stripe retries events, so guard against duplicate rows/emails.
-      if (await orderAlreadyLogged(session.id)) {
-        return NextResponse.json({ received: true, note: 'order already logged' })
-      }
-
       const name = session.customer_details?.name ?? 'Guest'
       const email = session.customer_details?.email
-      const rows: BookingRow[] = []
+
+      // Each event logs to its own Sheet tab (set on the Sanity ticket as
+      // `sheetTab`). Cache lookups so we only hit Sanity once per event.
+      const tabCache = new Map<string, string>()
+      async function tabForTicket(sanityId?: string): Promise<string> {
+        if (!sanityId) return DEFAULT_TAB
+        const cached = tabCache.get(sanityId)
+        if (cached) return cached
+        const doc = await writeClient.fetch<{ sheetTab?: string } | null>(
+          groq`*[_type == "ticket" && _id == $id][0]{ sheetTab }`,
+          { id: sanityId }
+        )
+        const tab = doc?.sheetTab?.trim() || DEFAULT_TAB
+        tabCache.set(sanityId, tab)
+        return tab
+      }
+
+      // Group each ticket's row + email by destination tab so we can dedupe and
+      // append per tab (an order could, in theory, span events/tabs).
+      const byTab = new Map<string, { rows: BookingRow[]; emails: (() => Promise<void>)[] }>()
 
       for (const item of lineItems.data) {
         const product = item.price?.product as Stripe.Product | undefined
         const meta = product?.metadata ?? {}
         if (!meta.timeslot) continue // tickets only (skip accessories)
 
+        // Use the real product/event name (per event), falling back to EVENT_NAME.
+        const eventName = product?.name || EVENT_NAME
+        const tab = await tabForTicket(meta.sanity_id)
         const code = ticketCode()
         const choices = Object.entries(meta)
           .filter(([k]) => k !== 'sanity_id' && k !== 'timeslot')
@@ -96,13 +116,14 @@ export async function POST(req: Request) {
           .join('; ')
         const amount = ((item.amount_total ?? 0) / 100).toFixed(2)
 
-        rows.push([
+        const group = byTab.get(tab) ?? { rows: [], emails: [] }
+        group.rows.push([
           new Date().toISOString(), // Timestamp
           code,                     // Ticket Code
           session.id,               // Order ID
           name,                     // Name
           email ?? '',              // Email
-          product?.name ?? '',      // Event
+          eventName,                // Event
           meta.timeslot,            // Timeslot
           choices,                  // Choices
           item.quantity ?? 1,       // Quantity
@@ -111,26 +132,22 @@ export async function POST(req: Request) {
         ])
 
         if (email) {
-          const pdfBase64 = await buildTicketPdf({
-            eventName: EVENT_NAME,
-            name,
-            timeslot: meta.timeslot,
-            choices,
-            code,
-          })
-          await sendTicketEmail({
-            to: email,
-            eventName: EVENT_NAME,
-            name,
-            timeslot: meta.timeslot,
-            choices,
-            code,
-            pdfBase64,
+          const timeslot = meta.timeslot
+          group.emails.push(async () => {
+            const pdfBase64 = await buildTicketPdf({ eventName, name, timeslot, choices, code })
+            await sendTicketEmail({ to: email, eventName, name, timeslot, choices, code, pdfBase64 })
           })
         }
+        byTab.set(tab, group)
       }
 
-      await appendBookingRows(rows)
+      // Per-tab idempotency: Stripe retries events, so skip a tab if this order is
+      // already logged there. Write the row (durable ledger) before sending emails.
+      for (const [tab, group] of byTab) {
+        if (await orderAlreadyLogged(session.id, tab)) continue
+        await appendBookingRows(group.rows, tab)
+        for (const send of group.emails) await send()
+      }
     } catch (err) {
       console.error('Sheet/email step failed (webhook still OK):', err)
     }

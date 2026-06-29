@@ -49,17 +49,28 @@ export function TicketCard({ ticket }: TicketCardProps) {
   const endObj = ticket.endDate ? new Date(ticket.endDate) : null
   const { addItem } = useCart()
 
-  const hasTimeslots = (ticket.timeslots?.length ?? 0) > 0
+  const timeslots = ticket.timeslots ?? []
+  const hasTimeslots = timeslots.length > 0
   const groups = (ticket.optionGroups ?? []).filter((g) => (g.options?.length ?? 0) > 0)
-  const hasIntake = hasTimeslots || groups.length > 0
+
+  // A lone timeslot needs no picker — auto-select it and hide the dropdown. The
+  // picker only appears when there's a real choice (2+ slots).
+  const singleTimeslot = timeslots.length === 1 ? timeslots[0] : null
+  const showTimeslotPicker = timeslots.length > 1
+
+  // The modal is only worth opening when the customer has something to choose:
+  // multiple timeslots, or any food/drink option group. A single auto-selected
+  // timeslot with no options goes straight to the cart.
+  const hasIntake = showTimeslotPicker || groups.length > 0
 
   // The whole event is sold out only when it has timeslots and every one is full.
   // (Drink/snack options have no capacity, so they can't sell an event out.)
   const soldOut =
     hasTimeslots &&
-    ticket.timeslots!.every((s) => (s.capacity ?? 20) - (s.booked ?? 0) <= 0)
+    timeslots.every((s) => (s.capacity ?? 20) - (s.booked ?? 0) <= 0)
 
-  const [timeslot, setTimeslot] = useState('')
+  // Pre-select the lone timeslot so it rides along even when the picker is hidden.
+  const [timeslot, setTimeslot] = useState(singleTimeslot?.label ?? '')
   const [selections, setSelections] = useState<Record<string, string>>({})
   const [isModalOpen, setIsModalOpen] = useState(false)
 
@@ -101,7 +112,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
       ...(options.length > 0 && { options }),
     })
     // Reset for the next purchase and close the modal (addItem opens the cart).
-    setTimeslot('')
+    setTimeslot(singleTimeslot?.label ?? '')
     setSelections({})
     setIsModalOpen(false)
   }
@@ -188,7 +199,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
               </div>
 
               <div className="flex flex-col gap-4 mb-8">
-                {hasTimeslots && (
+                {showTimeslotPicker && (
                   <label className="flex items-center gap-3">
                     <span className="shrink-0 font-sans font-medium text-[#335474]">Timeslot:</span>
                     <div className="relative flex-1">
@@ -198,7 +209,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
                         className={selectClass}
                       >
                         <option value="">Select…</option>
-                        {ticket.timeslots!.map((slot) => {
+                        {timeslots.map((slot) => {
                           const full = (slot.capacity ?? 20) - (slot.booked ?? 0) <= 0
                           return (
                             <option key={slot._key} value={slot.label} disabled={full}>

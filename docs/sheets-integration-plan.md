@@ -32,6 +32,21 @@ It's all one webhook handler. The Sheet + email path is wrapped in a `try/catch`
 so any failure there **never** fails the webhook — a missed row is annoying, but
 a failed webhook makes Stripe retry forever. Stripe stays the record of truth.
 
+## Multiple events → multiple tabs
+
+The flow is generic: **every** `ticket` document in Sanity flows through this same
+path, so adding a new event (e.g. "A Mother's Wardrobe – Teddy Charm Supper
+Workshop") needs no code. Each event chooses its own Google Sheet tab via the
+**Bookings Sheet Tab** (`sheetTab`) field on the ticket in the Studio:
+
+- `sheetTab` blank → logs to the default tab (`GOOGLE_SHEETS_TAB`, else `Sheet1`).
+- `sheetTab = "Sheet2"` → logs to Sheet2. (Must match the tab name **exactly**.)
+
+The webhook reads `sheetTab` from Sanity (keyed by the ticket's `_id`, which rides
+along in Stripe product metadata as `sanity_id`), groups each order's rows by tab,
+and appends + dedupes **per tab**. Event names on the ticket PDF / email / Sheet
+come from the actual product name per line item — `EVENT_NAME` is only a fallback.
+
 ## The unique id (QR payload + check-off key)
 
 A short, human-readable code is minted **per ticket line item** in
@@ -56,7 +71,7 @@ order is defined in `lib/sheets.ts` and **must match the Sheet's header row**:
 | Order ID | Stripe checkout session id (dedupe key) |
 | Name | `session.customer_details.name` (falls back to "Guest") |
 | Email | `session.customer_details.email` |
-| Event | line item / product name |
+| Event | line item / product name (the event's name; `EVENT_NAME` is fallback only) |
 | Timeslot | product metadata `timeslot` |
 | Choices | option groups joined, e.g. `Hot Drinks: Earl Grey; Sweet Snacks: Macarons` |
 | Quantity | line item quantity |

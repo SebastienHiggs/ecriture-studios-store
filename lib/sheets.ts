@@ -6,8 +6,10 @@ import { google } from 'googleapis'
 // (Editor) or every write 403s.
 
 const spreadsheetId = process.env.GOOGLE_SHEETS_ID || ''
-// The tab name. Override with GOOGLE_SHEETS_TAB if your tab isn't "Sheet1".
-const tab = process.env.GOOGLE_SHEETS_TAB || 'Sheet1'
+// The DEFAULT tab, used when an event doesn't specify its own. Per-event tabs are
+// set on the Sanity ticket (`sheetTab`) and passed in explicitly below, so each
+// event can log to its own tab (e.g. Tea House → Sheet1, Teddy Charm → Sheet2).
+const defaultTab = process.env.GOOGLE_SHEETS_TAB || 'Sheet1'
 
 // Column order MUST match the header row in the Sheet:
 // Timestamp | Ticket Code | Order ID | Name | Email | Event | Timeslot | Choices | Quantity | Amount | Attended
@@ -23,8 +25,8 @@ function getSheets() {
   return google.sheets({ version: 'v4', auth })
 }
 
-/** True if this Stripe session id is already in the Order ID column (column C). */
-export async function orderAlreadyLogged(orderId: string): Promise<boolean> {
+/** True if this Stripe session id is already in the Order ID column (column C) of `tab`. */
+export async function orderAlreadyLogged(orderId: string, tab = defaultTab): Promise<boolean> {
   const sheets = getSheets()
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId,
@@ -34,7 +36,7 @@ export async function orderAlreadyLogged(orderId: string): Promise<boolean> {
   return ids.includes(orderId)
 }
 
-export async function appendBookingRows(rows: BookingRow[]): Promise<void> {
+export async function appendBookingRows(rows: BookingRow[], tab = defaultTab): Promise<void> {
   if (rows.length === 0) return
   const sheets = getSheets()
   await sheets.spreadsheets.values.append({

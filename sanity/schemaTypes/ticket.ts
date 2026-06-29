@@ -59,6 +59,13 @@ export const ticketType = defineType({
       validation: (Rule) => Rule.integer().min(0),
     }),
     defineField({
+      name: 'sheetTab',
+      title: 'Bookings Sheet Tab',
+      type: 'string',
+      description:
+        'Which tab in the Google Sheet this event’s bookings are logged to. Must match the tab name EXACTLY (e.g. "Sheet1", "Sheet2"). Leave blank to use the default tab.',
+    }),
+    defineField({
       name: 'price',
       title: 'Price (in cents)',
       type: 'number',
