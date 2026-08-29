@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { client } from '@/sanity/lib/client'
-import { getAllProductsQuery, getTicketsQuery } from '@/sanity/lib/queries'
+import { getAllProductsQuery, getTicketsQuery, ticketDateParams } from '@/sanity/lib/queries'
 import { ProductCard } from '@/components/ProductCard'
 import { TicketCard } from '@/components/TicketCard'
 export const revalidate = 60
@@ -9,7 +9,7 @@ export const revalidate = 60
 export default async function Home() {
   const [products, tickets] = await Promise.all([
     client.fetch(getAllProductsQuery),
-    client.fetch(getTicketsQuery),
+    client.fetch(getTicketsQuery, ticketDateParams()),
   ])
 
   return (

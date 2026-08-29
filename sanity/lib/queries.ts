@@ -6,11 +6,33 @@ import { groq } from 'next-sanity'
 // set in production, so the public store always filters hidden events out.
 const hiddenFilter = process.env.SHOW_HIDDEN_EVENTS === 'true' ? '' : ' && hidden != true'
 
-// Fetch upcoming, non-hidden tickets (date >= now). Past events are intentionally
-// excluded from the public listings, and events flagged "Hide from store" are too;
-// the Studio still shows everything.
+// An event stays on the store until it has actually finished, not when it starts:
+//   - end time set  -> visible until that end time passes
+//   - no end time   -> visible until midnight at the end of its day
+// All-day events always use the midnight rule (their end time is ignored, per the
+// schema). Both bounds come in as params computed at request time — see
+// ticketDateParams() — so the comparison is a plain ISO string compare.
+const upcomingFilter = `(
+      (allDay != true && defined(endDate) && endDate >= $now) ||
+      ((allDay == true || !defined(endDate)) && date >= $startOfToday)
+    )`
+
+// Params for the ticket queries. startOfToday is midnight UTC, which is never
+// later than midnight in a timezone west of UTC — so an event with no end time
+// can linger a few hours into the next day but never disappears early.
+export function ticketDateParams() {
+  const now = new Date()
+  return {
+    now: now.toISOString(),
+    startOfToday: `${now.toISOString().slice(0, 10)}T00:00:00Z`,
+  }
+}
+
+// Fetch upcoming, non-hidden tickets. Events drop off once they finish (see
+// upcomingFilter); events flagged "Hide from store" are excluded too. The Studio
+// still shows everything.
 export const getTicketsQuery = groq`
-  *[_type == "ticket" && date >= now()${hiddenFilter}]
+  *[_type == "ticket" && ${upcomingFilter}${hiddenFilter}]
     | order(coalesce(displayOrder, 9999) asc, date asc) {
     _id,
     eventName,
@@ -27,7 +49,7 @@ export const getTicketsQuery = groq`
 `
 
 // Count upcoming, non-hidden tickets — used to conditionally show the Events nav links
-export const getTicketCountQuery = groq`count(*[_type == "ticket" && date >= now()${hiddenFilter}])`
+export const getTicketCountQuery = groq`count(*[_type == "ticket" && ${upcomingFilter}${hiddenFilter}])`
 
 // Fetch all accessory products
 export const getAccessoriesQuery = groq`

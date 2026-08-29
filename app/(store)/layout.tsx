@@ -2,7 +2,7 @@ import { CartProvider } from '@/components/CartProvider'
 import { Header } from '@/components/Header'
 import { ShoppingCart } from '@/components/ShoppingCart'
 import { client } from '@/sanity/lib/client'
-import { getTicketCountQuery } from '@/sanity/lib/queries'
+import { getTicketCountQuery, ticketDateParams } from '@/sanity/lib/queries'
 
 export const revalidate = 60
 
@@ -11,7 +11,7 @@ export default async function StoreLayout({
 }: {
   children: React.ReactNode
 }) {
-  const ticketCount = await client.fetch(getTicketCountQuery)
+  const ticketCount = await client.fetch(getTicketCountQuery, ticketDateParams())
   const hasTickets = ticketCount > 0
 
   return (
