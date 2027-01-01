@@ -1,6 +1,7 @@
 'use client'
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
+import type { Fulfilment } from '@/lib/fulfilment'
 
 export interface CartOption {
   group: string
@@ -13,6 +14,8 @@ export interface CartItem {
   price: number
   quantity: number
   imageUrl?: string
+  // Display only; checkout looks this up again in Sanity. Unset for tickets.
+  fulfilment?: Fulfilment
   timeslot?: string
   options?: CartOption[]
   // Unique per (event + timeslot + option choices) so the same event booked with

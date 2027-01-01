@@ -87,6 +87,7 @@ export const getProductBySlugQuery = groq`
     "slug": slug.current,
     price,
     description,
+    "fulfilment": coalesce(fulfilment, "shipping"),
     shippingReturns,
     careInstructions,
     "imageUrl": primaryImage.asset->url,
@@ -95,5 +96,17 @@ export const getProductBySlugQuery = groq`
     category->{
         title
     }
+  }
+`
+
+// Look up basket items at checkout, so price and fulfilment come from Sanity
+// rather than the browser. Products with no fulfilment set count as shipped.
+export const getCheckoutItemsQuery = groq`
+  *[_type in ["product", "ticket"] && _id in $ids] {
+    _id,
+    "title": coalesce(title, eventName),
+    price,
+    "fulfilment": select(_type == "product" => coalesce(fulfilment, "shipping")),
+    "imageUrl": coalesce(primaryImage, image).asset->url
   }
 `
