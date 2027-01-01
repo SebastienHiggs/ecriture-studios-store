@@ -4,6 +4,8 @@ import React, { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { PortableText } from '@portabletext/react'
 import { ChevronDown, X } from 'lucide-react'
+import { formatEventWhen } from '@/lib/events'
+import { imageSrcSet, sizedImage } from '@/lib/images'
 import { useCart } from './CartProvider'
 
 interface Timeslot {
@@ -28,6 +30,7 @@ interface TicketCardProps {
     date: string
     endDate?: string
     allDay?: boolean
+    venue?: string
     price: number
     timeslots?: Timeslot[]
     optionGroups?: OptionGroup[]
@@ -36,8 +39,6 @@ interface TicketCardProps {
   }
 }
 
-const timeFormat: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-digit' }
-
 // Native <select> styled to match the brand. Native is the most robust option
 // on mobile (it uses the OS picker). The chevron is decorative only — taps pass
 // straight through to the select.
@@ -45,8 +46,6 @@ const selectClass =
   'w-full appearance-none cursor-pointer border border-[#335474]/50 text-[#335474] pl-8 pr-12 py-3.5 rounded-full font-medium hover:bg-[#335474]/10 transition-all focus:outline-none'
 
 export function TicketCard({ ticket }: TicketCardProps) {
-  const dateObj = new Date(ticket.date)
-  const endObj = ticket.endDate ? new Date(ticket.endDate) : null
   const { addItem } = useCart()
 
   const timeslots = ticket.timeslots ?? []
@@ -92,11 +91,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
     }
   }, [isModalOpen])
 
-  const timeLabel = ticket.allDay
-    ? 'All day'
-    : endObj
-      ? `${dateObj.toLocaleTimeString('en-US', timeFormat)} – ${endObj.toLocaleTimeString('en-US', timeFormat)}`
-      : dateObj.toLocaleTimeString('en-US', timeFormat)
+  const when = formatEventWhen(ticket)
 
   const handlePurchase = () => {
     const options = groups
@@ -108,6 +103,10 @@ export function TicketCard({ ticket }: TicketCardProps) {
       price: ticket.price,
       quantity: 1,
       imageUrl: ticket.imageUrl,
+      date: ticket.date,
+      endDate: ticket.endDate,
+      allDay: ticket.allDay,
+      venue: ticket.venue,
       ...(timeslot && { timeslot }),
       ...(options.length > 0 && { options }),
     })
@@ -123,7 +122,10 @@ export function TicketCard({ ticket }: TicketCardProps) {
         <div className="md:w-1/3 flex-shrink-0 p-8 pb-0 md:pb-8 md:pr-0">
           <div className="relative aspect-[4/3] md:aspect-auto md:h-full overflow-hidden">
             <img
-              src={ticket.imageUrl}
+              src={sizedImage(ticket.imageUrl, 800)}
+              srcSet={imageSrcSet(ticket.imageUrl, [400, 800, 1200])}
+              sizes="(min-width: 768px) 220px, 90vw"
+              loading="lazy"
               alt={ticket.eventName}
               className="absolute inset-0 w-full h-full object-cover"
             />
@@ -134,11 +136,12 @@ export function TicketCard({ ticket }: TicketCardProps) {
         <div className="flex justify-between items-start mb-4">
           <div>
             <span className="text-sm font-semibold tracking-widest text-[#335474]/60 uppercase mb-2 block font-sans">
-              {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
-              {' · '}
-              {timeLabel}
+              {when}
             </span>
             <h3 className="text-2xl font-light tracking-wide text-[#335474] font-serif">{ticket.eventName}</h3>
+            {ticket.venue && (
+              <p className="mt-2 text-sm text-[#335474] font-sans whitespace-pre-line">{ticket.venue}</p>
+            )}
           </div>
           <div className="text-xl font-medium text-[#335474] font-sans ml-4 shrink-0">
             ${(ticket.price / 100).toFixed(2)}
@@ -189,13 +192,14 @@ export function TicketCard({ ticket }: TicketCardProps) {
 
               <div className="pr-10">
                 <span className="text-xs font-semibold tracking-widest text-[#335474]/60 uppercase mb-2 block font-sans">
-                  {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
-                  {' · '}
-                  {timeLabel}
+                  {when}
                 </span>
                 <h3 className="text-2xl font-light tracking-wide text-[#335474] font-serif mb-6">
                   {ticket.eventName}
                 </h3>
+                {ticket.venue && (
+                  <p className="-mt-4 mb-6 text-sm text-[#335474] font-sans whitespace-pre-line">{ticket.venue}</p>
+                )}
               </div>
 
               <div className="flex flex-col gap-4 mb-8">

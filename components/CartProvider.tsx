@@ -2,13 +2,15 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import type { Fulfilment } from '@/lib/fulfilment'
+import type { EventDates } from '@/lib/events'
 
 export interface CartOption {
   group: string
   value: string
 }
 
-export interface CartItem {
+// Event details are for display only, and empty for products.
+export interface CartItem extends Partial<{ [K in keyof EventDates]: EventDates[K] | null }> {
   _id: string
   title: string
   price: number
@@ -16,6 +18,7 @@ export interface CartItem {
   imageUrl?: string
   // Display only; checkout looks this up again in Sanity. Empty for tickets.
   fulfilment?: Fulfilment | null
+  venue?: string | null
   timeslot?: string
   options?: CartOption[]
   // Unique per (event + timeslot + option choices) so the same event booked with
@@ -25,6 +28,8 @@ export interface CartItem {
 
 interface CartContextType {
   items: CartItem[]
+  // False until the saved basket has been read, when `items` is still empty
+  loaded: boolean
   addItem: (item: CartItem) => void
   removeItem: (key: string) => void
   updateQuantity: (key: string, quantity: number) => void
@@ -39,11 +44,11 @@ const CartContext = createContext<CartContextType | undefined>(undefined)
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([])
   const [isCartOpen, setIsCartOpen] = useState(false)
-  const [isClient, setIsClient] = useState(false)
+  const [loaded, setLoaded] = useState(false)
 
   // Load from local storage
   useEffect(() => {
-    setIsClient(true)
+    setLoaded(true)
     const savedCart = localStorage.getItem('ecriture-cart')
     if (savedCart) {
       try {
@@ -56,10 +61,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   // Save to local storage
   useEffect(() => {
-    if (isClient) {
+    if (loaded) {
       localStorage.setItem('ecriture-cart', JSON.stringify(items))
     }
-  }, [items, isClient])
+  }, [items, loaded])
 
   // Saved baskets can be out of date, so refresh from Sanity whenever the basket
   // is shown. If that fails, keep what we have: checkout looks it all up again.
@@ -72,7 +77,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const controller = new AbortController()
     fetch(`/api/cart?${idQuery}`, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : []))
-      .then((latest: Pick<CartItem, '_id' | 'title' | 'price' | 'fulfilment'>[]) => {
+      .then((latest: Partial<CartItem>[]) => {
         const byId = new Map(latest.map((entry) => [entry._id, entry]))
         setItems((current) => current.map((i) => ({ ...i, ...byId.get(i._id) })))
       })
@@ -121,6 +126,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     <CartContext.Provider
       value={{
         items,
+        loaded,
         addItem,
         removeItem,
         updateQuantity,

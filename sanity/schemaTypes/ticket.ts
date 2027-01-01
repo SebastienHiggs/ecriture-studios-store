@@ -32,7 +32,7 @@ export const ticketType = defineType({
       title: 'End Time',
       type: 'datetime',
       description:
-        'Optional. When set, the event displays as a time range (e.g. "7:00 PM – 10:00 PM"). Ignored if "All day" is checked.',
+        'Optional. When set, the event displays as a time range (e.g. "7:00 PM – 10:00 PM"). For all-day events only the day is used, so set it if the event runs over several days.',
       validation: (Rule) =>
         Rule.min(Rule.valueOfField('date')).warning('End time should be after the start time.'),
     }),
@@ -42,6 +42,15 @@ export const ticketType = defineType({
       type: 'boolean',
       description: 'When checked, the time is hidden and the event displays as "All day".',
       initialValue: false,
+    }),
+    defineField({
+      name: 'venue',
+      title: 'Venue',
+      type: 'text',
+      rows: 2,
+      description:
+        'The venue name, the full address, or both. Shown publicly on the event, and on the guest’s ticket and email.',
+      validation: (Rule) => Rule.required().max(400),
     }),
     defineField({
       name: 'hidden',
@@ -86,6 +95,7 @@ export const ticketType = defineType({
               title: 'Label',
               type: 'string',
               description: 'e.g. 11am – 1pm',
+              validation: (Rule) => Rule.required(),
             },
             {
               name: 'capacity',
@@ -188,6 +198,7 @@ export const ticketType = defineType({
             month: 'short',
             day: 'numeric',
             year: 'numeric',
+            timeZone: 'Australia/Sydney',
           })
         : 'No date'
       return {
