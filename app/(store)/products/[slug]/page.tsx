@@ -17,7 +17,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
   const isPickup = product.fulfilment === 'pickup'
   const returnsText = product.shippingReturns || 'Free returns within 30 days.'
-  const shippingText = `${isPickup ? PICKUP_TEXT : SHIPPING_TEXT}\n${returnsText}`
+  const fulfilmentText = { shipping: SHIPPING_TEXT, pickup: PICKUP_TEXT }[product.fulfilment as string]
+  const shippingText = fulfilmentText ? `${fulfilmentText}\n${returnsText}` : returnsText
   const careText = product.careInstructions || 'Wipe clean only. Avoid prolonged exposure to harsh moisture.'
   const gallery: { url: string; alt?: string }[] = product.gallery ?? []
   const images = [

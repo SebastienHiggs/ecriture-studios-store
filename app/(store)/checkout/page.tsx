@@ -6,13 +6,15 @@ import {
   EmbeddedCheckout,
   EmbeddedCheckoutProvider,
 } from '@stripe/react-stripe-js'
-import { useCart } from '@/components/CartProvider'
+import { useCart, type CartItem } from '@/components/CartProvider'
 import { getStripe } from '@/lib/stripe-client'
 
 export default function CheckoutPage() {
   const { items } = useCart()
   const empty = items.length === 0
-  const [error, setError] = useState<string | null>(null)
+  // Tied to the basket it was raised for, so changing the basket clears it.
+  const [failure, setFailure] = useState<{ items: CartItem[]; message: string } | null>(null)
+  const error = failure?.items === items ? failure.message : null
 
   const fetchClientSecret = useCallback(async () => {
     const res = await fetch('/api/checkout', {
@@ -23,7 +25,7 @@ export default function CheckoutPage() {
     const data = await res.json()
     if (!res.ok) {
       const message = data.error || 'Failed to start checkout'
-      setError(message)
+      setFailure({ items, message })
       throw new Error(message)
     }
     return data.clientSecret as string

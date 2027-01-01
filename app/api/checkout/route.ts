@@ -18,10 +18,26 @@ interface IncomingItem {
 
 interface CatalogueItem {
   _id: string
+  _type: 'product' | 'ticket'
   title: string
   price: number
   fulfilment: Fulfilment | null // null for tickets
+  timeslots: string[] | null // tickets only
+  optionGroups: { title: string; options: string[] | null }[] | null // tickets only
   imageUrl: string | null
+}
+
+// Timeslots and options become metadata the webhook relies on, so only accept
+// choices the event really offers. Products have neither.
+function validChoices(item: IncomingItem, entry: CatalogueItem): boolean {
+  return (
+    (!item.timeslot || (entry.timeslots ?? []).includes(item.timeslot)) &&
+    (item.options ?? []).every((opt) =>
+      (entry.optionGroups ?? []).some(
+        (group) => group.title === opt.group && group.options?.includes(opt.value)
+      )
+    )
+  )
 }
 
 export async function POST(req: Request) {
@@ -40,9 +56,23 @@ export async function POST(req: Request) {
     )
     const byId = new Map(catalogue.map((entry) => [entry._id, entry]))
 
-    if (items.some((item) => !byId.has(item._id))) {
+    if (
+      items.some((item) => {
+        const entry = byId.get(item._id)
+        return !entry || !validChoices(item, entry)
+      })
+    ) {
       return NextResponse.json(
         { error: 'Something in your basket is no longer available. Please remove it and try again.' },
+        { status: 400 }
+      )
+    }
+
+    // Don't guess how to get it to the customer: it must be set in the Studio.
+    const unset = catalogue.find((entry) => entry._type === 'product' && !entry.fulfilment)
+    if (unset) {
+      return NextResponse.json(
+        { error: `${unset.title} isn't available to order just yet. Please remove it and try again.` },
         { status: 400 }
       )
     }
@@ -52,13 +82,6 @@ export async function POST(req: Request) {
     const lineItems = items.map((item) => {
       const entry = byId.get(item._id)!
       const metadata: Record<string, string> = {}
-      // Products only: the webhook prints any extra ticket metadata on the
-      // guest's PDF and in the bookings sheet.
-      if (entry.fulfilment && fulfilment) metadata.fulfilment = fulfilment
-      if (item.timeslot) {
-        metadata.sanity_id = item._id
-        metadata.timeslot = item.timeslot
-      }
       // Flatten each chosen option into readable metadata (shown in the Stripe
       // dashboard for fulfilment). Category names are slugged into safe keys.
       for (const opt of item.options ?? []) {
@@ -70,6 +93,14 @@ export async function POST(req: Request) {
             .slice(0, 40) || 'option'
         metadata[key] = opt.value
       }
+      // Set after the options, so an option can never replace these.
+      if (item.timeslot) {
+        metadata.sanity_id = item._id
+        metadata.timeslot = item.timeslot
+      }
+      // Products only: the webhook prints any extra ticket metadata on the
+      // guest's PDF and in the bookings sheet.
+      if (entry.fulfilment && fulfilment) metadata.fulfilment = fulfilment
 
       return {
         price_data: {
@@ -107,6 +138,10 @@ export async function POST(req: Request) {
             },
           },
         ],
+      }),
+      // The shipping form asks for a name; otherwise ask for it directly.
+      ...(fulfilment !== 'shipping' && {
+        name_collection: { individual: { enabled: true } },
       }),
       ...(fulfilment === 'pickup' && {
         custom_text: {

@@ -78,7 +78,8 @@ export async function POST(req: Request) {
     // Wrapped so any failure here NEVER fails the webhook (a missed row is
     // annoying; a failed webhook makes Stripe retry forever).
     try {
-      const name = session.customer_details?.name ?? 'Guest'
+      const name =
+        session.customer_details?.individual_name ?? session.customer_details?.name ?? 'Guest'
       const email = session.customer_details?.email
 
       // Each event logs to its own Sheet tab (set on the Sanity ticket as
