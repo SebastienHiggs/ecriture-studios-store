@@ -1,6 +1,7 @@
 'use client'
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
+import type { Fulfilment } from '@/lib/fulfilment'
 
 export interface CartOption {
   group: string
@@ -13,6 +14,8 @@ export interface CartItem {
   price: number
   quantity: number
   imageUrl?: string
+  // Display only; checkout looks this up again in Sanity. Empty for tickets.
+  fulfilment?: Fulfilment | null
   timeslot?: string
   options?: CartOption[]
   // Unique per (event + timeslot + option choices) so the same event booked with
@@ -57,6 +60,25 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('ecriture-cart', JSON.stringify(items))
     }
   }, [items, isClient])
+
+  // Saved baskets can be out of date, so refresh from Sanity whenever the basket
+  // is shown. If that fails, keep what we have: checkout looks it all up again.
+  const idQuery = [...new Set(items.map((i) => i._id))]
+    .sort()
+    .map((id) => `id=${encodeURIComponent(id)}`)
+    .join('&')
+  useEffect(() => {
+    if (!isCartOpen || !idQuery) return
+    const controller = new AbortController()
+    fetch(`/api/cart?${idQuery}`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((latest: Pick<CartItem, '_id' | 'title' | 'price' | 'fulfilment'>[]) => {
+        const byId = new Map(latest.map((entry) => [entry._id, entry]))
+        setItems((current) => current.map((i) => ({ ...i, ...byId.get(i._id) })))
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [isCartOpen, idQuery])
 
   const addItem = (newItem: CartItem) => {
     const cartKey = [

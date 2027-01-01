@@ -5,12 +5,15 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { X, Minus, Plus, ShoppingBag } from 'lucide-react'
 import { useCart } from './CartProvider'
+import { orderFulfilment, PICKUP_ORDER_TEXT, SHIPPING_TEXT } from '@/lib/fulfilment'
 
 export function ShoppingCart() {
   const { isCartOpen, setIsCartOpen, items, updateQuantity, removeItem, cartTotal } = useCart()
   const router = useRouter()
 
   if (!isCartOpen) return null
+
+  const fulfilment = orderFulfilment(items)
 
   const handleCheckout = () => {
     setIsCartOpen(false)
@@ -80,6 +83,10 @@ export function ShoppingCart() {
                     <p className="text-sm font-medium ml-4 text-[#335474]/80 font-sans">${(item.price / 100).toFixed(2)}</p>
                   </div>
 
+                  {item.fulfilment === 'pickup' && (
+                    <p className="mt-1 text-xs text-[#335474]/60 font-sans">Pick-up only</p>
+                  )}
+
                   {(item.timeslot || (item.options?.length ?? 0) > 0) && (
                     <div className="mt-1 text-xs text-[#335474]/60 font-sans space-y-0.5">
                       {item.timeslot && <p>{item.timeslot}</p>}
@@ -127,9 +134,11 @@ export function ShoppingCart() {
               <p>Subtotal</p>
               <p className="font-sans">${(cartTotal / 100).toFixed(2)}</p>
             </div>
-            <p className="text-sm text-white/60 mb-6 font-light font-sans">
-              Shipping calculated at checkout.
-            </p>
+            {fulfilment && (
+              <p className="text-sm text-white/60 mb-6 font-light font-sans">
+                {fulfilment === 'pickup' ? PICKUP_ORDER_TEXT : SHIPPING_TEXT}
+              </p>
+            )}
             <button
               onClick={handleCheckout}
               className="w-full bg-[#D8CBBA] text-[#032542] border border-white/30 px-6 py-4 rounded-full font-medium tracking-wide hover:bg-white hover:text-[#032542] hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 font-sans"

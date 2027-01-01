@@ -1,17 +1,20 @@
 'use client'
 
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import Link from 'next/link'
 import {
   EmbeddedCheckout,
   EmbeddedCheckoutProvider,
 } from '@stripe/react-stripe-js'
-import { useCart } from '@/components/CartProvider'
+import { useCart, type CartItem } from '@/components/CartProvider'
 import { getStripe } from '@/lib/stripe-client'
 
 export default function CheckoutPage() {
   const { items } = useCart()
   const empty = items.length === 0
+  // Tied to the basket it was raised for, so changing the basket clears it.
+  const [failure, setFailure] = useState<{ items: CartItem[]; message: string } | null>(null)
+  const error = failure?.items === items ? failure.message : null
 
   const fetchClientSecret = useCallback(async () => {
     const res = await fetch('/api/checkout', {
@@ -21,7 +24,9 @@ export default function CheckoutPage() {
     })
     const data = await res.json()
     if (!res.ok) {
-      throw new Error(data.error || 'Failed to start checkout')
+      const message = data.error || 'Failed to start checkout'
+      setFailure({ items, message })
+      throw new Error(message)
     }
     return data.clientSecret as string
   }, [items])
@@ -59,12 +64,16 @@ export default function CheckoutPage() {
       </div>
 
       <div className="bg-[#f7f5f2] p-4 md:p-6 shadow-[0_8px_32px_0_rgba(3,37,66,0.18)]">
-        <EmbeddedCheckoutProvider
-          stripe={getStripe()}
-          options={{ fetchClientSecret }}
-        >
-          <EmbeddedCheckout />
-        </EmbeddedCheckoutProvider>
+        {error ? (
+          <p role="alert" className="text-center text-[#335474] py-8">{error}</p>
+        ) : (
+          <EmbeddedCheckoutProvider
+            stripe={getStripe()}
+            options={{ fetchClientSecret }}
+          >
+            <EmbeddedCheckout />
+          </EmbeddedCheckoutProvider>
+        )}
       </div>
     </div>
   )

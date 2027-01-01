@@ -87,6 +87,7 @@ export const getProductBySlugQuery = groq`
     "slug": slug.current,
     price,
     description,
+    fulfilment,
     shippingReturns,
     careInstructions,
     "imageUrl": primaryImage.asset->url,
@@ -95,5 +96,30 @@ export const getProductBySlugQuery = groq`
     category->{
         title
     }
+  }
+`
+
+// Look up basket items at checkout, so price and fulfilment come from Sanity
+// rather than the browser. Checkout refuses products with no fulfilment set.
+export const getCheckoutItemsQuery = groq`
+  *[_type in ["product", "ticket"] && _id in $ids] {
+    _id,
+    _type,
+    "title": coalesce(title, eventName),
+    price,
+    fulfilment,
+    "timeslots": timeslots[].label,
+    "optionGroups": optionGroups[]{ title, options },
+    "imageUrl": coalesce(primaryImage, image).asset->url
+  }
+`
+
+// Refresh what a saved basket displays
+export const getCartItemsQuery = groq`
+  *[_type in ["product", "ticket"] && _id in $ids] {
+    _id,
+    "title": coalesce(title, eventName),
+    price,
+    fulfilment
   }
 `

@@ -43,6 +43,21 @@ export const productType = defineType({
       validation: (Rule) => Rule.required().integer().min(0),
     }),
     defineField({
+      name: 'fulfilment',
+      title: 'Fulfilment',
+      type: 'string',
+      description:
+        'Shipped products add flat-rate shipping to the order. One pick-up only product makes the whole order pick-up, with no shipping charge.',
+      options: {
+        list: [
+          { title: 'Shipped', value: 'shipping' },
+          { title: 'Pick-up only', value: 'pickup' },
+        ],
+        layout: 'radio',
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'primaryImage',
       title: 'Preview Image — Primary',
       type: 'image',
@@ -87,7 +102,7 @@ export const productType = defineType({
       name: 'shippingReturns',
       title: 'Shipping & Returns',
       type: 'text',
-      description: 'Details about shipping and returns. Leaves empty to use defaults.',
+      description: 'Returns and any extra details, shown after the shipping or pick-up line (which is added automatically). Leave empty to use defaults.',
     }),
     defineField({
       name: 'careInstructions',
