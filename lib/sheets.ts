@@ -15,6 +15,8 @@ const defaultTab = process.env.GOOGLE_SHEETS_TAB || 'Sheet1'
 // Timestamp | Ticket Code | Order ID | Name | Email | Event | Timeslot | Choices | Quantity | Amount | Attended
 export type BookingRow = (string | number)[]
 
+const options = { timeout: 10_000 }
+
 function getSheets() {
   const auth = new google.auth.JWT({
     email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
@@ -25,24 +27,43 @@ function getSheets() {
   return google.sheets({ version: 'v4', auth })
 }
 
-/** True if this Stripe session id is already in the Order ID column (column C) of `tab`. */
-export async function orderAlreadyLogged(orderId: string, tab = defaultTab): Promise<boolean> {
-  const sheets = getSheets()
-  const res = await sheets.spreadsheets.values.get({
-    spreadsheetId,
-    range: `${tab}!C:C`,
-  })
-  const ids = (res.data.values ?? []).flat()
-  return ids.includes(orderId)
+/**
+ * The real name of the tab to log to. Ignores stray spaces and capitals, and
+ * falls back to the default tab if the event's tab doesn't exist.
+ */
+export async function resolveTab(wanted?: string): Promise<{ tab: string; missing: boolean }> {
+  if (!wanted) return { tab: defaultTab, missing: false }
+  const res = await getSheets().spreadsheets.get(
+    { spreadsheetId, fields: 'sheets.properties.title' },
+    options
+  )
+  const titles = (res.data.sheets ?? []).map((sheet) => sheet.properties?.title ?? '')
+  const tidy = (title: string) => title.trim().toLowerCase()
+  const match =
+    titles.find((title) => title === wanted) ?? titles.find((title) => tidy(title) === tidy(wanted))
+  return { tab: match ?? defaultTab, missing: !match }
 }
 
-export async function appendBookingRows(rows: BookingRow[], tab = defaultTab): Promise<void> {
-  if (rows.length === 0) return
-  const sheets = getSheets()
-  await sheets.spreadsheets.values.append({
-    spreadsheetId,
-    range: `${tab}!A:K`,
-    valueInputOption: 'USER_ENTERED',
-    requestBody: { values: rows },
-  })
+const range = (tab: string, columns: string) => `'${tab.replace(/'/g, "''")}'!${columns}`
+
+/** True if this Stripe session id is already in the Order ID column (column C) of `tab`. */
+export async function orderAlreadyLogged(orderId: string, tab: string): Promise<boolean> {
+  const res = await getSheets().spreadsheets.values.get(
+    { spreadsheetId, range: range(tab, 'C:C') },
+    options
+  )
+  return (res.data.values ?? []).flat().includes(orderId)
+}
+
+export async function appendBookingRows(rows: BookingRow[], tab: string): Promise<void> {
+  await getSheets().spreadsheets.values.append(
+    {
+      spreadsheetId,
+      range: range(tab, 'A:K'),
+      // RAW, so that a customer's name can never run as a formula.
+      valueInputOption: 'RAW',
+      requestBody: { values: rows },
+    },
+    options
+  )
 }

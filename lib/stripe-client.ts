@@ -10,7 +10,11 @@ export function getStripe() {
         'Missing NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY — add it to .env.local'
       )
     }
-    stripePromise = loadStripe(key)
+    // Forget a failed load, so that trying again really does try again.
+    stripePromise = loadStripe(key).catch((err) => {
+      stripePromise = null
+      throw err
+    })
   }
   return stripePromise
 }

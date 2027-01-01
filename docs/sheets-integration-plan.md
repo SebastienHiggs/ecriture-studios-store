@@ -1,5 +1,16 @@
 # Order → Sheet + Ticket Email (in-app: googleapis + Resend)
 
+> **Updated January 2027.** Where this differs from the text below, this is right:
+> - The steps live in `lib/ticket-orders.ts`. Each **seat** gets its own code, sheet
+>   row and PDF page, and one email covers the whole order.
+> - Codes are worked out from the order, so a repeat delivery gives the same code.
+> - Each step is safe to repeat. What has been done is kept in a private Sanity
+>   document, `ticketOrder.<session id>`. If a step fails the webhook returns 500 and
+>   Stripe tries again; resending the event from Stripe also works.
+> - Tickets are recognised by `_type: ticket` in the metadata, not by a timeslot.
+> - A tab name that doesn't exist falls back to the default tab.
+> - Set `OWNER_ALERT_EMAIL` to be emailed when an order needs attention.
+
 Goal: when someone completes checkout, automatically (a) log their booking to a
 Google Sheet for catering/planning, and (b) email them a ticket with a QR code
 that carries a unique id we can check off at the door later.

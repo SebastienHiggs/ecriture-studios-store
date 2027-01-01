@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { client } from '@/sanity/lib/client'
-import { getCheckoutItemsQuery } from '@/sanity/lib/queries'
+import { getCheckoutItemsQuery, ticketDateParams } from '@/sanity/lib/queries'
+import { formatEventWhen } from '@/lib/events'
+import { sizedImage } from '@/lib/images'
 import { orderFulfilment, PICKUP_LOCATION, SHIPPING_RATE, type Fulfilment } from '@/lib/fulfilment'
 
 const stripeKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder'
@@ -16,22 +18,41 @@ interface IncomingItem {
   options?: { group: string; value: string }[]
 }
 
+interface Timeslot {
+  _key: string
+  label: string
+  capacity: number | null
+  booked: number | null
+}
+
 interface CatalogueItem {
   _id: string
   _type: 'product' | 'ticket'
   title: string
   price: number
   fulfilment: Fulfilment | null // null for tickets
-  timeslots: string[] | null // tickets only
-  optionGroups: { title: string; options: string[] | null }[] | null // tickets only
+  onSale: boolean // false once an event has finished or been hidden
+  // The rest are for tickets only
+  date: string | null
+  endDate: string | null
+  allDay: boolean | null
+  venue: string | null
+  sheetTab: string | null
+  timeslots: Timeslot[] | null
+  optionGroups: { title: string; options: string[] | null }[] | null
   imageUrl: string | null
 }
 
 // Timeslots and options become metadata the webhook relies on, so only accept
-// choices the event really offers. Products have neither.
+// choices the event really offers, and insist on a timeslot if it has them.
+// Products have neither.
+const findSlot = (item: IncomingItem, entry: CatalogueItem) =>
+  (entry.timeslots ?? []).find((slot) => slot.label === item.timeslot)
+
 function validChoices(item: IncomingItem, entry: CatalogueItem): boolean {
+  const hasTimeslots = (entry.timeslots ?? []).length > 0
   return (
-    (!item.timeslot || (entry.timeslots ?? []).includes(item.timeslot)) &&
+    (hasTimeslots ? Boolean(findSlot(item, entry)) : !item.timeslot) &&
     (item.options ?? []).every((opt) =>
       (entry.optionGroups ?? []).some(
         (group) => group.title === opt.group && group.options?.includes(opt.value)
@@ -40,18 +61,44 @@ function validChoices(item: IncomingItem, entry: CatalogueItem): boolean {
   )
 }
 
+// A message if the basket holds more places in any timeslot than are left. The
+// same slot can be on several lines, with different food and drink choices.
+function overbooked(items: IncomingItem[], byId: Map<string, CatalogueItem>): string | null {
+  const wanted = new Map<Timeslot, number>()
+  for (const item of items) {
+    const entry = byId.get(item._id)!
+    const slot = findSlot(item, entry)
+    if (!slot) continue
+    const total = (wanted.get(slot) ?? 0) + item.quantity
+    wanted.set(slot, total)
+    const left = Math.max(0, (slot.capacity ?? 20) - (slot.booked ?? 0))
+    if (total > left) {
+      const name = `${entry.title} (${slot.label})`
+      return left === 0
+        ? `${name} is now full. Please remove it and try again.`
+        : `Only ${left} ${left === 1 ? 'place is' : 'places are'} left for ${name}. Please change the quantity and try again.`
+    }
+  }
+  return null
+}
+
+const refuse = (error: string) => NextResponse.json({ error }, { status: 400 })
+
 export async function POST(req: Request) {
   try {
     const { items } = (await req.json()) as { items: IncomingItem[] }
 
     if (!items || items.length === 0) {
-      return NextResponse.json({ error: 'No items in cart' }, { status: 400 })
+      return refuse('No items in cart')
+    }
+    if (items.some((item) => !Number.isInteger(item.quantity) || item.quantity < 1)) {
+      return refuse('Something in your basket has an invalid quantity. Please remove it and try again.')
     }
 
     // Never trust the browser's price: look everything up in Sanity.
     const catalogue = await client.fetch<CatalogueItem[]>(
       getCheckoutItemsQuery,
-      { ids: items.map((item) => item._id) },
+      { ids: items.map((item) => item._id), ...ticketDateParams() },
       { cache: 'no-store' }
     )
     const byId = new Map(catalogue.map((entry) => [entry._id, entry]))
@@ -59,22 +106,19 @@ export async function POST(req: Request) {
     if (
       items.some((item) => {
         const entry = byId.get(item._id)
-        return !entry || !validChoices(item, entry)
+        return !entry || !entry.onSale || !validChoices(item, entry)
       })
     ) {
-      return NextResponse.json(
-        { error: 'Something in your basket is no longer available. Please remove it and try again.' },
-        { status: 400 }
-      )
+      return refuse('Something in your basket is no longer available. Please remove it and try again.')
     }
+
+    const full = overbooked(items, byId)
+    if (full) return refuse(full)
 
     // Don't guess how to get it to the customer: it must be set in the Studio.
     const unset = catalogue.find((entry) => entry._type === 'product' && !entry.fulfilment)
     if (unset) {
-      return NextResponse.json(
-        { error: `${unset.title} isn't available to order just yet. Please remove it and try again.` },
-        { status: 400 }
-      )
+      return refuse(`${unset.title} isn't available to order just yet. Please remove it and try again.`)
     }
 
     const fulfilment = orderFulfilment(catalogue)
@@ -94,9 +138,20 @@ export async function POST(req: Request) {
         metadata[key] = opt.value
       }
       // Set after the options, so an option can never replace these.
-      if (item.timeslot) {
+      // Everything the ticket needs travels with the order, so the webhook can
+      // issue it even if the event is edited or Sanity is down. Option keys never
+      // start with an underscore, so those can't clash.
+      if (entry._type === 'ticket') {
+        const slot = findSlot(item, entry)
         metadata.sanity_id = item._id
-        metadata.timeslot = item.timeslot
+        metadata._type = 'ticket'
+        if (slot) {
+          metadata.timeslot = slot.label
+          metadata._slot_key = slot._key
+        }
+        if (entry.date) metadata._when = formatEventWhen({ ...entry, date: entry.date })
+        if (entry.venue) metadata._venue = entry.venue.trim().slice(0, 500)
+        if (entry.sheetTab) metadata._sheet_tab = entry.sheetTab.trim().slice(0, 500)
       }
       // Products only: the webhook prints any extra ticket metadata on the
       // guest's PDF and in the bookings sheet.
@@ -107,7 +162,7 @@ export async function POST(req: Request) {
           currency: 'aud',
           product_data: {
             name: entry.title,
-            images: entry.imageUrl ? [entry.imageUrl] : [],
+            images: entry.imageUrl ? [sizedImage(entry.imageUrl, 600)] : [],
             ...(entry.fulfilment && fulfilment === 'pickup' && {
               description: `Pick-up from ${PICKUP_LOCATION}`,
             }),
@@ -125,6 +180,9 @@ export async function POST(req: Request) {
       ui_mode: 'embedded',
       mode: 'payment',
       line_items: lineItems,
+      // Stripe's default is 24 hours, by when the event could be over or full.
+      // 30 minutes is the shortest it allows, so leave a little room.
+      expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       return_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
       // Only ask for an address if something is being posted.
       ...(fulfilment === 'shipping' && {
@@ -155,7 +213,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ clientSecret: session.client_secret })
   } catch (error) {
     console.error('Stripe checkout error:', error)
-    const message = error instanceof Error ? error.message : 'Checkout failed'
-    return NextResponse.json({ error: message }, { status: 500 })
+    return NextResponse.json(
+      { error: 'We couldn’t start checkout. Please try again in a moment.' },
+      { status: 500 }
+    )
   }
 }

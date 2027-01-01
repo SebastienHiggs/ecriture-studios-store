@@ -4,6 +4,7 @@ import useEmblaCarousel from 'embla-carousel-react'
 import { useCallback, useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Lightbox from 'yet-another-react-lightbox'
+import { imageSrcSet, sizedImage } from '@/lib/images'
 import 'yet-another-react-lightbox/styles.css'
 
 interface GalleryImage {
@@ -40,7 +41,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
     )
   }
 
-  const slides = images.map(({ src, alt }) => ({ src, alt }))
+  const slides = images.map(({ src, alt }) => ({ src: sizedImage(src, 2000), alt }))
 
   return (
     <>
@@ -58,7 +59,10 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
                 >
                   <div className="aspect-square bg-white overflow-hidden">
                     <img
-                      src={src}
+                      src={sizedImage(src, 1200)}
+                      srcSet={imageSrcSet(src, [600, 900, 1200, 1800])}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      loading={i === 0 ? 'eager' : 'lazy'}
                       alt={alt || `${title} ${i + 1}`}
                       className="w-full h-full object-cover select-none"
                       draggable={false}
@@ -118,7 +122,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
                     : 'opacity-50 hover:opacity-80'
                 }`}
               >
-                <img src={src} alt={alt || `${title} ${i + 1}`} className="w-full h-full object-cover" />
+                <img src={sizedImage(src, 160)} loading="lazy" alt={alt || `${title} ${i + 1}`} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>

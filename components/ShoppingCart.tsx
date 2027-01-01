@@ -5,6 +5,8 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { X, Minus, Plus, ShoppingBag } from 'lucide-react'
 import { useCart } from './CartProvider'
+import { formatEventWhen } from '@/lib/events'
+import { sizedImage } from '@/lib/images'
 import { orderFulfilment, PICKUP_ORDER_TEXT, SHIPPING_TEXT } from '@/lib/fulfilment'
 
 export function ShoppingCart() {
@@ -70,7 +72,7 @@ export function ShoppingCart() {
               return (
               <div key={itemKey} className="flex gap-4 glass-panel p-3">
                 {item.imageUrl ? (
-                  <img src={item.imageUrl} alt={item.title} className="w-20 h-20 object-cover rounded-xl bg-[#335474]/10 border border-[#335474]/20 shadow-sm" />
+                  <img src={sizedImage(item.imageUrl, 160)} alt={item.title} className="w-20 h-20 object-cover rounded-xl bg-[#335474]/10 border border-[#335474]/20 shadow-sm" />
                 ) : (
                   <div className="w-20 h-20 bg-[#335474]/10 rounded-xl border border-[#335474]/20 flex items-center justify-center shadow-sm">
                     <ShoppingBag className="w-6 h-6 text-[#335474]/40" />
@@ -85,6 +87,13 @@ export function ShoppingCart() {
 
                   {item.fulfilment === 'pickup' && (
                     <p className="mt-1 text-xs text-[#335474]/60 font-sans">Pick-up only</p>
+                  )}
+
+                  {item.date && (
+                    <div className="mt-1 text-xs text-[#335474] font-sans space-y-0.5">
+                      <p>{formatEventWhen({ ...item, date: item.date })}</p>
+                      {item.venue && <p className="whitespace-pre-line">{item.venue}</p>}
+                    </div>
                   )}
 
                   {(item.timeslot || (item.options?.length ?? 0) > 0) && (

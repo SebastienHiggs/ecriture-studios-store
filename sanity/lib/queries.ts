@@ -1,4 +1,5 @@
 import { groq } from 'next-sanity'
+import { startOfSydneyDay } from '@/lib/events'
 
 // Local preview escape hatch: set SHOW_HIDDEN_EVENTS=true in .env.local to make
 // hidden events render on the store so you can preview an unpublished event
@@ -8,23 +9,20 @@ const hiddenFilter = process.env.SHOW_HIDDEN_EVENTS === 'true' ? '' : ' && hidde
 
 // An event stays on the store until it has actually finished, not when it starts:
 //   - end time set  -> visible until that end time passes
-//   - no end time   -> visible until midnight at the end of its day
-// All-day events always use the midnight rule (their end time is ignored, per the
-// schema). Both bounds come in as params computed at request time — see
-// ticketDateParams() — so the comparison is a plain ISO string compare.
+//   - no end time   -> visible until midnight (Sydney) at the end of its day
+//   - all day       -> visible until midnight (Sydney) at the end of its last day
+// Both bounds come in as params computed at request time (see ticketDateParams).
 const upcomingFilter = `(
-      (allDay != true && defined(endDate) && endDate >= $now) ||
-      ((allDay == true || !defined(endDate)) && date >= $startOfToday)
+      (allDay != true && defined(endDate) && dateTime(endDate) >= dateTime($now)) ||
+      (allDay != true && !defined(endDate) && dateTime(date) >= dateTime($startOfToday)) ||
+      (allDay == true && dateTime(coalesce(endDate, date)) >= dateTime($startOfToday))
     )`
 
-// Params for the ticket queries. startOfToday is midnight UTC, which is never
-// later than midnight in a timezone west of UTC — so an event with no end time
-// can linger a few hours into the next day but never disappears early.
 export function ticketDateParams() {
   const now = new Date()
   return {
     now: now.toISOString(),
-    startOfToday: `${now.toISOString().slice(0, 10)}T00:00:00Z`,
+    startOfToday: startOfSydneyDay(now).toISOString(),
   }
 }
 
@@ -40,6 +38,7 @@ export const getTicketsQuery = groq`
     date,
     endDate,
     allDay,
+    venue,
     price,
     "timeslots": timeslots[]{ _key, label, capacity, booked },
     "optionGroups": optionGroups[]{ _key, title, required, options },
@@ -100,7 +99,8 @@ export const getProductBySlugQuery = groq`
 `
 
 // Look up basket items at checkout, so price and fulfilment come from Sanity
-// rather than the browser. Checkout refuses products with no fulfilment set.
+// rather than the browser. Checkout refuses products with no fulfilment set, and
+// events the store no longer lists (`onSale`). Needs ticketDateParams().
 export const getCheckoutItemsQuery = groq`
   *[_type in ["product", "ticket"] && _id in $ids] {
     _id,
@@ -108,7 +108,13 @@ export const getCheckoutItemsQuery = groq`
     "title": coalesce(title, eventName),
     price,
     fulfilment,
-    "timeslots": timeslots[].label,
+    "onSale": _type == "product" || (${upcomingFilter}${hiddenFilter}),
+    date,
+    endDate,
+    allDay,
+    venue,
+    sheetTab,
+    "timeslots": timeslots[]{ _key, label, capacity, booked },
     "optionGroups": optionGroups[]{ title, options },
     "imageUrl": coalesce(primaryImage, image).asset->url
   }
@@ -120,6 +126,20 @@ export const getCartItemsQuery = groq`
     _id,
     "title": coalesce(title, eventName),
     price,
-    fulfilment
+    fulfilment,
+    date,
+    endDate,
+    allDay,
+    venue
+  }
+`
+
+// The state of the events in a paid order, for counting places and spotting
+// orders that need the owner's attention. Needs ticketDateParams().
+export const getOrderedEventsQuery = groq`
+  *[_type == "ticket" && _id in $ids] {
+    _id,
+    "onSale": ${upcomingFilter} && hidden != true,
+    timeslots[]{ _key, label, capacity, booked }
   }
 `
