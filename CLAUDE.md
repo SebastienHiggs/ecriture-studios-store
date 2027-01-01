@@ -84,6 +84,6 @@ Three variants — all use the gothic/blackletter wordmark in navy on sand:
 
 - Custom cursor: `public/logo_cursor.png` applied globally in `globals.css`
 - Glassmorphism utility classes defined in `globals.css` (e.g., `glass-card`)
-- Background: `public/sky-bg.png` (source: `media/website sky background.jpg`)
+- Background: `public/backgrounds/` (desktop and mobile copies of `media/background_3.jpg`), set in `globals.css`. Cached for a year, so give a replacement a new file name
 - Products have `primaryImage` and `secondaryImage` (swap on hover in `ProductCard.tsx`)
 - Path alias `@/*` maps to the project root

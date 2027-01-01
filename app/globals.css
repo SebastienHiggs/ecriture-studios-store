@@ -52,15 +52,16 @@ body {
   position: fixed;
   inset: 0;
   z-index: -10;
-  background-color: #032542;
-  background-image: url('/background_3.jpg');
+  /* Shows while the photo loads, so it must be pale enough for navy text */
+  background-color: #D8CBBA;
+  background-image: url('/backgrounds/clouds-mobile-v1.jpg');
   background-size: cover;
   background-position: center;
 }
 
 @media (min-width: 769px) {
   .site-bg {
-    background-image: url('/background_3.jpg');
+    background-image: url('/backgrounds/clouds-desktop-v1.jpg');
   }
 }
 

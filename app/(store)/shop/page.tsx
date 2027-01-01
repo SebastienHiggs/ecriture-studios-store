@@ -9,8 +9,8 @@ export default async function ShopPage() {
   return (
     <div className="pt-24 pb-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mb-16 text-center">
-        <h1 className="text-4xl md:text-5xl font-light tracking-wide mb-4 text-white font-serif">The Collection</h1>
-        <p className="text-white/80 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+        <h1 className="text-4xl md:text-5xl font-light tracking-wide mb-4 text-[#335474] font-serif">The Collection</h1>
+        <p className="text-[#335474] text-lg max-w-2xl mx-auto font-light leading-relaxed">
           Bridal garments in celebration of relationship as sanctuary.
         </p>
       </div>
