@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { X, Minus, Plus, ShoppingBag } from 'lucide-react'
 import { useCart } from './CartProvider'
-import { PICKUP_TEXT, SHIPPING_TEXT } from '@/lib/fulfilment'
+import { orderFulfilment, PICKUP_ORDER_TEXT, SHIPPING_TEXT } from '@/lib/fulfilment'
 
 export function ShoppingCart() {
   const { isCartOpen, setIsCartOpen, items, updateQuantity, removeItem, cartTotal } = useCart()
@@ -13,8 +13,7 @@ export function ShoppingCart() {
 
   if (!isCartOpen) return null
 
-  const hasShipping = items.some((item) => item.fulfilment === 'shipping')
-  const hasPickup = items.some((item) => item.fulfilment === 'pickup')
+  const fulfilment = orderFulfilment(items)
 
   const handleCheckout = () => {
     setIsCartOpen(false)
@@ -135,11 +134,10 @@ export function ShoppingCart() {
               <p>Subtotal</p>
               <p className="font-sans">${(cartTotal / 100).toFixed(2)}</p>
             </div>
-            {(hasShipping || hasPickup) && (
-              <div className="text-sm text-white/60 mb-6 font-light font-sans space-y-1">
-                {hasShipping && <p>{SHIPPING_TEXT}</p>}
-                {hasPickup && <p>{PICKUP_TEXT}</p>}
-              </div>
+            {fulfilment && (
+              <p className="text-sm text-white/60 mb-6 font-light font-sans">
+                {fulfilment === 'pickup' ? PICKUP_ORDER_TEXT : SHIPPING_TEXT}
+              </p>
             )}
             <button
               onClick={handleCheckout}

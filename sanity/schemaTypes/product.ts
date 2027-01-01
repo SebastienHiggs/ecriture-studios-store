@@ -47,7 +47,7 @@ export const productType = defineType({
       title: 'Fulfilment',
       type: 'string',
       description:
-        'Shipped products add flat-rate shipping to the order. Pick-up only products ask the customer to choose a pick-up location at checkout.',
+        'Shipped products add flat-rate shipping to the order. One pick-up only product makes the whole order pick-up, with no shipping charge.',
       options: {
         list: [
           { title: 'Shipped', value: 'shipping' },

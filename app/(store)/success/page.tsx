@@ -21,7 +21,7 @@ export default function SuccessPage() {
       </div>
       <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Order Confirmed</h1>
       <p className="text-gray-600 text-lg mb-10 text-center max-w-md">
-        Thank you for your purchase. We've received your order and will begin processing it shortly. If it includes a pick-up piece, we&apos;ll email you to arrange a time.
+        Thank you for your purchase. We&apos;ve received your order and will begin processing it shortly. If it&apos;s for pick-up, we&apos;ll email you to arrange a time.
       </p>
       <Link 
         href="/"

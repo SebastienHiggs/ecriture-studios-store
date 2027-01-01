@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { client } from '@/sanity/lib/client'
 import { getCheckoutItemsQuery } from '@/sanity/lib/queries'
-import { PICKUP_LOCATIONS, SHIPPING_RATE, type Fulfilment } from '@/lib/fulfilment'
+import { orderFulfilment, PICKUP_LOCATION, SHIPPING_RATE, type Fulfilment } from '@/lib/fulfilment'
 
 const stripeKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder'
 const stripe = new Stripe(stripeKey, {
@@ -47,15 +47,14 @@ export async function POST(req: Request) {
       )
     }
 
-    const needsShipping = catalogue.some((entry) => entry.fulfilment === 'shipping')
-    const needsPickup = catalogue.some((entry) => entry.fulfilment === 'pickup')
+    const fulfilment = orderFulfilment(catalogue)
 
     const lineItems = items.map((item) => {
       const entry = byId.get(item._id)!
       const metadata: Record<string, string> = {}
       // Products only: the webhook prints any extra ticket metadata on the
       // guest's PDF and in the bookings sheet.
-      if (entry.fulfilment) metadata.fulfilment = entry.fulfilment
+      if (entry.fulfilment && fulfilment) metadata.fulfilment = fulfilment
       if (item.timeslot) {
         metadata.sanity_id = item._id
         metadata.timeslot = item.timeslot
@@ -78,7 +77,9 @@ export async function POST(req: Request) {
           product_data: {
             name: entry.title,
             images: entry.imageUrl ? [entry.imageUrl] : [],
-            ...(entry.fulfilment === 'pickup' && { description: 'Pick-up only' }),
+            ...(entry.fulfilment && fulfilment === 'pickup' && {
+              description: `Pick-up from ${PICKUP_LOCATION}`,
+            }),
             ...(Object.keys(metadata).length > 0 && { metadata }),
           },
           unit_amount: entry.price,
@@ -94,9 +95,8 @@ export async function POST(req: Request) {
       mode: 'payment',
       line_items: lineItems,
       return_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
-      // Only ask for what the order needs: an address if something is being
-      // posted, a pick-up location if something is being collected.
-      ...(needsShipping && {
+      // Only ask for an address if something is being posted.
+      ...(fulfilment === 'shipping' && {
         shipping_address_collection: { allowed_countries: ['AU'] },
         shipping_options: [
           {
@@ -108,17 +108,11 @@ export async function POST(req: Request) {
           },
         ],
       }),
-      ...(needsPickup && {
-        custom_fields: [
-          {
-            key: 'pickup_location',
-            label: { type: 'custom', custom: 'Pick-up location' },
-            type: 'dropdown',
-            dropdown: { options: PICKUP_LOCATIONS },
-          },
-        ],
+      ...(fulfilment === 'pickup' && {
         custom_text: {
-          submit: { message: 'We will email you to arrange a pick-up time.' },
+          submit: {
+            message: `Pick-up is from ${PICKUP_LOCATION}. We will email you to arrange a time.`,
+          },
         },
       }),
     })
